@@ -5,6 +5,9 @@ Tags: CS, tech, reading, vim, Practical Vim, vi, editor, 编辑器
 Disqus_ID: http://galoisplusplus.gitcafe.com/blog/2014/05/22/practical-vim-reading-notes/
 Slug: 20140522-practical-vim-reading-notes
 Category: tech
+Subject: Practical Vim
+Subject_URL: https://openlibrary.org/isbn/9781934356982
+Cover: vim-original
 之前我在<a href="http://drewneil.com/">Drew Neil</a>大牛的[vimcasts](http://vimcasts.org/episodes/)网站上学到了不少Vim技巧，也知道他出了一本[《Practical Vim》](http://pragprog.com/book/dnvim/practical-vim)的书，当时就很想拜读一下：
 
 

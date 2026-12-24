@@ -4,6 +4,10 @@ description: Tang Shu-wing's Macbeth
 Tags: Classical music, life, drama, act, Shakespear, Macbeth, Brecht, 莎士比亚, 麦克白, 戏剧, 布莱希特, 邓树荣
 Slug: 20190407-macbeth-by-tang-shu-wing
 Category: music
+Subject: 麦克白
+Subject_URL: https://www.douban.com/location/drama/33375496/
+Cover: macbeth
+Cover_Kind: 海报
 
 之前我曾对莎剧中[某些“间离”元素]({filename}/2016-04-03-nt-live-kinglear-and-othello.markdown)感到好奇，但也怀疑采用布莱希特（Bertolt Brecht）理论来制作莎剧是否可行，这种疑虑直到前段时间看了邓树荣工作室的《麦克白》才有所消除。
 

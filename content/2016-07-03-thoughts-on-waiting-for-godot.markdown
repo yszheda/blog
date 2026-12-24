@@ -4,6 +4,11 @@ description: Thoughts on Waiting for Godot
 Tags: Classical music, life, drama, act, waiting for godot, godot, Samuel Beckett, Beckett, 等待戈多, 贝克特, 戏剧, 荒诞派戏剧, 文学, 荒诞派, Ivan Panteleev, Mark Lammert, Samuel Finzi, Wolfram Koch
 Slug: 20160703-thoughts-on-waiting-for-godot
 Category: music
+Subject: 等待戈多
+Subject_URL: https://m.thepaper.cn/newsDetail_forward_1477476
+Cover: stage
+Cover_Kind: 剧照
+Image_Credit: 摄影 · Arno Declair
 
 今年柏林戏剧节来华，上演《共同基础》、易卜生的《博克曼》和贝克特的《等待戈多》三部戏剧，其中我最感兴趣的还是《等待戈多》。此次的制作方是曾由大名鼎鼎的莱因哈特（Max Reinhardt）所指导的柏林德意志戏剧院，这一曾有着前卫戏剧制作理念的德国剧团会如何诠释贝克特这部经典？这让我颇为好奇，也充满了期待。而作为一部经典，《等待戈多》总能在重温时给我带来一些新的发现、新的感想，这次看剧前重读时如此，第一次现场看完剧后更是如此。在此我更愿意将个人这些零散的想法记录下来，而不是强行去归拢整理；我也不觉得自己完全理解了这部作品或是德意志戏剧院的这场演出，在此并不提供“解读”，因为“解读”或许并不存在——正如当贝克特被问到戈多是谁时，他回答道，如果自己知道的话，早就在剧本里写明了——但这也是这部充满诗意的经典荒诞派戏剧的魅力之一。
 

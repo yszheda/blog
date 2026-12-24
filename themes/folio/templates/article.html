@@ -14,12 +14,13 @@
 {% if article.cover %}
 <div class="review-heading">
 <a class="cover" href="{{ article.cover_source|default(article.subject_url)|e }}">
-<img src="{{ SITEURL }}/images/covers/{{ article.cover }}.webp" alt="《{{ article.subject|e }}》{{ '剧照' if article.cover_source else '海报' if article.category.slug == 'film' else '书封' }}">
+<img src="{{ SITEURL }}/images/covers/{{ article.cover }}.webp" alt="《{{ article.subject|e }}》{{ article.cover_kind|default('剧照' if article.cover_source else '海报' if article.category.slug == 'film' else '书封') }}">
 </a>
 <div>
 {% endif %}
 <div class="meta"><time>{{ article.date.strftime('%Y.%m.%d') }}</time><a href="{{ SITEURL }}/{{ article.category.url }}">{{ SECTIONS.get(article.category.slug,article.category.name) }}</a></div>
 <h1>{{ article.title }}</h1>
+{% if article.image_credit %}<div class="review-info"><a href="{{ article.subject_url|e }}">{{ article.image_credit|e }}</a></div>{% endif %}
 {% if article.review_url %}
 <div class="review-info">
 <span>评<a href="{{ article.subject_url|e }}">《{{ article.subject|e }}》</a></span>

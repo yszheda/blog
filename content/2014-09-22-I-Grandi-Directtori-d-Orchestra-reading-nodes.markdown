@@ -4,6 +4,9 @@ description: reading notes of Enrico Stinchelli's "I Grandi Directtori d'Orchest
 Tags: Classical music, life, reading, conductor, Enrico Stinchelli, I Grandi Directtori d'Orchestra
 Slug: 20140922-I-Grandi-Directtori-d-Orchestra-reading-nodes
 Category: music
+Subject: 不朽的指挥家
+Subject_URL: https://book.douban.com/subject/1371516/
+Cover: conductor
 
 我读的是台湾翻译的Enrico Stinchelli的著作《I Grandi Directtori d'Orchestra》，做了些摘抄在个人wiki上：
 

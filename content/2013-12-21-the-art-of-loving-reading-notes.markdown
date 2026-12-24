@@ -3,6 +3,9 @@ Date: 2013-12-21 13:00:00
 description: reading notes of Erich Fromm's "the Art of Loving"
 Tags: reading, Erich Fromm, the Art of Loving, 弗洛姆, 爱的艺术
 Category: reading
+Subject: 爱的艺术
+Subject_URL: https://img3.doubanio.com/view/subject/m/public/s3074574.jpg
+Cover: loving
 Slug: 20131221-the-art-of-loving-reading-notes
 最近跟舍友小书虫借了一本心理学家弗洛姆的著名作品《爱的艺术》：
 
