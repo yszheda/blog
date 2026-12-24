@@ -122,7 +122,7 @@ PS.姑奶奶明年还来馄饨皮，曲目也是大无，非常期待——要�
 	- encore：理查斯特劳斯的Morgen，算是Hewitt在“理查斯特劳斯年”对作曲家的纪念吧~
 
 秀姨赶脚现在很少来内地，这次碰上她的独奏会本渣就果断买票去听了。这一场大部分曲目其实演奏得一般般，尤其Op.110和李B，但903绝对让本渣值回票价，详情请见博文：
-[Angela Hewitt Piano Recital](http://galoisplusplus.coding.me/blog/2014/03/02/angela-hewitt-piano-recital/)
+[Angela Hewitt Piano Recital]({filename}/2014-03-02-angela-hewitt-piano-recital.markdown)
 
 PS.秀姨原本今年要来魔都演一场的，后来取消了，还好本渣之前赶上了一场XDD
 
@@ -138,7 +138,7 @@ PS.秀姨原本今年要来魔都演一场的，后来取消了，还好本渣�
 		- 《玫瑰骑士》组曲
 
 本渣实在大爱这支法国团，尽管这次小雅尔维的「主菜」并不给力，详情请见博文：
-[the ODP Concert](http://galoisplusplus.coding.me/blog/2014/11/02/the-odp-concert/)
+[the ODP Concert]({filename}/2014-11-02-the-odp-concert.markdown)
 
 ## No.4 ##
 还是并列两场好了～
@@ -170,7 +170,7 @@ PS.秀姨原本今年要来魔都演一场的，后来取消了，还好本渣�
 - 钢伴：Kevin Kenner
 
 听完之后简直对郑阿姨路人转粉，详情请见博文：
-[Kyung Wha Chung Violin Recital](http://galoisplusplus.coding.me/blog/2014/10/19/Kyung-Wha-Chung-violin-recital/)
+[Kyung Wha Chung Violin Recital]({filename}/2014-10-19-Kyung-Wha-Chung-violin-recital.markdown)
 
 ## No.3 ##
 

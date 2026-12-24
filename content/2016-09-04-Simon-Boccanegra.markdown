@@ -11,4 +11,4 @@ Category: music
 
 这次担纲三大主角的歌唱家——演唱Boccanegra的Simone Piazzola、Maria/Amelia的Carmen Giannattasio、Fiesco的Dmitry Belosselskiy——虽然实力出众，但给我感觉独唱的部分并不算出彩：例如序幕中Fiesco的“A te l'estremo addio”、Amelia的“Come in quest'ora bruna”，似乎难以和我所听过的Paata Burchuladze和Mirella Freni相比。不过占据更多戏份的重唱仍是高水准的。几位配角中最值得称道的是扮演Gabriele的Fabio Sartori。他在第二幕的“Sento avvampar nell'anima”实在把这一角色的复杂纠结的心理活动唱活了，十分有感染力，以至于这首咏叹调结束后台下观众也按捺不住激动喊起了“Bravo”——这似乎是晚上唯一一次中途喝彩。演唱Paolo的韩国男中音金柱泽也令人印象深刻，不过对于这个反角的黑暗阴险似乎表现不足，看到介绍说他今年在纪念《塞尔维亚理发师》首演200周年的演出中饰演费加洛，倒是觉得他更适合费加洛这种正面角色。此外，斯卡拉歌剧院合唱团也表现得非常出色，让我萌生出听隔天他们演唱贝九的欲望XD 不过在摸摸干瘪的钱包后，我决定还是到富特、凯格尔等作古大师的录音中去找寻我的理想贝九吧XD
 
-唯一有些遗憾的是，这次音乐会版的歌剧基本没有舞美，也几乎没有戏剧表演——有时候我也觉得自己挺矛盾的，上回NTLive的《奥赛罗》这方面做得那么好，却[吐槽](http://galoisplusplus.coding.me/blog/2016/04/03/nt-live-kinglear-and-othello/)他们太写实不简洁；这次够简洁了吧，却又要指责，太难伺候了——其实人总是欲壑难填嘛，就当为下次看歌剧留个念想啦XDD
+唯一有些遗憾的是，这次音乐会版的歌剧基本没有舞美，也几乎没有戏剧表演——有时候我也觉得自己挺矛盾的，上回NTLive的《奥赛罗》这方面做得那么好，却[吐槽]({filename}/2016-04-03-nt-live-kinglear-and-othello.markdown)他们太写实不简洁；这次够简洁了吧，却又要指责，太难伺候了——其实人总是欲壑难填嘛，就当为下次看歌剧留个念想啦XDD

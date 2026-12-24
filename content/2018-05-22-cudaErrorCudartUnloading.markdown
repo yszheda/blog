@@ -40,7 +40,7 @@ Program hit cudaErrorCudartUnloading (error 29) due to "driver shutting down" on
 
 对于CUDA应用程序开发者而言，我们通常是通过调用CUDA runtime API来向GPU设备下达我们的指令。所以首先让我们来看，在程序中调用CUDA runtime API时，有什么角色参与了进来。我从[Nicholas Wilt的《The CUDA Handbook》](http://www.cudahandbook.com/)中借了一张图：
 
-![image](/images/cudaErrorCudartUnloading/CUDA-software-layers.png)
+![image]({static}/images/cudaErrorCudartUnloading/CUDA-software-layers.png)
 
 我们可以看到，主要的角色有：运行在操作系统的User Mode下的CUDART(CUDA Runtime) library（对于动态库来说就是上文提到的`libcuda_runtime.so`）和CUDA driver library（对于动态库来说就是上文提到的`libcuda.so`），还有运行在Kernel Mode下的CUDA driver内核模块。众所周知，我们的CUDA应用程序是运行在操作系统的User Mode下的，无法直接操作GPU硬件，在操作系统中有权控制GPU硬件的是运行在Kernel Mode下的内核模块（OT一下，作为CUDA使用者，我们很少能感觉到这些内核模块的存在，也它们许最有存在感的时候就是我们遇上`Driver/library version mismatch`错误了XD）。在Linux下我们可以通过`lsmod | grep nvidia`来查看这些内核模块，通常有管理Unified Memory的`nvidia_uvm`、Linux内核[Direct Rendering Manager](https://dri.freedesktop.org/wiki/DRM/)显示驱动`nvidia_drm`、还有`nvidia_modeset`。与这些内核模块沟通的是运行在User Mode下的CUDA driver library，我们所调用的CUDA runtime API会被CUDART library转换成一系列CUDA driver API，交由CUDA driver library这个连接CUDA内核模块与其他运行在User Mode下CUDA library的中介。
 
@@ -181,7 +181,7 @@ static void __cdecl __cudaUnregisterBinaryUtil(void)
 2. 通过`__cudaRegisterFunction`注册每个device的kernel函数
 3. 通过`atexit`注册`__cudaUnregisterBinaryUtil`的注销函数。这个函数是CUDA context销毁的清理工作之一，前面提到，CUDA context销毁之后CUDA runtime API就很可能无法再被正常使用了，换言之，如果CUDA runtime API在`__cudaUnregisterBinaryUtil`执行完后被调用就有可能是UB。而`__cudaUnregisterBinaryUtil`在什么时候被调用又是符合[`atexit`](http://en.cppreference.com/w/cpp/utility/program/atexit)规则的——在`main`函数执行完后程序`exit`的某阶段被调用（`main`函数的执行过程可以参考[这篇文章](http://umumble.com/blogs/development/the-thorny-path-of-hello-world/)）——这也是我们理解和解决`cudaErrorCudartUnloading`问题的关键之处。
 
-![image](/images/cudaErrorCudartUnloading/main-procedure.png)
+![image]({static}/images/cudaErrorCudartUnloading/main-procedure.png)
 
 # 一切皆全局对象之过
 

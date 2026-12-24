@@ -24,7 +24,7 @@ Vimwiki插件就会自动将该.wiki文件转化为同名的html页面（例如t
 ```
 <!-- more -->
 
-有了html页面，自然想发布到某网站上。我选择了提供pages服务的业界良心Github，创建一个名为wiki的新repo(https://github.com/yszheda/wiki)，把'path_html'上的html文件托管到上面，并通过gh-pages分支发布我的Project pages(http://yszheda.github.io/wiki/)。
+有了html页面，自然想发布到某网站上。我选择了提供pages服务的业界良心Github，创建一个名为wiki的新repo(https://github.com/yszheda/wiki)，把'path_html'上的html文件托管到上面，并通过gh-pages分支发布我的Project pages(https://yszheda.github.io/wiki/)。
 页面的样式我偷懒直接使用了Github官方提供的Architect主题，为了让该主题应用到所有Vimwiki生成的html页面上，需要修改Vimwiki插件目录下的```autoload/vimwiki/default.tpl```模板文件：
 ```html
 <!DOCTYPE html>

@@ -7,7 +7,7 @@ Category: tech
 对于刚开始接触cocos2d-x的`TableView`的人来说，这个UI类看上去并非顾名思义的是个Table，而仅仅是个一维的List。
 因为项目需要，我封装了一个`TableView`的子类来实现二维的功能。效果如下：
 
-![image](/images/GridViewDemo/gridview.gif)
+![image]({static}/images/GridViewDemo/gridview.gif)
 
 具体代码详见：
 [cocos2d-x-GridView](https://github.com/yszheda/cocos2d-x-GridView)

@@ -14,13 +14,13 @@ Category: music
 
 阿巴多：「音乐是生命的升华......寂静是音乐的延续。」
 <!-- more -->
-![image](/images/abbado.jpg)
+![image]({static}/images/abbado.jpg)
 
 
 2004年加拿大蒙特利尔电影节最佳纪录片《Claudio Abbado: Hearing the Silence》：
-<iframe height=498 width=510 src="http://player.youku.com/embed/XNDgxODEwODU2" frameborder=0 allowfullscreen></iframe>
+<iframe height=498 width=510 src="https://player.youku.com/embed/XNDgxODEwODU2" frameborder=0 allowfullscreen></iframe>
 
 阿巴多大师的马勒第二交响曲。当初大师正是凭马二一举成名，02年在琉森音乐节复出时也演了马二：
-<iframe height=498 width=510 src="http://player.youku.com/embed/XNjYxNjg5NTU2" frameborder=0 allowfullscreen></iframe>
+<iframe height=498 width=510 src="https://player.youku.com/embed/XNjYxNjg5NTU2" frameborder=0 allowfullscreen></iframe>
 
 

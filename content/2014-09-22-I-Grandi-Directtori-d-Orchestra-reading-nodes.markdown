@@ -7,6 +7,6 @@ Category: music
 
 我读的是台湾翻译的Enrico Stinchelli的著作《I Grandi Directtori d'Orchestra》，做了些摘抄在个人wiki上：
 
-<object type="text/html" data="http://yszheda.github.io/wiki/conductor-history" style="width:100%; height:100%">
-<p><a href="http://yszheda.github.io/wiki/conductor-history">Enrico Stinchelli《不朽的指挥家》读书笔记</a></p>
+<object type="text/html" data="https://yszheda.github.io/wiki/conductor-history" style="width:100%; height:100%">
+<p><a href="https://yszheda.github.io/wiki/conductor-history">Enrico Stinchelli《不朽的指挥家》读书笔记</a></p>
 </object>

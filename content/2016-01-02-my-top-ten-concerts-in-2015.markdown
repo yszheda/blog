@@ -9,7 +9,7 @@ Category: music
 
 ## No.10 ##
 
-刚过去的2015年想是对老一辈大师们流年不利：元旦看“维新”（维也纳新年音乐会）时，巴伦（Daniel Barenboim）老态龙钟，令人唏嘘；年初原本计划来华巡演的法派钢琴大师奇科里尼（Aldo Ciccolini）突然去世；年终又传来了马二专家卡普兰（Gilbert Kaplan）和布列兹（Pierre Boulez）大师仙逝的消息...2015年魔都的古典乐坛也迎来了不少老前辈，例如[古特曼（Natalia Gutman）](http://galoisplusplus.coding.me/blog/2015/04/05/Natalia-Gutman-Cello-Recital/)、科瓦塞维奇（Stephen Kovacevich）、弗雷里（Nelson Freire）等等，虽然他们年事已高，水准不复昔日辉煌，但还是一样感谢他们的奉献。在这些老大师的演奏中，我尤为推崇以下这场音乐会：
+刚过去的2015年想是对老一辈大师们流年不利：元旦看“维新”（维也纳新年音乐会）时，巴伦（Daniel Barenboim）老态龙钟，令人唏嘘；年初原本计划来华巡演的法派钢琴大师奇科里尼（Aldo Ciccolini）突然去世；年终又传来了马二专家卡普兰（Gilbert Kaplan）和布列兹（Pierre Boulez）大师仙逝的消息...2015年魔都的古典乐坛也迎来了不少老前辈，例如[古特曼（Natalia Gutman）]({filename}/2015-04-05-Natalia-Gutman-Cello-Recital.markdown)、科瓦塞维奇（Stephen Kovacevich）、弗雷里（Nelson Freire）等等，虽然他们年事已高，水准不复昔日辉煌，但还是一样感谢他们的奉献。在这些老大师的演奏中，我尤为推崇以下这场音乐会：
 
 ### Sir Neville Marriner with Jörg Demus ###
 - 地点：馄饨皮
@@ -36,7 +36,7 @@ Category: music
 	- 下：
 		- BWV1004
 
-关于敏茨大师这场独奏会，我之前写过一篇[博文](http://galoisplusplus.coding.me/blog/2015/09/05/Shlomo-Mintz-Plays-Bach-Partita-for-Solo-Violin/)详谈。简单地说，敏茨的BWV1004显示了极高超的技巧和老到的解读，但整体还是过于拘谨，没能完全体现他的深厚内力。
+关于敏茨大师这场独奏会，我之前写过一篇[博文]({filename}/2015-09-05-Shlomo-Mintz-Plays-Bach-Partita-for-Solo-Violin.markdown)详谈。简单地说，敏茨的BWV1004显示了极高超的技巧和老到的解读，但整体还是过于拘谨，没能完全体现他的深厚内力。
 
 ### Perlman独奏会 ###
 - 地点：东艺
@@ -105,7 +105,7 @@ Gelmetti大师的指挥让本渣仿佛见到了无比崇敬的Celibidache大师�
 		- 德彪西小奏
 		- 舒曼第一小奏
 
-关于这场独奏会，我之前已写了[一篇博文](http://galoisplusplus.coding.me/blog/2015/01/17/Hilary-Hahn-Violin-Recital/)说明。
+关于这场独奏会，我之前已写了[一篇博文]({filename}/2015-01-17-Hilary-Hahn-Violin-Recital.markdown)说明。
 
 ### 四季：Gidon Kremer与波罗的海弦乐团（Kremerata Baltica） ###
 
@@ -186,11 +186,11 @@ Andsnes的处理还算理性严谨，不过奇怪的是，这位最崇拜Michela
 		- 李斯特《旅行者岁月-意大利》104
 		- 勃拉姆斯第三钢奏
 
-15年最受感染的钢琴现场毫无疑问是莱姨的recital，那晚听完之后感慨万千，写了[一篇博文](http://galoisplusplus.coding.me/blog/2015/03/26/Elisabeth-Leonskaja-Piano-Recital/)为记。
+15年最受感染的钢琴现场毫无疑问是莱姨的recital，那晚听完之后感慨万千，写了[一篇博文]({filename}/2015-03-26-Elisabeth-Leonskaja-Piano-Recital.markdown)为记。
 
 ## No.1 ##
 
 ### Gustav Kuhn执导，奥地利蒂罗尔音乐节制作24小时音乐会版歌剧《尼伯龙根的指环》 ###
 - 地点：馄饨皮
 
-作为非瓦迷首次现场看的瓦剧，能看到如此高水准的制作，真是三生有幸。为此之前也记了一篇[随想](http://galoisplusplus.coding.me/blog/2015/10/24/The-24-hour-Ring-by-Tyrolean-Festival-Erl/)。
+作为非瓦迷首次现场看的瓦剧，能看到如此高水准的制作，真是三生有幸。为此之前也记了一篇[随想]({filename}/2015-10-24-The-24-hour-Ring-by-Tyrolean-Festival-Erl.markdown)。

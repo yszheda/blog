@@ -40,7 +40,7 @@ CBSO的指挥是Andris Nelsons，是我崇敬的指挥家Mariss Jansons的徒儿
 
 首先当然要提下偶小学时就很粉的Jascha Heifetz大师，当时也是听着海菲兹的录音稀饭上西小协的。以下这张EMI的碟收录的是他1935年的录音：
 
-![image](/images/CBSO/heifetz.jpg)
+![image]({static}/images/CBSO/heifetz.jpg)
 
 这首曲子本身外冷内热的格调本身就跟海老的演奏风格相当搭，
 海老演奏的第三乐章更是酣畅淋漓，毫不拖泥带水。
@@ -48,24 +48,24 @@ CBSO的指挥是Andris Nelsons，是我崇敬的指挥家Mariss Jansons的徒儿
 
 其次要推荐两位女小提琴家的版本，一位是英年早逝的Ginette Neveu，另一位是Ida Haendel。
 
-![image](/images/CBSO/neveu.jpg)
+![image]({static}/images/CBSO/neveu.jpg)
 
 Ginette Neveu的演奏颇有男子之风，偶也非常稀饭她的勃小协，内弗的这张1945年录的勃小协+西小协的历史录音的CD也十分珍贵。（偶又来吐槽了，之前不知在哪看到一段盛誉David Oistrakh的评论，大致是说他没赢下Wieniawski小提琴比赛的冠军是西方世界仇视苏联所致。这场比赛正是内弗夺冠，奥胖第二。要硬把奥胖没夺冠扯上社会主义国家艺术家被歧视的话，当时女性还不一样是被歧视人群？）
 
-![image](/images/CBSO/haendel.jpg)
+![image]({static}/images/CBSO/haendel.jpg)
 
 Ida Haendel，她名气不大，不过拜纪录片「the Art of Violin」之赐，偶得以较早了解这位小提琴家——她在这部纪录片中与Itzhak Perlman、Ivry Gitlis、Hilary Hahn一起为观众解说各位历史上的小提琴大师（好巧，这几个人都同时出现在这篇博文里了，偶不是故意滴...）。Haendel演奏的西小协据说连作曲家Sibelius本人听了都赞赏不已。
 
 下一个要大力推荐的是Christian Ferras的版本。
 
-![image](/images/CBSO/ferras.jpg)
+![image]({static}/images/CBSO/ferras.jpg)
 
 偶承认很长一段时间都没关注过费拉斯，他的录音也听得蛮少的。
 当时找来费拉斯的西小协时，偶并不期望他的演奏能留给偶什么印象，但是听完他的西小协偶就「惊呆了」——费拉斯的演绎如此完美，偶简直想不出还有什么瑕疵！
 
 此外，如果喜欢猎奇的话，可以听下西小协首演的版本，跟现在的版本还是改动挺大的：
 
-![image](/images/CBSO/BIS.jpg)
+![image]({static}/images/CBSO/BIS.jpg)
 
 这张BIS的CD是由赢得Sibelius国际比赛的小提琴家Leonidas Kavakos所演奏，卡瓦科斯貌似今年也有来台湾，貌似偶又不在~
 
@@ -83,7 +83,7 @@ Andris Nelsons的指挥风格跟Jansons很像，热情洋溢，动作幅度也�
 Andris Nelsons在德九后选择了这位同胞的作品别有意味，更何况这位作曲家深受Sibelius影响。
 「忧郁华尔兹」优美的旋律传来，那股淡淡的忧伤美得令人心醉。在此偶贴上一段在youku上找到的拉脱维亚国家交响乐团的演奏（可惜音质略糟）：
 
-<iframe height=498 width=510 src="http://player.youku.com/embed/XNDg3MTMzOTk2" frameborder=0 allowfullscreen></iframe>
+<iframe height=498 width=510 src="https://player.youku.com/embed/XNDg3MTMzOTk2" frameborder=0 allowfullscreen></iframe>
 
 最后吐槽一下，音乐会的曲目单居然还要再另外掏钱买（印象中是NT150吧），这偶还是听那么多次音乐会第一次碰到，没想到台湾的国家音乐厅还需要靠这个赚钱。私心想着，自己对曲子还蛮熟，没有想要再了解的，于是就没买了。
 
@@ -91,5 +91,5 @@ PS.音乐会结束后偶去了签名会，近距离地围观了下Hilary Hahn和
 
 <!--
 以下是他们的签名：
-![image](/images/CBSO/sign.jpg)
+![image]({static}/images/CBSO/sign.jpg)
 -->

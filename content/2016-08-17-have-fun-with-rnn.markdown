@@ -349,7 +349,7 @@ subject. Highly recommended.
    },
 ```
 
-我用`char-rnn`训练了50个`epoch`，诗人`rnn`在脾气最大（`temperature`为1）时所作的大作如果集结出版，就叫它[《循神网诗选》](https://coding.net/u/GaloisPlusPlus/p/galoisplusplus/git/raw/source/source/downloads/code/rnn/quantangshi-sample.json)（循神网=循环神经网络=Recurrent Neural Networks=RNN）吧XDD
+我用`char-rnn`训练了50个`epoch`，诗人`rnn`在脾气最大（`temperature`为1）时所作的大作如果集结出版，就叫它[《循神网诗选》]({static}/samples/rnn/quantangshi-sample.json)（循神网=循环神经网络=Recurrent Neural Networks=RNN）吧XDD
 
 《循神网诗选》中，标题和署名是模仿得最难以分辨的，能一眼看出是机器胡诌的极少——例如有一则标题很长的诗。但是诗的内容总体就是胡言乱语了。不过还有一些有意思的句子：“萬里曙山牢”，用“萬里”“牢”形容山，很形象啊；“春風寒酒憔悴殺”，用的词“寒”“憔悴”意象很相近啊。不过由于前言不搭后语，整联写得好的比较少，《循选》读下来，似乎就“秋水燕蘭樹，春暉漫柳霧”还有对仗工整之处。不过刚刚学诗的循神网来说也是个奇迹，循神网真是骨骼精奇啊！
 

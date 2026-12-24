@@ -21,7 +21,7 @@ Category: tech
 
 下图显示了矩阵乘法的最一般做法：
 
-![image](/images/mm-CUDA/without-tiling.png)
+![image]({static}/images/mm-CUDA/without-tiling.png)
 
 CUDA pseudo-code如下：
 
@@ -61,7 +61,7 @@ __global__ void matrix_mul(unsigned char *A, unsigned char *B, unsigned char *C,
 
 针对最一般的做法的优化是一种很普遍的算法，有的文献（如Hennessy and Patterson的经典教材《Computer Architecture: A Quantitative Approach》）称为blocking，有的（如CUDA的offical guide）称之为tiling。如下图所示，黄色正方形被称为tile，因此我们这里也称这种algorithm为square-tiling算法。
 
-![image](/images/mm-CUDA/square-tiling.png)
+![image]({static}/images/mm-CUDA/square-tiling.png)
 
 CUDA pseudo-code如下，在CUDA offical guide上也可以看到类似范例：
 
@@ -121,7 +121,7 @@ tiling algorithm用shared memory作为memory access的cache，既可以改善loc
 ## 一般化的Tiling Algorithm ##
 
 我的generalization如下图所示：
-![image](/images/mm-CUDA/tiling.png)
+![image]({static}/images/mm-CUDA/tiling.png)
 
 如何调整tile大小的参数（tileWidthRow, tileWidthCol, tileDepth）属于paper的范畴，这里略去不谈，只讲如何写代码。
 

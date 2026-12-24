@@ -62,9 +62,9 @@ Category: tech
 
 3.在`TexturePacker`中将第一级目录（例如`tp_proj/${lang}/common1`）拖进右边的Sprites栏，导出的plist和png指定到项目的目标资源目录下。plist和png的命名还是按规范来（例如上例就是`common1.png`和`common1.plist`）。这时候点击Publish按钮就可以生成图集了。
 
-![image](/images/ui-workflow/1_1_tp.png)
+![image]({static}/images/ui-workflow/1_1_tp.png)
 
-![image](/images/ui-workflow/1_2_tp.png)
+![image]({static}/images/ui-workflow/1_2_tp.png)
 
 - __注意：在`TexturePacker`的"Size constraints"选项里选Any Size，不要选择默认的POT！__
 
@@ -76,51 +76,51 @@ Category: tech
 
 4.新建`cocostudio`项目，导入资源时选择之前放图片的二级目录（例如`tp_proj/${lang}/common1/common1`）：
 
-![image](/images/ui-workflow/2_1_import.png)
+![image]({static}/images/ui-workflow/2_1_import.png)
 
-![image](/images/ui-workflow/2_2_import.png)
+![image]({static}/images/ui-workflow/2_2_import.png)
 
-![image](/images/ui-workflow/2_3_import.png)
+![image]({static}/images/ui-workflow/2_3_import.png)
 
 5.新建合图(Sprite Sheet)文件，注意文件名必须是之前`TexturePacker`所导出的图集名字：
 
-![image](/images/ui-workflow/3_1_csi.png)
+![image]({static}/images/ui-workflow/3_1_csi.png)
 
-![image](/images/ui-workflow/3_2_csi.png)
+![image]({static}/images/ui-workflow/3_2_csi.png)
 
-![image](/images/ui-workflow/3_3_csi.png)
+![image]({static}/images/ui-workflow/3_3_csi.png)
 
 6.在合图文件中把相应的导入资源拖进去：
 
-![image](/images/ui-workflow/4_1_csi.png)
+![image]({static}/images/ui-workflow/4_1_csi.png)
 
 这时资源左上角会有记号：
 
-![image](/images/ui-workflow/4_3_csi.png)
+![image]({static}/images/ui-workflow/4_3_csi.png)
 
 - _注意：右侧的设置（如“最大尺寸”）要与`TexturePacker`的设置一致。_
 
-![image](/images/ui-workflow/4_2_csi.png)
+![image]({static}/images/ui-workflow/4_2_csi.png)
 
 - _注意：如果你之前的plist和png文件的实际资源目录和cocos资源搜索路径不同（比方说实际资源目录是资源搜索路径下的atlases目录），做好合图文件后需要在`cocostudio`新建一个atlases文件夹，把所有合图文件移到atlases下。只是因为目前项目搜索路径不包括atlases，需要把这一相对路径写入对应的csb里，否则`cocos2d-x`的`SpriteFrameCache`将无法正确找到图集。_
 
 7.现在可以新建Node/Layer/Scene来做具体某个系统的界面了，资源都是直接用导入的图片，接下来都是平常做UI的流程了。不过最好别引入`cocostudio`默认的UI资源，例如按钮默认的图片，把按钮三种状态的图都填了：
 
-![这是cocostudio默认的按钮三种状态的图](/images/ui-workflow/5_1_button.png)
+![这是cocostudio默认的按钮三种状态的图]({static}/images/ui-workflow/5_1_button.png)
 
-![[不推荐的方式]没有指定按钮disabled状态的图片](/images/ui-workflow/5_2_button.png)
+![[不推荐的方式]没有指定按钮disabled状态的图片]({static}/images/ui-workflow/5_2_button.png)
 
-![[推荐的方式]指定按钮三种状态的图片](/images/ui-workflow/5_3_button.png)
+![[推荐的方式]指定按钮三种状态的图片]({static}/images/ui-workflow/5_3_button.png)
 
 - 关于`cocostudio` v2.1beta使用注意事项，之后会继续谈。
 
 8.点击Publish，这时候我们只需要把`cocostudio`项目目录中res下的csb文件拷到资源目录下面就可以啦！
 
-![image](/images/ui-workflow/6_2_publish.png)
+![image]({static}/images/ui-workflow/6_2_publish.png)
 
 当然，别忘了把`cocostudio`项目相关的图片、ccs、csd、csi等文件都加到版本控制里。
 
-![image](/images/ui-workflow/6_1_proj.png)
+![image]({static}/images/ui-workflow/6_1_proj.png)
 
 9.对于多语言版本，一般很少需要做编辑UI界面的改动，只需要更新对应`tp_proj/${lang}`下的图片资源，生成相应的图集即可。
 
@@ -155,7 +155,11 @@ Category: tech
 - A:
 图片同名自然好找的啦，那样你就不用问了。如果不同名呢？嘿嘿，本渣早就想到了，写好了[脚本](https://gist.github.com/yszheda/05382886bdbd3abd279a)，支持搜索与指定的文件内容相同的文件、以及搜索所有与指定目录里文件内容相同的文件：
 
-[Code: find_texture.py]
+[`find_texture.py`]({static}/samples/find_texture.py)
+
+```python
+--8<-- "find_texture.py"
+```
 
 - __Q. 我想把一些图片资源从一张图集里移到另一张图集里，或者把某些图片删掉，会影响到用到这些资源的`cocostudio`项目，该怎么办？__
 
@@ -164,13 +168,29 @@ Category: tech
 本渣也考虑到了，好在`cocostudio`项目文件不过就是些`XML`嘛，果断写了一些自动化脚本。
 你只需要把`cocostudio`下的资源整理好（例如移动或删除）——相信聪明的你已经想到：只需要把`TexturePacker`项目所管理的图片资源整理好，运行下前面提到的同步脚本就可以，不用再在`cocostudio`项目里再整理一遍——运行下`refresh_cocostudio_proj.sh`就可以了：
 
-[Code: cocostudio/bash/refresh_csi.sh]
+[`cocostudio/bash/refresh_csi.sh`]({static}/samples/cocostudio/bash/refresh_csi.sh)
 
-[Code: cocostudio/bash/refresh_csd.sh]
+```bash
+--8<-- "cocostudio/bash/refresh_csi.sh"
+```
 
-[Code: cocostudio/bash/refresh_ccs.sh]
+[`cocostudio/bash/refresh_csd.sh`]({static}/samples/cocostudio/bash/refresh_csd.sh)
 
-[Code: cocostudio/bash/refresh_cocostudio_proj.sh]
+```bash
+--8<-- "cocostudio/bash/refresh_csd.sh"
+```
+
+[`cocostudio/bash/refresh_ccs.sh`]({static}/samples/cocostudio/bash/refresh_ccs.sh)
+
+```bash
+--8<-- "cocostudio/bash/refresh_ccs.sh"
+```
+
+[`cocostudio/bash/refresh_cocostudio_proj.sh`]({static}/samples/cocostudio/bash/refresh_cocostudio_proj.sh)
+
+```bash
+--8<-- "cocostudio/bash/refresh_cocostudio_proj.sh"
+```
 
 肿么又是shell？用渣win的筒子们，本渣没有放弃你们，有`Python`版！还好，这些写起来可没有之前找`rsync`的`Python`库那么麻烦......
 这些脚本都放到了[这里](https://github.com/yszheda/cocostudio_scripts)
@@ -186,7 +206,11 @@ Category: tech
 
 唉，本渣造你们和我一样懒啦，早就写了批量更新`TexturePacker`的tps项目文件的[脚本](https://gist.github.com/yszheda/655d565e832b38beeb098ccfca68b684)。另外，本渣还发现，tps里记录的是文件的相对路径，由于一些人放的相对路径与项目版本控制主线里的相对路径不一致产生了问题，有的甚至还带有中文路径，脚本里也做了相应的检查和处理。
 
-[Code: refresh_tps.py]
+[`refresh_tps.py`]({static}/samples/refresh_tps.py)
+
+```python
+--8<-- "refresh_tps.py"
+```
 
 # Future Works #
 

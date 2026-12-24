@@ -92,14 +92,14 @@ function MyPackage.formatAllLabels(layout, formatFunc)
 end
 ```
 
-_NOTE:关于`MyPackage`请参见[另一篇博文](http://galoisplusplus.coding.me/blog/2015/05/01/quickx-tips/)_
+_NOTE:关于`MyPackage`请参见[另一篇博文]({filename}/2015-05-01-quickx-tips.markdown)_
 
 
 ## quickx按钮显示异常 ##
 ### 现象 ###
 quickx的按钮在某些清理`TextureCache`/`SpriteFrameCache`的情况下（例如在app切换到后台/收到内存警告时调用`removeUnusedSpriteFrames`/`removeUnuserdTextures`）会出现显示问题，一种常见的问题便是按钮的点击状态和正常状态的图片不同，在点击时按钮会消失不见。
-这个现象的原因是quickx的`UIButton`实现只`addChild`了当前状态的`sprite`，其他状态的`sprite`未曾被`retain`，只是在状态切换时才动态生成，这就导致了非当前状态的Texture/SpriteFrame很可能会因为`reference count`（关于何为`reference count`可以参考本渣另一篇博文[cocos2d-x V3.x内存管理分析](http://galoisplusplus.coding.me/blog/2014/07/30/memory-management-in-cocos2d-x-v3/)）不大于1而被清理出内存。
+这个现象的原因是quickx的`UIButton`实现只`addChild`了当前状态的`sprite`，其他状态的`sprite`未曾被`retain`，只是在状态切换时才动态生成，这就导致了非当前状态的Texture/SpriteFrame很可能会因为`reference count`（关于何为`reference count`可以参考本渣另一篇博文[cocos2d-x V3.x内存管理分析]({filename}/2014-07-30-memory-management-in-cocos2d-x-v3.markdown)）不大于1而被清理出内存。
 
 ### 建议 ###
 本渣改了quickx `UIButton`的内部实现，采用了类似2dx中`Widget`类`ccui.Button`的方式，保证在初始化按钮时它的每个状态的`sprite`都被`retain`过。
-本渣的改动请参考[另一篇博文](http://galoisplusplus.coding.me/blog/2015/07/06/patch-for-quickx-button/)。
+本渣的改动请参考[另一篇博文]({filename}/2015-07-06-patch-for-quickx-button.markdown)。

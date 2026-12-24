@@ -5,7 +5,7 @@ Tags: Linux, CS, tech, chmod, sudo, pkexec, acl, linux, Linux, UNIX, 777, 恢复
 Slug: 20160216-how-to-fix-wrong-chmod-777-problem
 Category: tech
 
-继我[不久前犯二](http://galoisplusplus.coding.me/blog/2016/02/02/how-to-restore-deleted-file-in-linux/)之后，今天一位同事小伙伴也逗逼了，给`/etc/sudoers`加了777权限...6666结果`sudo`就悲剧了：
+继我[不久前犯二]({filename}/2016-02-02-how-to-restore-deleted-file-in-linux.markdown)之后，今天一位同事小伙伴也逗逼了，给`/etc/sudoers`加了777权限...6666结果`sudo`就悲剧了：
 ```
 sudo: /etc/sudoers is mode 0777, should be 0440
 sudo: no valid sudoers sources found, quitting 

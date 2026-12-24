@@ -15,7 +15,7 @@ Category: music
 
 巧的是，在Koopman大师走后不久，他的“好基友”Savall也带着自己的晚星21世纪古乐团（Hesperion XXI）来魔都了。不过Savall带来的“Ibn Battuta的东方游记”世界首演其实是世界音乐大串烧，而非通常意义上的古乐音乐会。尽管曲目编排[失之严谨](https://www.douban.com/note/589635029/)，加的几首琵琶和古筝曲打乱了时间编年史的顺序，显得不伦不类，但演奏本身还是挺出色的。自从上回在台北听印度音乐以来，我已经很久没在现场听过这种类型的音乐了，这次也算过了一把瘾吧。
 
-如果非要在16年听的古乐音乐会中评出一场最佳的话，那么我心目中的 Top.1 非“厕公”William Christie与“繁盛艺术”（Les Arts Florissants）的第七版“声之花园”莫属了。在这场音乐会之前，我就特别期待，还做了一些[功课](http://galoisplusplus.coding.me/blog/2016/10/10/Le-Jardin-des-Voix/)，而他们的演出甚至还[超出了我的期待](http://galoisplusplus.coding.me/blog/2016/10/16/Le-Jardin-des-Voix/)：不仅演奏、演唱本身非常出色，而且曲目、道具、舞台表演均经过精心编排与设计。
+如果非要在16年听的古乐音乐会中评出一场最佳的话，那么我心目中的 Top.1 非“厕公”William Christie与“繁盛艺术”（Les Arts Florissants）的第七版“声之花园”莫属了。在这场音乐会之前，我就特别期待，还做了一些[功课]({filename}/2016-10-10-Le-Jardin-des-Voix.markdown)，而他们的演出甚至还[超出了我的期待]({filename}/2016-10-16-Le-Jardin-des-Voix.markdown)：不仅演奏、演唱本身非常出色，而且曲目、道具、舞台表演均经过精心编排与设计。
 
 16年还有一些形式也很新颖的古乐音乐会，其中就包括了Tafelmusik Baroque Orchestra的“巴赫与莱比锡的故事”。TBO是我很喜爱的一支古乐团，15年Sony清算了她们在Vivarte、DHM等自家厂牌的录音，我就剁了一套，这套也是我16年喜欢听的包子之一。这次演出还是由她们的“灵魂人物”、前音乐总监Lamon带团来——我之前还以为会由客座首席指挥Weil来带呢——自然要去听啦XD。TBO的这场音乐会采用了演奏+旁白+多媒体放映的方式，请了广播主播张明先生担任主持人，由乐团bass手Alison Mackay女士撰写故事。Mackay女士的剧本很有意思：一开始竟然是从阿波罗和墨丘利的历史传说开始，中间还穿插着相关古乐器（如羊肠弦、羽管键琴等等）制作和巴赫乐谱用纸的故事，最后又回到了阿波罗和墨丘利。
 
@@ -73,7 +73,7 @@ Category: music
 
 # 歌剧和声乐recital #
 
-16年听的最佳歌剧非[郑明勋大师指挥斯卡拉歌剧院的威尔第《西蒙·波卡涅拉》](http://galoisplusplus.coding.me/blog/2016/09/04/Simon-Boccanegra/)莫属了——其实我也只听了这场歌剧XD。
+16年听的最佳歌剧非[郑明勋大师指挥斯卡拉歌剧院的威尔第《西蒙·波卡涅拉》]({filename}/2016-09-04-Simon-Boccanegra.markdown)莫属了——其实我也只听了这场歌剧XD。
 
 15年错过了Ian Bostridge在魔都的recital，16年年初Ian Bostridge再次来沪，这次一同前来的还有著名的OAE（Orchestra of the Age of Enlightenment），这场音乐会也让我成为了IB粉，希望以后能有机会现场听他唱艺术歌曲（据说IB去对岸唱“冬之旅”，好生羡慕...）。
 
@@ -87,6 +87,6 @@ Category: music
 
 # 当代音乐 #
 
-年中的时候，被石头安利去听了[“大米”Damien Rice的专场音乐会](http://galoisplusplus.coding.me/blog/2016/05/25/damien-rice/)，这是我第一回现场听民谣——其实我平时都很少听流行乐——发现米叔竟玩了Lucier、Schaeffer等人的路子，实在是服！（这句真心不是黑XD）
+年中的时候，被石头安利去听了[“大米”Damien Rice的专场音乐会]({filename}/2016-05-25-damien-rice.markdown)，这是我第一回现场听民谣——其实我平时都很少听流行乐——发现米叔竟玩了Lucier、Schaeffer等人的路子，实在是服！（这句真心不是黑XD）
 
 说到当代音乐，Arvo Pärt的tintinnabuli作品是为数不多我喜欢的当代音乐。近两年魔都有几次上演他的作品，可栖我都错过了。年底来的爱沙尼亚的两支团——爱沙尼亚爱乐合唱团和塔林室内乐团——都是ECM帕特作品录音的老面孔，我也总算是如愿听了一回现场。那天恰好是感恩节，他们最后演的是“感恩赞美诗”，我感到被延绵不绝的A和属音D所包裹，和开头的“纪念布里顿”相似。当然，那晚更大的收获还是和钟神的交流了，膜拜一发在研读勋伯格那本“音乐思想”手稿的大神XD。

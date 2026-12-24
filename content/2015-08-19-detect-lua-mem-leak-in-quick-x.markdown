@@ -22,13 +22,29 @@ git clone https://github.com/cloudwu/lua-snapshot.git
 
 在`cocos2d-x/cocos/scripting/lua-bindings/manual/lua-snapshot/`目录中添加如下文件：
 
-[Code: lua-snapshot/lua_snapshot_extensions.h]
+[`lua-snapshot/lua_snapshot_extensions.h`]({static}/samples/lua-snapshot/lua_snapshot_extensions.h)
 
-[Code: lua-snapshot/lua_snapshot_extensions.c]
+```cpp
+--8<-- "lua-snapshot/lua_snapshot_extensions.h"
+```
 
-[Code: lua-snapshot/lua_cocos2dx_snapshot_manual.h]
+[`lua-snapshot/lua_snapshot_extensions.c`]({static}/samples/lua-snapshot/lua_snapshot_extensions.c)
 
-[Code: lua-snapshot/lua_cocos2dx_snapshot_manual.cpp]
+```c
+--8<-- "lua-snapshot/lua_snapshot_extensions.c"
+```
+
+[`lua-snapshot/lua_cocos2dx_snapshot_manual.h`]({static}/samples/lua-snapshot/lua_cocos2dx_snapshot_manual.h)
+
+```cpp
+--8<-- "lua-snapshot/lua_cocos2dx_snapshot_manual.h"
+```
+
+[`lua-snapshot/lua_cocos2dx_snapshot_manual.cpp`]({static}/samples/lua-snapshot/lua_cocos2dx_snapshot_manual.cpp)
+
+```cpp
+--8<-- "lua-snapshot/lua_cocos2dx_snapshot_manual.cpp"
+```
 
 然后找到`lua_module_register.h`文件，在`lua_module_register`函数中添加
 ```
@@ -39,7 +55,11 @@ git clone https://github.com/cloudwu/lua-snapshot.git
 #include "lua-snapshot/lua_cocos2dx_snapshot_manual.h"
 ```
 
-[Code: lua-snapshot/lua_module_register.h]
+[`lua-snapshot/lua_module_register.h`]({static}/samples/lua-snapshot/lua_module_register.h)
+
+```cpp
+--8<-- "lua-snapshot/lua_module_register.h"
+```
 
 # 使用 #
 

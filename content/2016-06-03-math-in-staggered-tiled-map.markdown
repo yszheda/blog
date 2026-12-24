@@ -13,13 +13,13 @@ Category: tech
 
 不解释，有图有真相XD
 
-![Orthogonal Tiled Map](/images/tiled-map/orthogonal.png)
+![Orthogonal Tiled Map]({static}/images/tiled-map/orthogonal.png)
 
-![Isometric Tiled Map](/images/tiled-map/isometric.png)
+![Isometric Tiled Map]({static}/images/tiled-map/isometric.png)
 
-![Hexagonal Tiled Map](/images/tiled-map/hexagonal(staggered).png)
+![Hexagonal Tiled Map]({static}/images/tiled-map/hexagonal(staggered).png)
 
-![Staggered Tiled Map](/images/tiled-map/staggered.png)
+![Staggered Tiled Map]({static}/images/tiled-map/staggered.png)
 
 # 判断区域相交 #
 
@@ -31,7 +31,7 @@ Category: tech
 
 下面我们还是通过图片来看看Staggered Tiled Map的坐标：
 
-![image](/images/tiled-map/odd-height-original-coord.png)
+![image]({static}/images/tiled-map/odd-height-original-coord.png)
 
 为了方便起见，我们把向下作为y轴正方向，我们可以发现上面的坐标(x, y)有着如下规律：
 
@@ -48,13 +48,13 @@ y = rowNum - 1
 
 看上去好像不复杂，但要列出直线方程呢？比如以下两种可作为平行四边形瓦片区域的边的直线：
 
-![image](/images/tiled-map/row_line.png)
+![image]({static}/images/tiled-map/row_line.png)
 
-![image](/images/tiled-map/column_line.png)
+![image]({static}/images/tiled-map/column_line.png)
 
 一时半会懵逼了吧？使问题复杂的正是这些公式需要判断奇偶性，能不能把奇偶性判断拿掉呢？当然可以，做坐标转换就可以了，让我们先看一张直观的坐标转换结果图：
 
-![image](/images/tiled-map/odd-height-new-coord.png)
+![image]({static}/images/tiled-map/odd-height-new-coord.png)
 
 这相当于做了如下的坐标转换：
 

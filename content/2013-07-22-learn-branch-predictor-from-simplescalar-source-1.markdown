@@ -211,11 +211,11 @@ Lable_loop: ...
 不难看出，这样的1-bit saturating counter忠实地模拟了我们之前所用的”branch历史“的行为。
 整个方法的原理图如下图所示：
 
-![image](/images/branch-predictor/bimodal.png)
+![image]({static}/images/branch-predictor/bimodal.png)
 
 另外，当我们审视1-bit saturating counter的update logic，我们会发现counter的更新值（新的状态）取决于counter的旧值（旧的状态）和当前branch实际的跳转情况（输入），这是一个finite-state Moore machine：
 
-![image](/images/branch-predictor/FSM-LT.png)
+![image]({static}/images/branch-predictor/FSM-LT.png)
 
 接下来让我们来看看1-bit saturating counter会有什么问题。
 假设我们之前例子中的循环体会被执行不止一次——这也是很常见的情况，例如在嵌套循环（nested loop）当中：
@@ -347,7 +347,7 @@ Outer_loop:
 
 这时我们的finite state machine就如下图：
 
-![image](/images/branch-predictor/FSM-2bit-0.png)
+![image]({static}/images/branch-predictor/FSM-2bit-0.png)
 
 再跑一遍之前的例子。
 假设```bne r1, r2, Inner_loop```这条指令的跳转历史初始为Weakly Not Taken，同样跑一遍上述for循环遇到```bne r1, r2, Inner_loop```指令的情况如下表：
@@ -423,9 +423,9 @@ Outer_loop:
 
 值得一提的是，用2-bit counter来实现并非只有上述方法。以下这几种FSM同样可以，例如采用第一个FSM的话，则连续发生两次Not Taken时就设为Strongly Not Taken。
 
-![image](/images/branch-predictor/FSM-2bit-1.png)
-![image](/images/branch-predictor/FSM-2bit-2.png)
-![image](/images/branch-predictor/FSM-2bit-3.png)
+![image]({static}/images/branch-predictor/FSM-2bit-1.png)
+![image]({static}/images/branch-predictor/FSM-2bit-2.png)
+![image]({static}/images/branch-predictor/FSM-2bit-3.png)
 
 再拓展开去，PHT的entry可以是任意位（bit）的saturating counter，counter的位数（width）越多，predictor的更新就越不敏感。
 不过实际上不会用到太多bit，2 bit和3 bit是最常见的（例如Alpha 21264就用的是3-bit saturating counter）。

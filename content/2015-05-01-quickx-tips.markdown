@@ -4,7 +4,7 @@ description: quick-cocos2d-x tips
 Tags: cocos2d-x, CS, tech, cocos2d-x quick-cocos2d-x quickx cocos2d cocos game gameDev 游戏开发 游戏 手游开发 手游 手机游戏
 Slug: 20150501-quickx-tips
 Category: tech
-承接[上一篇](http://galoisplusplus.coding.me/blog/2015/01/04/quick-cocos2d-x-pitfalls/)，这篇主要谈谈本渣在quickx用的一些脚本或自己折腾的一些定制，本文也将不时更新。
+承接[上一篇]({filename}/2015-01-04-quick-cocos2d-x-pitfalls.markdown)，这篇主要谈谈本渣在quickx用的一些脚本或自己折腾的一些定制，本文也将不时更新。
 
 如无特殊说明，相关函数放在一个`MyPackage`的lua global table中：
 

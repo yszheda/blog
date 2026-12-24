@@ -23,13 +23,13 @@ Slug: 2023-12-28-Someone-Is-Going-To-Come-reading-notes
 
 其中，人物之间的注视承担着更深层次的意义。正如普鲁斯特在《追忆》中对注视希尔贝特的描述（“我朝她望着，起先我的目光不只是眼睛的代言人，种种不安和愣证的感觉都迫不及待地想从眼睛的窗户探身出来，那道目光则竭力想去接触，去捕获，去掳走它注视的这个肉体以及其中的灵魂”），注视意味着eye contact，意味着对方的形象触摸到了自己的视网膜，也许还意味着进一步的接触：从视觉的接触，到想象中的接触，到肢体上的接触，甚至成为某种占有。《有人将至》中，Man对于She的注视显然就含有欲望的内涵。而也正是She和Man的注视，点燃了He的嫉妒。所以，当嫉妒中的He质问She时，下意识地不断强调“looking”
 
-![image](/images/fosse/sigtc-0.webp)
+![image]({static}/images/fosse/sigtc-0.webp)
 
 在He的想象中，这种注视进一步变成了种种亲昵的接触（“sit down next to you”“lean against him ”）
 
-![image](/images/fosse/sigtc-1.webp)
+![image]({static}/images/fosse/sigtc-1.webp)
 
-![image](/images/fosse/sigtc-2.webp)
+![image]({static}/images/fosse/sigtc-2.webp)
 
 He的奥赛罗综合症谵妄话语表明了他对于She的控制欲与占有欲，这种病态的嫉妒甚至希望阻隔对方与所有外人之间的所有联系——甚至连“看”也不行。这种对“看”的隔绝在《Film》中被形象化为人物遮住窗户、挡住镜子、撕破画像、赶走猫狗、盖住鸟笼和鱼缸的举动。
 当我们看到《有人将至》第二幕Man和He的形象，我们便更能理解剧的开头，为何He和She如此热衷于寻找一个远离其他所有的人、只有他们单独在一起的房子。可以说，这个ta们所认为的“单独在一起”“彼此相守”的“自己的房子”，其实是一个囚禁之所，就像普鲁斯特《追忆》里同样善妒的马塞尔囚禁女友阿尔贝蒂娜所在的住处。
@@ -67,50 +67,50 @@ Chris Marker《堤（La jetée）》《如果我有四头骆驼（Si j'avais qua
 
 《有人将至》的声音意象首先体现在，She和He这两个角色对于声音都有着某种极其敏感的感知：
 
-![image](/images/fosse/sigtc-3.webp)
+![image]({static}/images/fosse/sigtc-3.webp)
 
-![image](/images/fosse/sigtc-4.webp)
+![image]({static}/images/fosse/sigtc-4.webp)
 
-![image](/images/fosse/sigtc-5.webp)
+![image]({static}/images/fosse/sigtc-5.webp)
 
 脚步声和敲门声在这里作为来自外界的人的声音，带给ta们的是不安和绝望。这些“有人将至”的声音预兆，在福瑟的舞台上被处理为恐怖片的惊悚元素加以呈现。
 
 福瑟还用这种过于敏锐的听觉感知刻画了深陷嫉妒中的He奥赛罗式的想象，在这里，He甚至从She的嗓音中能听见不可听之物与未曾目睹之事：
 
-![image](/images/fosse/sigtc-6.webp)
+![image]({static}/images/fosse/sigtc-6.webp)
 
 ## 近乎无声的自然（大海）
 
 相比于He和She对于人的声音的过于敏感，外界的自然——主要是大海——对于ta们却几乎是无声的存在，ta们对于大海的描述只有浩瀚美丽的视觉感受（“The sea is so big ”“look how beautiful the sea is”。唯一一处提到声音的台词“when you hear the sea roaring and the waves crashing”只是来自ta们对暴风雨的想象）。这部剧中的He和She、以及福瑟很多剧作中的角色，就像易卜生《海上夫人》的Ellida一样，是迷恋海洋的“美人鱼”，大海给ta们带来了归属感与安全感：
 
-![image](/images/fosse/sigtc-7.webp)
+![image]({static}/images/fosse/sigtc-7.webp)
 
 有趣的是，我发现福瑟和易卜生也都不约而同塑造了男女情人角色与大海这种特殊的三角关系。《有人将至》的以下台词就体现了这一点，我们可以拿来对比《海上夫人》里Ellida、她的情人水手、还有大海的关系：
 
-![image](/images/fosse/sigtc-8.webp)
+![image]({static}/images/fosse/sigtc-8.webp)
 
 ## 语言的音乐性重复
 
 这部剧属于人的声音当中，除了脚步声和敲门声，最重要的就是人物的语言。而福瑟式的人物通过语言的重复，在舞台上呈现了某种音乐般的韵律。
 在这部戏的开头，She和He通过重复对方的某个词或某句话，形成文学修辞上的顶真或音乐技法上的对位的效果，就如帕赫贝尔（Pachelbel）著名的《D大调卡农》一般，以别有意味的开头攫取观众们的注意：
 
-![image](/images/fosse/sigtc-9.webp)
+![image]({static}/images/fosse/sigtc-9.webp)
 
-![image](/images/fosse/sigtc-10.webp)
+![image]({static}/images/fosse/sigtc-10.webp)
 
 除了不同人物台词的彼此重复模仿了多声部复调音乐之外，某段台词在不同时间点的反复出现也模仿了奏鸣曲式的呈现与再现。例如第一幕开头“together”“alone”的“呈示部”：
 
-![image](/images/fosse/sigtc-11.webp)
+![image]({static}/images/fosse/sigtc-11.webp)
 
-![image](/images/fosse/sigtc-12.webp)
+![image]({static}/images/fosse/sigtc-12.webp)
 
 以及最后一幕它们的“再现部”：
 
-![image](/images/fosse/sigtc-13.webp)
+![image]({static}/images/fosse/sigtc-13.webp)
 
 不过，福瑟笔下的语言并非只有复读机式的简单反复，以下He和She这段对话就呈现了另一种重复：
 
-![image](/images/fosse/sigtc-14.webp)
+![image]({static}/images/fosse/sigtc-14.webp)
 
 在这里，关于“resemblance”讨论的重复体现了某种逻辑的诡辩——无论She回答Man像不像他的祖母，都会成为He嫉妒的理由：如果She回答“像”，说明Man跟他祖母一样长得也很美；如果She回答“不像”，又说明She凝视并记住了Man的长相。He的语言中蕴含的嫉妒就像主调音乐的主音——或者用大提琴家罗斯特洛波维奇（Mstislav Rostropovich）讲解巴赫大提琴无伴奏组曲的比方，就如钉在将要被制成标本的蝴蝶身上的大头针，无论蝴蝶如何垂死挣扎，都挣脱不了这枚大头针的束缚。
 
@@ -120,7 +120,7 @@ Chris Marker《堤（La jetée）》《如果我有四头骆驼（Si j'avais qua
 
 其中最耐人寻味的静默是最后一幕。台上不再有人物之间的对话，只有He的独白和声音。长长的静默。只有He和She无言的动作。长长的静默。整部剧于斯结束。
 
-![image](/images/fosse/sigtc-15.webp)
+![image]({static}/images/fosse/sigtc-15.webp)
 
 当我在阅读这最后一幕时，福瑟的文字犹如普鲁斯特的玛德琳小蛋糕，在我脑中唤起了其他的审美经验：我想起了阿沃·帕特（Arvo Pärt）音乐中常常出现的重复的三和弦以及喧嚣之后的宁静，我想起了Alvin Lucier的声音艺术作品《I Am Sitting in a Room》，这部作品也启发了我对《有人将至》结局的理解。Lucier录下“I am sitting in the room”这句话，随后在不断回放并录音的循环中，通常被认为是信息载体的语言，在模拟信号与数字信号互相转换的有损过程中逐渐失真，最后几不可闻；而对于通常被认为是无意义噪音（unstructured sound）的环境的声音来说，这一过程却反而像是蒸馏和提纯，将它们从语言、音乐等structured sound中解放出来。《有人将至》的结尾，人的声音渐渐减少直至消失，会不会有异曲同工之妙呢？尽管福瑟的剧场提示没有明写，但在我脑海里导演的版本中，最后在这长长的静默里，角色和观众终于听到了非人的声音、环境的声音、大海的声音。后来我阅读贝克特的传记时，我发现贝克特甚至会把人的声音也表现为某种非人的声音（贝克特在导演自己戏剧作品时，会要求演员说台词采用一种非常严格的节奏和一种非常平淡的声音）。再联系到贝克特剧作人物形象常常表现出某种非人的特征（比如《快乐的日子》的Winnie、《终局》的Nagg和Nell、《不是我》的那张嘴），类似契里柯画作或Oskar Schlemmer的Triadic Ballet所表现的无机人体，福瑟笔下的人物是否也是异化后非人的存在？
 
@@ -132,35 +132,35 @@ Chris Marker《堤（La jetée）》《如果我有四头骆驼（Si j'avais qua
 
 上一篇文章《《有人将至》随想：（二）声音意象》对声音意象的分析也提到，最后一幕He结尾的台词
 
-![image](/images/fosse/sigtc-16.webp)
+![image]({static}/images/fosse/sigtc-16.webp)
 
 其实就是对第一幕开头She的台词的重复：
 
-![image](/images/fosse/sigtc-17.webp)
+![image]({static}/images/fosse/sigtc-17.webp)
 
 我们也不难找到其他He和She台词前后对调的地方，例如ta们关于“无人会来”“有人会来”的对话，第一幕中坚持“Someone is going to come”是She：
 
-![image](/images/fosse/sigtc-18.webp)
+![image]({static}/images/fosse/sigtc-18.webp)
 
 在第二幕中则变成了He：
 
-![image](/images/fosse/sigtc-19.webp)
+![image]({static}/images/fosse/sigtc-19.webp)
 
 又比如前文《《有人将至》随想：（一）图像意象》提到的He的嫉妒和占有欲，其实She对于入侵的第三者夺走对方的恐惧也是相似的，我们可以看第一幕相关的台词：
 
-![image](/images/fosse/sigtc-20.webp)
+![image]({static}/images/fosse/sigtc-20.webp)
 
-![image](/images/fosse/sigtc-21.webp)
+![image]({static}/images/fosse/sigtc-21.webp)
 
 再对比第二幕He的台词：
 
-![image](/images/fosse/sigtc-22.webp)
+![image]({static}/images/fosse/sigtc-22.webp)
 
 贝克特《等待戈多》中也有类似的角色可互换的设置，这里我不要脸地cue一哈之前写的一篇repo《2016柏林戏剧节德意志戏剧院版《等待戈多》杂感》😂：
 
-![image](/images/fosse/sigtc-23.webp)
+![image]({static}/images/fosse/sigtc-23.webp)
 
-![image](/images/fosse/sigtc-24.webp)
+![image]({static}/images/fosse/sigtc-24.webp)
 
 既然《等待戈多》里时间可以周而复始，我们可以想象《有人将至》也许也与此类似：后面也许He和She交换了角色，ta们为了“far away from all the others”，又找到了另一处可以“alone together”的房子，然后某个类似Man的someone（或许这次是勾搭He的Woman）又出现了…..
 

@@ -5,7 +5,7 @@ Tags: cocos2d-x, CS, tech, cocos2d-x, lua, quick, quickx, quick-cocos2d-x, cocos
 Slug: 20160116-tips-in-cocos2d-x-game
 Category: tech
 
-这次分享一个简单的小功能，在quick-cocos2d-x游戏中实现tips效果，以此作为[之前一篇博文](http://galoisplusplus.coding.me/blog/2015/05/01/quickx-tips/)的后续。tips的行为很简单：点击某个`node`（我们不妨称它为`target_node`）触发，当点击区域在`target_node`范围时出现`tips`，否则隐藏`tips`（有些情况需要指定有效点击范围不在某些node中，我们把这些node称为`exclude_nodes`）；当`target_node`位于屏幕左半边时，`tips`出现在`target_node`右侧；否则`tips`就出现在`target_node`左侧，`tips`和`target_node`有一个固定的水平间距（我们不妨定义为`DEFAULT_TIPS_DIST`）；`tips`和`target_node`底部对齐，但`tips`不能超过屏幕范围。
+这次分享一个简单的小功能，在quick-cocos2d-x游戏中实现tips效果，以此作为[之前一篇博文]({filename}/2015-05-01-quickx-tips.markdown)的后续。tips的行为很简单：点击某个`node`（我们不妨称它为`target_node`）触发，当点击区域在`target_node`范围时出现`tips`，否则隐藏`tips`（有些情况需要指定有效点击范围不在某些node中，我们把这些node称为`exclude_nodes`）；当`target_node`位于屏幕左半边时，`tips`出现在`target_node`右侧；否则`tips`就出现在`target_node`左侧，`tips`和`target_node`有一个固定的水平间距（我们不妨定义为`DEFAULT_TIPS_DIST`）；`tips`和`target_node`底部对齐，但`tips`不能超过屏幕范围。
 
 不废话，先上代码：
 
@@ -146,7 +146,7 @@ function setupTips(params)
 end
 ```
 
-关于`MyPackage.getPositionOfNode`、`MyPackage.callbackWrapper`等helper functions请参见[之前某篇博文](http://galoisplusplus.coding.me/blog/2015/05/01/quickx-tips/)。
+关于`MyPackage.getPositionOfNode`、`MyPackage.callbackWrapper`等helper functions请参见[之前某篇博文]({filename}/2015-05-01-quickx-tips.markdown)。
 
 上面的代码基本是很简单的，除了有几点需要额外说明一下：
 

@@ -59,7 +59,7 @@ xleftmargin=0.1\linewidth
 ```
 效果如下：
 
-![image](/images/listings.png)
+![image]({static}/images/listings.png)
 
 
 后来我在Stack Overflow上看到了这个问答:
@@ -68,7 +68,7 @@ xleftmargin=0.1\linewidth
 
 以下是我用minted显示的CUDA代码片段：
 
-![image](/images/minted.png)
+![image]({static}/images/minted.png)
 
 以上效果只需要在$\LaTeX$代码中将要显示的代码放在以下两行中间即可，非常方便：
 ```tex
@@ -95,7 +95,7 @@ PS.我的blog也是用Pygments来做代码高亮的。
 
 这方面，我早先试过用[xypic](http://xy-pic.sourceforge.net/)，xypic的\xymatrix已经基本能对付一般的关系图了，但我更看中的是它支持object。我也曾经用这一特性来画过一个parser输入输出的简单示意图：
 
-![image](/images/xypic.png)
+![image]({static}/images/xypic.png)
 
 生成这张图的tex源代码如下：
 ```tex
@@ -183,7 +183,7 @@ PS.我的blog也是用Pygments来做代码高亮的。
 
 例如下面这张图：
 
-![image](/images/graphviz.png)
+![image]({static}/images/graphviz.png)
 
 用DOT只需这么寥寥几行代码：
 ```dot

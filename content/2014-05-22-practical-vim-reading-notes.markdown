@@ -10,12 +10,12 @@ Category: tech
 
 后来在图书馆预约了这本书，等了许久它才轮流到我手上。这本书包含了121个Vim的Tips，总体上属于基础及稍进阶级别。
 我比较欣赏此书的还是各种范例，不少是实际使用Vim时经常会遇到的场景。此外，强大的Vim神器常常会提供给我们许多种解决方案来处理同一问题，该书也包含了一些方法论的探讨。
-读这本书的同时我也摘了一些笔记放到[我的个人wiki](http://yszheda.github.io/wiki/PracticalVim.html)上，部分示例也放上了录屏：
+读这本书的同时我也摘了一些笔记放到[我的个人wiki](https://yszheda.github.io/wiki/PracticalVim.html)上，部分示例也放上了录屏：
 
 <!-- more -->
 
-<object type="text/html" data="http://yszheda.github.io/wiki/PracticalVim.html" style="width:100%; height:100%">
-<p><a href="http://yszheda.github.io/wiki/PracticalVim.html">我的《Practical Vim》读书笔记</a></p>
+<object type="text/html" data="https://yszheda.github.io/wiki/PracticalVim.html" style="width:100%; height:100%">
+<p><a href="https://yszheda.github.io/wiki/PracticalVim.html">我的《Practical Vim》读书笔记</a></p>
 </object>
 
 尽管该书的不少技巧我之前早已知晓，但在整理笔记的过程中还是受益匪浅，颇有相见恨晚之感。由此我也推荐该书给Vim的入门者，相信它会让你的Vim技能有突飞猛进的进步。

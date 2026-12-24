@@ -5,7 +5,7 @@ Tags: tmux, tech, CS, tmux, snapshots, cron, bash, shell, 脚本, Archlinux, lin
 Slug: 20160807-take-tmux-snapshots-automatically-2
 Category: tech
 
-还记得本渣以前写的[给tmux现场做备胎的脚本](http://galoisplusplus.coding.me/blog/2014/02/23/take-tmux-snapshots-automatically/)吗？其实后来本渣就没再去拓展[这个脚本](https://gist.github.com/yszheda/9138288)了，不是因为之前的脚本运行得够好不需要再改了，而是在写好那个脚本那年，有一个工具横空出世，让本渣觉得再也不用造轮子了——好了，不卖关子了，这个工具就是`tmux`的[resurrect插件](https://github.com/tmux-plugins/tmux-resurrect)！
+还记得本渣以前写的[给tmux现场做备胎的脚本]({filename}/2014-02-23-take-tmux-snapshots-automatically.markdown)吗？其实后来本渣就没再去拓展[这个脚本](https://gist.github.com/yszheda/9138288)了，不是因为之前的脚本运行得够好不需要再改了，而是在写好那个脚本那年，有一个工具横空出世，让本渣觉得再也不用造轮子了——好了，不卖关子了，这个工具就是`tmux`的[resurrect插件](https://github.com/tmux-plugins/tmux-resurrect)！
 
 resurrect官方有一个[使用录屏](https://vimeo.com/104763018)
 
@@ -106,4 +106,4 @@ window  0       2       0       :-      c51f,95x28,0,0,2
 state   0
 ```
 
-啊哈，看起来思路和本渣[之前脚本](https://gist.github.com/yszheda/9138288)的[思路](http://galoisplusplus.coding.me/blog/2014/02/23/take-tmux-snapshots-automatically/)差不多嘛！只不过resurrect插件记录的信息更详细，还做了键绑定。resurrect的代码也不难懂，如果你对它的实现感兴趣的话可以去阅读一下啦～
+啊哈，看起来思路和本渣[之前脚本](https://gist.github.com/yszheda/9138288)的[思路]({filename}/2014-02-23-take-tmux-snapshots-automatically.markdown)差不多嘛！只不过resurrect插件记录的信息更详细，还做了键绑定。resurrect的代码也不难懂，如果你对它的实现感兴趣的话可以去阅读一下啦～

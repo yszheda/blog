@@ -5,7 +5,7 @@ Tags: cocos2d-x, CS, tech, cocos2d-x, cocos, cocos2d, 游戏开发, 手游开发
 Slug: 20160613-tips-about-tiled-map-in-quick-cocos2d-x
 Category: tech
 
-承接[上一篇文章](http://galoisplusplus.coding.me/blog/2016/06/03/math-in-staggered-tiled-map/)，再来聊聊一些coding方面的tips：
+承接[上一篇文章]({filename}/2016-06-03-math-in-staggered-tiled-map.markdown)，再来聊聊一些coding方面的tips：
 
 <!-- more -->
 
@@ -41,18 +41,18 @@ end
 
 # 如何获取tile的标记 #
 
-[上一篇文章](http://galoisplusplus.coding.me/blog/2016/06/03/math-in-staggered-tiled-map/)提到，对于不能放置在地图上禁止被编辑的区域，可以在相应的Tile做上标记。例如，我在Tiled Map里创建了一个叫"meta"的图层：
+[上一篇文章]({filename}/2016-06-03-math-in-staggered-tiled-map.markdown)提到，对于不能放置在地图上禁止被编辑的区域，可以在相应的Tile做上标记。例如，我在Tiled Map里创建了一个叫"meta"的图层：
 
-![image](/images/tiled-map/meta-layer.png)
+![image]({static}/images/tiled-map/meta-layer.png)
 
 在TileSet Properties里设置一个标记"Collidable"，表示禁止被编辑：
 
-![image](/images/tiled-map/tileset-properties.png)
+![image]({static}/images/tiled-map/tileset-properties.png)
 
 接下来就是用这个TileSet来刷图啦！
 
 那么我们如何在代码中获取这个标记呢？`FastTMX`和`TMXTiledMap`提供了一个方法`getPropertiesForGID(GID)`来获取GID所对应的tile的属性。
-那么新的问题又来了，`GID`这个索引又如何获取呢？还有另一个函数`getTileGIDAt()`，传入的参数就是[上次](http://galoisplusplus.coding.me/blog/2016/06/03/math-in-staggered-tiled-map/)所讲的tile坐标啦！
+那么新的问题又来了，`GID`这个索引又如何获取呢？还有另一个函数`getTileGIDAt()`，传入的参数就是[上次]({filename}/2016-06-03-math-in-staggered-tiled-map.markdown)所讲的tile坐标啦！
 现在你应该明白之前本渣为何要在那套坐标系下解决判断区域相交的问题了吧？
 
 ```
@@ -75,27 +75,27 @@ end
 
 # 关于tile的坐标 #
 
-[上回](http://galoisplusplus.coding.me/blog/2016/06/03/math-in-staggered-tiled-map/)提到Staggered Tiled Map的坐标系，其实这套坐标还和你的配置有关。本渣采用的配置是：
+[上回]({filename}/2016-06-03-math-in-staggered-tiled-map.markdown)提到Staggered Tiled Map的坐标系，其实这套坐标还和你的配置有关。本渣采用的配置是：
 
-![image](/images/tiled-map/stagger-setting.png)
+![image]({static}/images/tiled-map/stagger-setting.png)
 
 如果改变上述参数，那么你所得到的坐标也会不同，你不妨多试试啦～
 
 另外，即使上述参数不变，但如果你需要由某一点的坐标求出它所在tile的坐标的话，还需要注意Tiled Map的Y轴tile数目（之所以是Y轴，是因为上面`Staggered Axis`设置为`Y`）的奇偶性。这里也不解释了，直接上图最直观：
 
-![Y轴有奇数个tile（图中是五个），这里tile个数是这么算的：从最底端的tile沿斜线算与它有一条公共边的tile、一直算到最顶端的tile，例如从坐标(0, 4)(0, 3)(1, 2)(1, 1)到没有显示的(2, 0)](/images/tiled-map/odd-height-original-coord.png)
+![Y轴有奇数个tile（图中是五个），这里tile个数是这么算的：从最底端的tile沿斜线算与它有一条公共边的tile、一直算到最顶端的tile，例如从坐标(0, 4)(0, 3)(1, 2)(1, 1)到没有显示的(2, 0)]({static}/images/tiled-map/odd-height-original-coord.png)
 
-![Y轴有偶数个tile（图中是六个）](/images/tiled-map/even-height-original-coord.png)
+![Y轴有偶数个tile（图中是六个）]({static}/images/tiled-map/even-height-original-coord.png)
 
 # 更多Tiled Map Properties配置 #
 
 `Tile Layer Format`最好选择压缩的格式，这样生成的tmx文件比较小。
 
-![image](/images/tiled-map/tile-layer-format.png)
+![image]({static}/images/tiled-map/tile-layer-format.png)
 
 # 关于遮挡关系的排序函数 #
 
-[上一篇文章](http://galoisplusplus.coding.me/blog/2016/06/03/math-in-staggered-tiled-map/)还提到建筑及装饰物之间的遮挡关系处理，本渣制定了一套规则来对建筑及装饰物做排序。需要注意的是，lua的`table.sort`要求排序函数是stable的，所以最好给每个要被比较的对象（这里就是建筑或装饰物）一个独一无二的id，对于两者“相等”这种情况就定义为比较id大小即可。
+[上一篇文章]({filename}/2016-06-03-math-in-staggered-tiled-map.markdown)还提到建筑及装饰物之间的遮挡关系处理，本渣制定了一套规则来对建筑及装饰物做排序。需要注意的是，lua的`table.sort`要求排序函数是stable的，所以最好给每个要被比较的对象（这里就是建筑或装饰物）一个独一无二的id，对于两者“相等”这种情况就定义为比较id大小即可。
 
 以下给出示例的伪代码，其中`building`就是被封装过的建筑或装饰物对象：
 
