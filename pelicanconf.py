@@ -31,7 +31,7 @@ MARKDOWN = {
     },
     "output_format": "html5",
 }
-SECTIONS = {"tech": "技术", "music": "音乐", "reading": "阅读"}
+SECTIONS = {"tech": "技术", "music": "音乐", "reading": "阅读", "film": "影评"}
 
 
 def excerpt(html):

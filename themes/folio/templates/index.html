@@ -8,7 +8,7 @@
 <div class="meta"><time datetime="{{ post.date.date() }}">{{ post.date.strftime('%Y.%m.%d') }}</time><a href="{{ SITEURL }}/{{ post.category.url }}">{{ SECTIONS.get(post.category.slug,post.category.name) }}</a></div>
 <a class="story" href="{{ SITEURL }}/{{ post.url }}">
 <h2>{{ post.title }}</h2>
-<p>{{ post.content|excerpt|truncate(180,true)|e }}</p>
+<p>{% if post.review_url %}评《{{ post.subject|e }}》 · {% endif %}{{ post.content|excerpt|truncate(180,true)|e }}</p>
 </a>
 </article>
 {% endfor %}

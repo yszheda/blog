@@ -13,6 +13,13 @@
 <article class="post">
 <div class="meta"><time>{{ article.date.strftime('%Y.%m.%d') }}</time><a href="{{ SITEURL }}/{{ article.category.url }}">{{ SECTIONS.get(article.category.slug,article.category.name) }}</a></div>
 <h1>{{ article.title }}</h1>
+{% if article.review_url %}
+<div class="review-info">
+<span>评<a href="{{ article.subject_url|e }}">《{{ article.subject|e }}》</a></span>
+<a href="{{ article.review_url|e }}">豆瓣原文 ↗</a>
+{% if article.spoiler == 'yes' %}<span>含剧透</span>{% endif %}
+</div>
+{% endif %}
 <div class="prose">{{ article.content|typeset }}</div>
 {% for tag in article.tags|unique(attribute='slug') %}<a class="tag" href="{{ SITEURL }}/{{ tag.url }}"># {{ tag.name|e }}</a>{% endfor %}
 {% if DISQUS_SHORTNAME and article.status == 'published' %}
