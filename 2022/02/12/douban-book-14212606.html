@@ -24,13 +24,18 @@
 </nav>
 </header>
 <main><article class="post">
+<div class="review-heading">
+<a class="cover" href="https://book.douban.com/subject/26756298/">
+<img src="https://yszheda.github.io/blog/images/covers/14212606.webp" alt="《三境邊界祕話》书封">
+</a>
+<div>
 <div class="meta"><time>2022.02.12</time><a href="https://yszheda.github.io/blog/category/reading.html">阅读</a></div>
 <h1>稍显不成熟的习作</h1>
 <div class="review-info">
 <span>评<a href="https://book.douban.com/subject/26756298/">《三境邊界祕話》</a></span>
 <a href="https://book.douban.com/review/14212606/">豆瓣原文 ↗</a>
 <span>含剧透</span></div>
-<div class="prose"><p>《三境边界秘话》从第一人称和第二人称的倒换已经猜到是叙述者的精分了，从警长和巡山员的话也可以猜到是精分后的“我”的臆想。虽然这是作者有意设计的，但仍然觉得某些特意夹杂哲理的对白（比如“最大的危险不是死在森林，而是在那里失去理智”“人类的梦境困在森林隐藏的一面”）太过生硬，不像是这些身份的人物会说的话。小说在最后一节揭开谜底在我看来更是败笔，这相当于小说的可能性都被堵死了。即使抛开过于平庸的情节设计不谈——毕竟作者Eric Faye自己说这是一部关于“恐惧”的小说——小说对于“恐惧”氛围的塑造个人觉得也挺失败的，通过一个谵妄症患者的视角将人的非理性精神世界外化为森林的想法挺好，可惜文本让我觉得浪费了这一巧思。</p>
+</div></div><div class="prose"><p>《三境边界秘话》从第一人称和第二人称的倒换已经猜到是叙述者的精分了，从警长和巡山员的话也可以猜到是精分后的“我”的臆想。虽然这是作者有意设计的，但仍然觉得某些特意夹杂哲理的对白（比如“最大的危险不是死在森林，而是在那里失去理智”“人类的梦境困在森林隐藏的一面”）太过生硬，不像是这些身份的人物会说的话。小说在最后一节揭开谜底在我看来更是败笔，这相当于小说的可能性都被堵死了。即使抛开过于平庸的情节设计不谈——毕竟作者Eric Faye自己说这是一部关于“恐惧”的小说——小说对于“恐惧”氛围的塑造个人觉得也挺失败的，通过一个谵妄症患者的视角将人的非理性精神世界外化为森林的想法挺好，可惜文本让我觉得浪费了这一巧思。</p>
 <p>至于被作者当作《秘话》衍生出的“卫星”的八篇微型小说，则更显稚嫩。</p>
 <p>《一个动作》俄瑞斯忒斯弑母故事新编，读起来就像以前我读中学时读的中考作文选里的范文，构思上有小机灵，但Eric Faye写得太确定了，为啥要明说这是一场三十世纪以后的表演呢？</p>
 <p>《兀之谜》很明显地模仿博尔赫斯和马尔克斯，特别是最后主人公物理数学家被41512的预言所扰的情节，基本就是照搬《百年孤独》里奥雷里亚诺破译羊毛卷的情节。我很不爽台版书封面封底那些“彩虹屁”（台版书最喜欢胡吹乱捧了）：“Eric Faye充分展现了一种独树一格的想象，已在奇幻之临界，接近比奥伊·卡萨雷斯和博尔赫斯”，确实不难发现作者在模仿这些大作家，但这种“窃书”不仅在文学上没有推陈出新的建树，而且《荷米斯》《兀之谜》也暴露了作者科学哲学素养之低。</p>
@@ -50,7 +55,7 @@ const trigger = thread.previousElementSibling;
 window.disqus_config = function () {
   this.page.url = thread.dataset.url;
   this.page.identifier = thread.dataset.id;
-  this.page.title = document.querySelector('.post > h1').textContent;
+  this.page.title = document.querySelector('.post h1').textContent;
 };
 trigger.addEventListener('click', () => {
   trigger.disabled = true;

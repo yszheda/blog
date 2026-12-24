@@ -24,13 +24,18 @@
 </nav>
 </header>
 <main><article class="post">
+<div class="review-heading">
+<a class="cover" href="https://movie.douban.com/subject/33402260/">
+<img src="https://yszheda.github.io/blog/images/covers/10425005.webp" alt="《国王与我》海报">
+</a>
+<div>
 <div class="meta"><time>2019.08.20</time><a href="https://yszheda.github.io/blog/category/film.html">影评</a></div>
 <h1>观剧碎碎念</h1>
 <div class="review-info">
 <span>评<a href="https://movie.douban.com/subject/33402260/">《国王与我》</a></span>
 <a href="https://movie.douban.com/review/10425005/">豆瓣原文 ↗</a>
 <span>含剧透</span></div>
-<div class="prose"><p>上半场内心OS：
+</div></div><div class="prose"><p>上半场内心OS：
 情节各种秀white savior蜜汁优越感，各种嘲讽泰国礼仪制度、夜郎自大、愚昧落后，真是醉，难不成最后要靠一个白人英语老师拯救国王和国家？
 O'Hara姨唱得真好，有Julie Andrews之风，但渡边谦叔的歌喉真是一言难尽😂
 下半场：
@@ -54,7 +59,7 @@ const trigger = thread.previousElementSibling;
 window.disqus_config = function () {
   this.page.url = thread.dataset.url;
   this.page.identifier = thread.dataset.id;
-  this.page.title = document.querySelector('.post > h1').textContent;
+  this.page.title = document.querySelector('.post h1').textContent;
 };
 trigger.addEventListener('click', () => {
   trigger.disabled = true;

@@ -24,13 +24,18 @@
 </nav>
 </header>
 <main><article class="post">
+<div class="review-heading">
+<a class="cover" href="https://movie.douban.com/subject/26789181/">
+<img src="https://yszheda.github.io/blog/images/covers/9509182.webp" alt="《痛苦》海报">
+</a>
+<div>
 <div class="meta"><time>2018.07.12</time><a href="https://yszheda.github.io/blog/category/film.html">影评</a></div>
 <h1>可以，这很杜拉斯</h1>
 <div class="review-info">
 <span>评<a href="https://movie.douban.com/subject/26789181/">《痛苦》</a></span>
 <a href="https://movie.douban.com/review/9509182/">豆瓣原文 ↗</a>
 <span>含剧透</span></div>
-<div class="prose"><p>港真，在看这部片子之前，我一直觉得杜拉斯小说是不可拍的，没有电影可以表现出杜拉斯文字里那种迷乱倒错而又多维丰富的魅力——就像著名的《情人（L'amant）》，即使如Jean-Jacques Annaud这样的大导演却也只能拍出一部中规中矩的情色剧情片。</p>
+</div></div><div class="prose"><p>港真，在看这部片子之前，我一直觉得杜拉斯小说是不可拍的，没有电影可以表现出杜拉斯文字里那种迷乱倒错而又多维丰富的魅力——就像著名的《情人（L'amant）》，即使如Jean-Jacques Annaud这样的大导演却也只能拍出一部中规中矩的情色剧情片。</p>
 <p>Emmanuel Finkiel导演和另一位编剧Jacques Fieschi无疑对于杜拉斯的文本甚是熟稔，电影中女主人公的梦魇镜头几乎处处可见小说中的细节（例如作家与Robert.L早夭的孩子）。然而，无论是文学抑或影视，好的改编作品必有取舍重构，而非追求面面俱到地拷贝镜像。这部电影主要改自杜拉斯的两部作品：《某先生，化名皮埃尔·拉比耶（Monsieur X. dit ici Pierre Rabier）》和与电影同名的《痛苦（La Douleur）》。前者谈恐惧，谈死亡，谈作家与盖世太保之间既是掌控对方命运的警察、又是被掌控的犯人的关系，电影中砍掉了原著中拉比耶的被捕和被审判，与后者衔接起来却更显天衣无缝。电影对后者的改编则将原著中日记形式的散乱材料重新组合理顺，Robert.L回家后如何恢复的部分被略去，让这个人物成为一个印象、一个名字，当片尾引述小说末尾</p>
 <blockquote>
 <p>我明白他知道，他知道每一天的每个时辰我都在想：“他没有死在集中营。”</p>
@@ -51,7 +56,7 @@ const trigger = thread.previousElementSibling;
 window.disqus_config = function () {
   this.page.url = thread.dataset.url;
   this.page.identifier = thread.dataset.id;
-  this.page.title = document.querySelector('.post > h1').textContent;
+  this.page.title = document.querySelector('.post h1').textContent;
 };
 trigger.addEventListener('click', () => {
   trigger.disabled = true;

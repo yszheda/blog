@@ -24,9 +24,14 @@
 </nav>
 </header>
 <main><article class="post">
+<div class="review-heading">
+<a class="cover" href="https://book.douban.com/subject/26747155/">
+<img src="https://yszheda.github.io/blog/images/covers/15627355.webp" alt="《开心的日子》书封">
+</a>
+<div>
 <div class="meta"><time>2023.12.18</time><a href="https://yszheda.github.io/blog/category/reading.html">阅读</a></div>
 <h1>《开心的日子》杂想</h1>
-<div class="prose"><h1 id="_1">伪装成对话的独白</h1>
+</div></div><div class="prose"><h1 id="_1">伪装成对话的独白</h1>
 <p>斯丛狄的《现代戏剧理论》论述了戏剧的三大要素（当下性、人际关系和事件）如何遭遇现代性危机、不同的剧作家又是如何尝试不同的解决之道，其中，传统戏剧对于人际关系的再现媒介就是对白。当我们阅读《快乐的日子》里的对白时我们不难发现，Winnie的喋喋不休大部分是讲给Willie听的，但回应她的却是话题终结者的一句话回应、读报的答非所问、甚至什么回应都没有。讽刺的是，对于这种近乎自言自语的无效沟通，Winnie却认为，要不是Willie的存在，就得学着自言自语了，她永远忍受不了这一点。这种伪装成对话的独白在品特《风景》里也出现了，只不过换成了丈夫不停对妻子说话，而妻子始终听不到似的也在自说自话。颇可玩味的是，这两对中年夫妇“所有能说的话怎么这么少，所有能说的话都说了”，但两部剧都以“爱”的台词收尾。</p>
 <h1 id="_2">人际关系</h1>
 <p>贝克特的不少剧作都是两个人一组，比如这部剧的Winnie和Willie，比如《等待戈多》里的Didi和Gogo以及Pozzo和Lucky（这两人组中还有一个和Willie一样喜欢睡觉），比如《终局》里的Hamm和Clov。两人之间的关系很多时候有一个是命令者一个是服从者，甚至演变成一种施虐受虐的关系，Winnie和Willie、Hamm和Clov都是如此。可当施虐者将自己的意志强加给对方时，又每每要对方确认“爱”。这种又爱又虐的剧场抽象表达让我想起最近看的cult大神佐杜洛夫斯基导演的《凡多和莉丝》。</p>
@@ -51,7 +56,7 @@ const trigger = thread.previousElementSibling;
 window.disqus_config = function () {
   this.page.url = thread.dataset.url;
   this.page.identifier = thread.dataset.id;
-  this.page.title = document.querySelector('.post > h1').textContent;
+  this.page.title = document.querySelector('.post h1').textContent;
 };
 trigger.addEventListener('click', () => {
   trigger.disabled = true;

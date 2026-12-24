@@ -24,13 +24,18 @@
 </nav>
 </header>
 <main><article class="post">
+<div class="review-heading">
+<a class="cover" href="https://movie.douban.com/subject/19945426/">
+<img src="https://yszheda.github.io/blog/images/covers/13692849.webp" alt="《Blood Relative》海报">
+</a>
+<div>
 <div class="meta"><time>2021.07.21</time><a href="https://yszheda.github.io/blog/category/film.html">影评</a></div>
 <h1>隔靴搔痒的社会批判</h1>
 <div class="review-info">
 <span>评<a href="https://movie.douban.com/subject/19945426/">《Blood Relative》</a></span>
 <a href="https://movie.douban.com/review/13692849/">豆瓣原文 ↗</a>
 <span>含剧透</span></div>
-<div class="prose"><p>我不造良介学院对于本片的简介为啥写着“前所未有地深入剖析了印度破碎的医疗体系”，在我看来本片对于医疗体系的批判只是隔靴搔痒罢了。</p>
+</div></div><div class="prose"><p>我不造良介学院对于本片的简介为啥写着“前所未有地深入剖析了印度破碎的医疗体系”，在我看来本片对于医疗体系的批判只是隔靴搔痒罢了。</p>
 <p>看这部片之前我还以为和《我不是药神》一样，Thalassemia问题就是钱的问题，毕竟Thalassemia其实是可以被治愈的。看下来才发现问题远远不是贫困，还有落后的医疗条件，还有政府的无所作为，还有当地人们的迷信。在这种环境下，还能献身于Thalassemia患儿的慈善事业的Vinay真是太不容易了：他不仅要承担经济上（基金会资金）和社会上（健康部立法）的压力，而且还要对抗来自被帮助者家庭的陈腐观念。比如片中患者小女孩Divya，她的家庭重男轻女，没给她按时拿药，也不让她去上学。Vinay除了努力让Divya能接受治疗，还努力说服她的家长让她继续受教育：“你的儿子能做的事，女儿也一样能做”“她可以成为任何人”“我们得帮助她实现梦想”，可是最后他们还是让Divya休学了。Vinay确实称得上是这些孩子的“药神”（用影片中他自己的话来港——"hands that help are holier than the lips that pray"），只不过光有这样一个“药神”是不够的。</p>
 <p>本片也选取Imran作为Thalassemia患儿的代表。一开始Imran觉得自己得了这个病，只能勉强维生，也被剥夺了恋爱和结婚的权力，最后Imran不仅活了下来（虽然还有肝炎在治疗），也有了同为贫血患者、相亲相爱的女朋友，还投身于贫血患者的慈善事业，算是有了光明的未来。可是这个inspiring的故事背后，又有多少仍在苦苦挣扎的印度Thalassemia患儿呢？</p></div>
 <a class="tag" href="https://yszheda.github.io/blog/tag/ying-ping.html"># 影评</a><a class="tag" href="https://yszheda.github.io/blog/tag/blood-relative.html"># Blood Relative</a><section class="discussion" aria-label="文章评论">
@@ -47,7 +52,7 @@ const trigger = thread.previousElementSibling;
 window.disqus_config = function () {
   this.page.url = thread.dataset.url;
   this.page.identifier = thread.dataset.id;
-  this.page.title = document.querySelector('.post > h1').textContent;
+  this.page.title = document.querySelector('.post h1').textContent;
 };
 trigger.addEventListener('click', () => {
   trigger.disabled = true;

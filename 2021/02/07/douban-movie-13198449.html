@@ -24,13 +24,18 @@
 </nav>
 </header>
 <main><article class="post">
+<div class="review-heading">
+<a class="cover" href="https://movie.douban.com/subject/33425206/">
+<img src="https://yszheda.github.io/blog/images/covers/13198449.webp" alt="《活着唱着》海报">
+</a>
+<div>
 <div class="meta"><time>2021.02.07</time><a href="https://yszheda.github.io/blog/category/film.html">影评</a></div>
 <h1>导演的匠意表达</h1>
 <div class="review-info">
 <span>评<a href="https://movie.douban.com/subject/33425206/">《活着唱着》</a></span>
 <a href="https://movie.douban.com/review/13198449/">豆瓣原文 ↗</a>
 <span>含剧透</span></div>
-<div class="prose"><p>（短评又写不下我啰哩啰嗦的碎碎念）</p>
+</div></div><div class="prose"><p>（短评又写不下我啰哩啰嗦的碎碎念）</p>
 <p>马楠导演有蛮多设计的，有些会让我觉得无感，但有些相似的套路却让我折服😂比如那个反复刷存在感的土地公，我就觉得挺俗套的，毕竟戏剧和电影都是造“梦”的，在这样一部川剧主题的电影中加入超现实梦幻元素的拍法并不出奇。但赵丽那场戏里的梦中戏（哇，还能套个娃）“穆桂英挂帅”我却特别稀饭，看的时候一直不停在感慨：川剧的表达原来可以这么现代，用时下流行的营销用语应该叫“川剧x布莱希特x弗洛伊德”，酱紫的戏竟然还说木有观众卖不出票，我可场场都想看啊😂这场戏也把前面所铺垫的主角内心的诸多矛盾，一下子形象化表达清楚了。再比如，我不太稀饭那场煽情的“散伙饭”（拍得挺催泪，却反而没能感动到我）和那场拆迁的噩梦（那场戏中导演有意塑造某种鲜明的反差，画面特意用慢镜表现挖掘机无情破坏剧团的家园，BGM却是巴赫大无的旋律在缓缓流淌），反倒是最后那场“别洞观景”让我很是感触，表面上看是剧团重逢的“大团圆”喜剧结局， 实际上这眷恋田园风光、歌唱美好生活的戏词在城市化废墟的背景衬映下更显荒诞：</p>
 <p><img alt="盗张剧照有图有真相" decoding="async" height="423" loading="lazy" src="https://yszheda.github.io/blog/images/douban/p5613131.webp" width="750"/><span class="caption">盗张剧照有图有真相</span></p>
 <blockquote>
@@ -51,7 +56,7 @@ const trigger = thread.previousElementSibling;
 window.disqus_config = function () {
   this.page.url = thread.dataset.url;
   this.page.identifier = thread.dataset.id;
-  this.page.title = document.querySelector('.post > h1').textContent;
+  this.page.title = document.querySelector('.post h1').textContent;
 };
 trigger.addEventListener('click', () => {
   trigger.disabled = true;

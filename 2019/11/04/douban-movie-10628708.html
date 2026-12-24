@@ -24,13 +24,18 @@
 </nav>
 </header>
 <main><article class="post">
+<div class="review-heading">
+<a class="cover" href="https://movie.douban.com/subject/34809115/">
+<img src="https://yszheda.github.io/blog/images/covers/10628708.webp" alt="《卡门组曲·彼得鲁什卡》海报">
+</a>
+<div>
 <div class="meta"><time>2019.11.04</time><a href="https://yszheda.github.io/blog/category/film.html">影评</a></div>
 <h1>Edward Clug的新版《彼得鲁什卡》</h1>
 <div class="review-info">
 <span>评<a href="https://movie.douban.com/subject/34809115/">《卡门组曲·彼得鲁什卡》</a></span>
 <a href="https://movie.douban.com/review/10628708/">豆瓣原文 ↗</a>
 <span>含剧透</span></div>
-<div class="prose"><p>Edward Clug是当下名声显赫的编舞家，这版他编舞的《彼得鲁什卡》也确实让我感到耳目一新。</p>
+</div></div><div class="prose"><p>Edward Clug是当下名声显赫的编舞家，这版他编舞的《彼得鲁什卡》也确实让我感到耳目一新。</p>
 <p>个人觉得，相比Fokine大师编舞版本的经典（比如02年莫大的版本，Andris Liepa基于Fokine大师原作做了些许改编：<a href="https://www.bilibili.com/video/av46425959">https://www.bilibili.com/video/av46425959</a>），Clug版的主要改动在于：</p>
 <ol>
 <li>
@@ -57,7 +62,7 @@ const trigger = thread.previousElementSibling;
 window.disqus_config = function () {
   this.page.url = thread.dataset.url;
   this.page.identifier = thread.dataset.id;
-  this.page.title = document.querySelector('.post > h1').textContent;
+  this.page.title = document.querySelector('.post h1').textContent;
 };
 trigger.addEventListener('click', () => {
   trigger.disabled = true;

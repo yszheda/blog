@@ -24,13 +24,18 @@
 </nav>
 </header>
 <main><article class="post">
+<div class="review-heading">
+<a class="cover" href="https://book.douban.com/subject/10607006/">
+<img src="https://yszheda.github.io/blog/images/covers/14258468.webp" alt="《长崎》书封">
+</a>
+<div>
 <div class="meta"><time>2022.03.06</time><a href="https://yszheda.github.io/blog/category/reading.html">阅读</a></div>
 <h1>优秀题材和花哨写作技巧下稍显平庸的文字</h1>
 <div class="review-info">
 <span>评<a href="https://book.douban.com/subject/10607006/">《长崎》</a></span>
 <a href="https://book.douban.com/review/14258468/">豆瓣原文 ↗</a>
 <span>含剧透</span></div>
-<div class="prose"><p>之前吐槽过Eric Faye的《三境边界秘话》，《长崎》毕竟还是髪兰西学院大奖，比起拉胯的《三境边界秘话》好多了。Faye这部小说糅合了不少写作技巧，显然是使尽了浑身解数，但还是无法改变我认为他文字很平庸的成见。没有对比就没有伤害，下面开启我的碎碎念。</p>
+</div></div><div class="prose"><p>之前吐槽过Eric Faye的《三境边界秘话》，《长崎》毕竟还是髪兰西学院大奖，比起拉胯的《三境边界秘话》好多了。Faye这部小说糅合了不少写作技巧，显然是使尽了浑身解数，但还是无法改变我认为他文字很平庸的成见。没有对比就没有伤害，下面开启我的碎碎念。</p>
 <p>小说开头是以对男主人公志村公房独居生活的描写开始的，这和柴崎友香《春之庭》还蛮相似。《长崎》中身为气象工作者的志村有着某种“恋物”情结，安装监控摄像头激活“陷阱”后“陷阱”更是不断侵入他的工作和生活，使他进一步“异化”。我总觉得Faye这段文字无感，其中一个原因也许是这些现象在当下已经司空见惯，不值得大惊小怪。我不晓得在Faye写这部小说的09年是不是比较超前——毕竟有些优秀的小说家就像“先知”，通过对他们时代敏锐的观察，已经把某些对未来的“预言”蕴含在他们的文字中——但个人认为对相似主题更超前、更有表现力的表达要算卡夫卡《地洞》，Faye其实也有模仿卡夫卡的痕迹。对比了最近也在读的柴崎友香的小说相似的情节，《春之庭》中西小姐对建筑、摄影的执著，还有《黑夜白昼》中朝子对照相机、电视机的几乎病态的迷恋，都比Faye笔下的志村的“恋物”令人印象深刻，我觉得可能还是Faye写得不够好。</p>
 <p>《长崎》用了男女主人公双视角叙事（小说扉页所引用的帕斯卡·基尼亚尔“有道是，同一根节的竹子同一天开花，同一天死亡，即便它们种植在世界不同地方，彼此远若天涯”，也暗示了这双视角的“共生”和“镜像”关系），恰好柴崎友香《春之庭》也用了，个人觉得后者用得出人意料、效果更好。相信这对于熟悉George R.R. Martin POV手法的《冰与火之歌》读者来说，早已不陌生了。Faye的特色在于特别喜欢叙事人称倒换的游戏，男主角的部分用了第一和第二人称（还是《三境边界秘话》旧调重弹），女主角的部分用了第一和第三人称（最后虽然是小说叙述者的口吻来描述，但不算是全知视角，视角仍是女主角）。</p>
 <p>不过话说回来，Faye这次还是有些让我眼前一亮的文字的。比如以下这段从指纹的物理属性引发的联想：</p>
@@ -58,7 +63,7 @@ const trigger = thread.previousElementSibling;
 window.disqus_config = function () {
   this.page.url = thread.dataset.url;
   this.page.identifier = thread.dataset.id;
-  this.page.title = document.querySelector('.post > h1').textContent;
+  this.page.title = document.querySelector('.post h1').textContent;
 };
 trigger.addEventListener('click', () => {
   trigger.disabled = true;

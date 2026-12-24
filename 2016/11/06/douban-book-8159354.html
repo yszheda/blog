@@ -24,13 +24,18 @@
 </nav>
 </header>
 <main><article class="post">
+<div class="review-heading">
+<a class="cover" href="https://book.douban.com/subject/26874238/">
+<img src="https://yszheda.github.io/blog/images/covers/8159354.webp" alt="《呼吸》书封">
+</a>
+<div>
 <div class="meta"><time>2016.11.06</time><a href="https://yszheda.github.io/blog/category/reading.html">阅读</a></div>
 <h1>灌鸡汤也要按照基本法</h1>
 <div class="review-info">
 <span>评<a href="https://book.douban.com/subject/26874238/">《呼吸》</a></span>
 <a href="https://book.douban.com/review/8159354/">豆瓣原文 ↗</a>
 <span>含剧透</span></div>
-<div class="prose"><p>今天在书店翻了一下，恰好看到一篇讲埃尔加和萝莉的文章，里面黑腐国音乐的说法实在令我惊骇。杨照先生的大意是：“二十世纪以前英国音乐乏善可陈”“二十世纪以前，连东欧小国都诞生了不少大作曲家，但英国泱泱大国却空无一人”。第一次看到这么信口雌黄的说法，在此不得不澄清下事实了：</p>
+</div></div><div class="prose"><p>今天在书店翻了一下，恰好看到一篇讲埃尔加和萝莉的文章，里面黑腐国音乐的说法实在令我惊骇。杨照先生的大意是：“二十世纪以前英国音乐乏善可陈”“二十世纪以前，连东欧小国都诞生了不少大作曲家，但英国泱泱大国却空无一人”。第一次看到这么信口雌黄的说法，在此不得不澄清下事实了：</p>
 <p>首先，一般的讲法是腐国音乐在Purcell逝世后到十九世纪末复兴期间的近两百年被边缘化了，而杨照先生竟然把时间段扩大到二十世纪以前，连Tallis、Byrd、Purcell、Dunstaple、Lawes、Ward、Dowland、Jenkins等都被无视了，这样真的大丈夫？你们啊，不要想弄个大新闻，就把腐国乱批判一番啊...</p>
 <p>其次，即使是这两百年腐国音乐不行的说法，学界也是有争议的，例如《19世纪音乐史》的作者Knepler就认为这段时间腐国在喜歌剧领域的成就足以打脸这种夸大之辞。</p>
 <p>好，就算只讲这两百年，腐国没有世界著名的大作曲家，这段时间的腐国作曲家不太出名，但他们的作品真有杨照先生所说的“乏善可陈”么？反正听了贝内特、麦肯齐等人的作品，我不仅下不了这种结论，而且还被他们一些杰作所折服。建议大家多听听腐国作曲家的作品，自行判断，不要看到杨照先生这种全盘否定的恶意贬损，就先入为主地预设立场。</p>
@@ -50,7 +55,7 @@ const trigger = thread.previousElementSibling;
 window.disqus_config = function () {
   this.page.url = thread.dataset.url;
   this.page.identifier = thread.dataset.id;
-  this.page.title = document.querySelector('.post > h1').textContent;
+  this.page.title = document.querySelector('.post h1').textContent;
 };
 trigger.addEventListener('click', () => {
   trigger.disabled = true;

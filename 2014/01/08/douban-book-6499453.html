@@ -24,13 +24,18 @@
 </nav>
 </header>
 <main><article class="post">
+<div class="review-heading">
+<a class="cover" href="https://book.douban.com/subject/1383341/">
+<img src="https://yszheda.github.io/blog/images/covers/6499453.webp" alt="《顧爾德面面觀》书封">
+</a>
+<div>
 <div class="meta"><time>2014.01.08</time><a href="https://yszheda.github.io/blog/category/reading.html">阅读</a></div>
 <h1>书如其名</h1>
 <div class="review-info">
 <span>评<a href="https://book.douban.com/subject/1383341/">《顧爾德面面觀》</a></span>
 <a href="https://book.douban.com/review/6499453/">豆瓣原文 ↗</a>
 <span>含剧透</span></div>
-<div class="prose"><p>这本小论文集算是囊括了古尔德在诸多方面的涉猎，也做了较深入的点评——作为一名还未能分析古尔德演奏的精妙之处的业余土鳖古典音乐迷，偶必须承认自己很多地方并未读懂。</p>
+</div></div><div class="prose"><p>这本小论文集算是囊括了古尔德在诸多方面的涉猎，也做了较深入的点评——作为一名还未能分析古尔德演奏的精妙之处的业余土鳖古典音乐迷，偶必须承认自己很多地方并未读懂。</p>
 <p>以下说说偶觉得有意思的地方：</p>
 <ol>
 <li>
@@ -57,7 +62,7 @@ const trigger = thread.previousElementSibling;
 window.disqus_config = function () {
   this.page.url = thread.dataset.url;
   this.page.identifier = thread.dataset.id;
-  this.page.title = document.querySelector('.post > h1').textContent;
+  this.page.title = document.querySelector('.post h1').textContent;
 };
 trigger.addEventListener('click', () => {
   trigger.disabled = true;

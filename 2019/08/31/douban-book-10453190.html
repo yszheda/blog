@@ -24,13 +24,18 @@
 </nav>
 </header>
 <main><article class="post">
+<div class="review-heading">
+<a class="cover" href="https://book.douban.com/subject/1475439/">
+<img src="https://yszheda.github.io/blog/images/covers/10453190.webp" alt="《荒诞派戏剧集》书封">
+</a>
+<div>
 <div class="meta"><time>2019.08.31</time><a href="https://yszheda.github.io/blog/category/reading.html">阅读</a></div>
 <h1>荒诞派戏剧与卡夫卡</h1>
 <div class="review-info">
 <span>评<a href="https://book.douban.com/subject/1475439/">《荒诞派戏剧集》</a></span>
 <a href="https://book.douban.com/review/10453190/">豆瓣原文 ↗</a>
 <span>含剧透</span></div>
-<div class="prose"><p>（读书会荒诞派夜读活动评论旧文）</p>
+</div></div><div class="prose"><p>（读书会荒诞派夜读活动评论旧文）</p>
 <p>阅读荒诞派戏剧，我有时会联想起卡夫卡。
 正如卡夫卡笔下的土地测量员K得到了城堡的聘请、却费尽心思也得不到城堡的许可证，贝克特《等待戈多》中两位寻求救赎的流浪汉徒然地等待永远等不到的戈多，品特则频繁地使用与卡夫卡“城堡”相近的“房间”的意象——在房间外的人算尽机关想进入其中（如《看门人》中的流浪汉），却被逐出“伊甸园”；然而，房间里的人也并不幸福，一成不变的生活成为他们无休止的囚禁而无从摆脱（如《生日宴会》的斯坦利、《无人之境》的赫斯特）……
 正如卡夫卡的《变形记》，荒诞派作家们也诗意地展现了人的异化：贝克特在《等待戈多》中用两位流浪汉象征了人在精神层面和物质层面的分离（口臭和脚臭、帽子和靴子等暗示），阿尔比在《在家在动物园》《山羊》中表现工业文明和现代社会加之于人的桎梏，而这种压抑孕育的却是最终酿成悲剧的人的兽性……
@@ -50,7 +55,7 @@ const trigger = thread.previousElementSibling;
 window.disqus_config = function () {
   this.page.url = thread.dataset.url;
   this.page.identifier = thread.dataset.id;
-  this.page.title = document.querySelector('.post > h1').textContent;
+  this.page.title = document.querySelector('.post h1').textContent;
 };
 trigger.addEventListener('click', () => {
   trigger.disabled = true;

@@ -24,13 +24,18 @@
 </nav>
 </header>
 <main><article class="post">
+<div class="review-heading">
+<a class="cover" href="https://movie.douban.com/subject/6860160/">
+<img src="https://yszheda.github.io/blog/images/covers/6719328.webp" alt="《悲惨世界》海报">
+</a>
+<div>
 <div class="meta"><time>2014.06.28</time><a href="https://yszheda.github.io/blog/category/film.html">影评</a></div>
 <h1>一部有独立作品潜质的电影成了碍手碍脚的改编</h1>
 <div class="review-info">
 <span>评<a href="https://movie.douban.com/subject/6860160/">《悲惨世界》</a></span>
 <a href="https://movie.douban.com/review/6719328/">豆瓣原文 ↗</a>
 </div>
-<div class="prose"><p>作为《悲惨世界》原著党和原音乐剧粉，一开始罗素大叔和狼叔一开金口，本渣差点喷出一口老血...好在尽管唱功坑爹，但老戏骨们的演技还是很到位的。</p>
+</div></div><div class="prose"><p>作为《悲惨世界》原著党和原音乐剧粉，一开始罗素大叔和狼叔一开金口，本渣差点喷出一口老血...好在尽管唱功坑爹，但老戏骨们的演技还是很到位的。</p>
 <p>老实说，《悲惨世界》这部音乐剧不像《妈妈咪呀》，改编成电影并不容易：原著小说原本是宏大叙事的风格，音乐剧把它打散成一些视点人物的经历与心理活动，难免损失了叙事的连贯性。这部电影为了弥补这一缺陷，又从原著中扒了一些剧情，加进了新的唱段。我觉得电影这部分改编是很成功的，如果再多一些，甚至适当淡化音乐剧成分，掩盖老戏骨们solo的劣势，或许可以成为一部独立于音乐剧和改编自原小说的电影的新作。可惜编剧们太囿于要忠实音乐剧了，在音乐方面又有硬伤，结果变得有点不伦不类。</p></div>
 <a class="tag" href="https://yszheda.github.io/blog/tag/ying-ping.html"># 影评</a><a class="tag" href="https://yszheda.github.io/blog/tag/bei-can-shi-jie.html"># 悲惨世界</a><section class="discussion" aria-label="文章评论">
 <h2>评论</h2>
@@ -46,7 +51,7 @@ const trigger = thread.previousElementSibling;
 window.disqus_config = function () {
   this.page.url = thread.dataset.url;
   this.page.identifier = thread.dataset.id;
-  this.page.title = document.querySelector('.post > h1').textContent;
+  this.page.title = document.querySelector('.post h1').textContent;
 };
 trigger.addEventListener('click', () => {
   trigger.disabled = true;

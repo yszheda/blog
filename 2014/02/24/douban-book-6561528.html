@@ -24,13 +24,18 @@
 </nav>
 </header>
 <main><article class="post">
+<div class="review-heading">
+<a class="cover" href="https://book.douban.com/subject/1382948/">
+<img src="https://yszheda.github.io/blog/images/covers/6561528.webp" alt="《李斯特論蕭邦》书封">
+</a>
+<div>
 <div class="meta"><time>2014.02.24</time><a href="https://yszheda.github.io/blog/category/reading.html">阅读</a></div>
 <h1>李斯特的文笔及译者的神还原</h1>
 <div class="review-info">
 <span>评<a href="https://book.douban.com/subject/1382948/">《李斯特論蕭邦》</a></span>
 <a href="https://book.douban.com/review/6561528/">豆瓣原文 ↗</a>
 </div>
-<div class="prose"><p>这本两百来页的小书之所以让我花了三个月左右才读完，要归功于译者对李斯特充斥着用典和“装饰音群”的华丽文笔的神还原。随手引一段：“一个人，如果他的生活证明，不仅仅是不受诱惑、不爱漫无边际的幻想、乐于遵守严格的节制和成规的淡漠个性有权觊觎高尚的情操，自以为不会在命运的打击下低头和一瞬也不背叛自己的信念——如果一个人的生活证明了这样的事，那么，艺术家将以多么温柔的骄傲心情称呼他的名字！”，GRE长句的即视感有木有！</p>
+</div></div><div class="prose"><p>这本两百来页的小书之所以让我花了三个月左右才读完，要归功于译者对李斯特充斥着用典和“装饰音群”的华丽文笔的神还原。随手引一段：“一个人，如果他的生活证明，不仅仅是不受诱惑、不爱漫无边际的幻想、乐于遵守严格的节制和成规的淡漠个性有权觊觎高尚的情操，自以为不会在命运的打击下低头和一瞬也不背叛自己的信念——如果一个人的生活证明了这样的事，那么，艺术家将以多么温柔的骄傲心情称呼他的名字！”，GRE长句的即视感有木有！</p>
 <p>读了里面的八篇文章，感觉比较值得看的是《波罗乃兹舞曲》和《玛祖卡舞曲》，背景介绍得很翔实，对理解这两种题材很有帮助。</p></div>
 <a class="tag" href="https://yszheda.github.io/blog/tag/shu-ping.html"># 书评</a><a class="tag" href="https://yszheda.github.io/blog/tag/li-si-te-lun-xiao-bang.html"># 李斯特論蕭邦</a><section class="discussion" aria-label="文章评论">
 <h2>评论</h2>
@@ -46,7 +51,7 @@ const trigger = thread.previousElementSibling;
 window.disqus_config = function () {
   this.page.url = thread.dataset.url;
   this.page.identifier = thread.dataset.id;
-  this.page.title = document.querySelector('.post > h1').textContent;
+  this.page.title = document.querySelector('.post h1').textContent;
 };
 trigger.addEventListener('click', () => {
   trigger.disabled = true;

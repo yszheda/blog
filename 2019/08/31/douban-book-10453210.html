@@ -24,13 +24,18 @@
 </nav>
 </header>
 <main><article class="post">
+<div class="review-heading">
+<a class="cover" href="https://book.douban.com/subject/1465324/">
+<img src="https://yszheda.github.io/blog/images/covers/10453210.webp" alt="《洛丽塔》书封">
+</a>
+<div>
 <div class="meta"><time>2019.08.31</time><a href="https://yszheda.github.io/blog/category/reading.html">阅读</a></div>
 <h1>纳博科夫的小说实验</h1>
 <div class="review-info">
 <span>评<a href="https://book.douban.com/subject/1465324/">《洛丽塔》</a></span>
 <a href="https://book.douban.com/review/10453210/">豆瓣原文 ↗</a>
 <span>含剧透</span></div>
-<div class="prose"><p>（读书会共读旧文）</p>
+</div></div><div class="prose"><p>（读书会共读旧文）</p>
 <p>尽管对纳博科夫和他的名作《洛丽塔》早有耳闻，但真正勾起我阅读兴趣的，却是焦元溥先生为邵颂雄《乐乐之乐——巴赫哥德堡变奏曲的艺术》一书所作的序。在这篇序文中，焦先生反反复复提到，在聆听哥德堡变奏曲、阅读邵先生的文字时，自己想起的就是《洛丽塔》。我万万没想到，这部通常被被贴上“不伦之恋”“性变态”等标签的小说，情节乍听上去似乎平平无奇，竟可以与我心目中结构精巧的哥德堡变奏曲相提并论。这也促使我捧起这本书，陷入纳博科夫为读者精心布设的“陷阱”——正如小说中奎尔蒂对一路追踪他和洛丽塔踪迹的亨伯特.亨伯特.的一系列捉弄。
 在《洛丽塔》一开头，纳博科夫就煞有介事地在序言里虚构了一位人物，作为主人公亨伯特回忆录的编辑，也让他充当隔在真实作者与读者之间的木偶。这种多重叙述者转述二手材料的手法在小说中并不鲜见（如《一千零一夜》），而且一般而言，读者仍能很容易从叙述者的自我称谓和人物之间的指代关系中，判断当前文本属于第几层转述。然而，纳博科夫却打破了读者与作者之间这种不成文的约定。借助于主人公的精神病学背景与精神病史、还有在撰写回忆录中的故事时可以联系过去之因和未来之果的全知视角，他成功地模糊叙述者的身份，为读者设置了一道阅读障碍。更让人头疼的是，狡猾的纳博科夫在序言中虚构的人物暗示自己介入了对文本的修改，这使得小说中突如其来地改变对主人公的称谓（同一个人物，有时候是第一人称“我”，有时候是第三人称“XXX的亨伯特”）、或是以第二人称直接面对读者的叙述，都让我无法立即明白这究竟是亨伯特人格分裂式的呓语，还是文本编辑者所加的注脚。
 如果说巴赫的哥德堡变奏曲“重新定义”（罗永浩语XD）了“变奏曲”，那么纳博科夫就是“重新定义”了“小说”这种文体。小说正文的开头就是一首以“洛丽塔”开头的诗歌，正文最后也结束于“洛丽塔”。不单单是诗歌，日记、剧本等体裁也混迹其中，让人不得不赞叹纳博科夫艺高人胆大。另外，小说叙事节奏适合读者阅读的惯例也被打破，通过对叙事时间反常规的处理，纳博科夫让渴求作者意图的经验读者不断在这小径分叉的花园中迷失，并在他们疲惫之际偷偷埋下线索和坐标。
@@ -49,7 +54,7 @@ const trigger = thread.previousElementSibling;
 window.disqus_config = function () {
   this.page.url = thread.dataset.url;
   this.page.identifier = thread.dataset.id;
-  this.page.title = document.querySelector('.post > h1').textContent;
+  this.page.title = document.querySelector('.post h1').textContent;
 };
 trigger.addEventListener('click', () => {
   trigger.disabled = true;

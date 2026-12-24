@@ -24,13 +24,18 @@
 </nav>
 </header>
 <main><article class="post">
+<div class="review-heading">
+<a class="cover" href="https://movie.douban.com/subject/26700633/">
+<img src="https://yszheda.github.io/blog/images/covers/8259815.webp" alt="《控方证人》海报">
+</a>
+<div>
 <div class="meta"><time>2016.12.29</time><a href="https://yszheda.github.io/blog/category/film.html">影评</a></div>
 <h1>短评写不下了...聊一聊Sarah Phelps的改编</h1>
 <div class="review-info">
 <span>评<a href="https://movie.douban.com/subject/26700633/">《控方证人》</a></span>
 <a href="https://movie.douban.com/review/8259815/">豆瓣原文 ↗</a>
 <span>含剧透</span></div>
-<div class="prose"><p>Sarah Phelps的这版改编角度新奇，解读现代，个人认为在某些方面已经超越了Billy Wilder被奉为经典之作的电影。</p>
+</div></div><div class="prose"><p>Sarah Phelps的这版改编角度新奇，解读现代，个人认为在某些方面已经超越了Billy Wilder被奉为经典之作的电影。</p>
 <p>不同于改编自戏剧版的电影，Phelps采用了原小说里Leonard Vole逍遥法外的设定，而不是Romaine杀了Leonard、爵士决定为Romaine辩护的结局（和去年的小说结局版“无人生还”好配：凶手Leonard得逞逃离法网，法官Wargrave行使法外正义）。同时，群众们喜闻乐见的法庭辩论战被一带而过，先洗白Leonard Vole、置他于死地而后生、再反转剧情的节奏被打乱。我觉得Phelps是有意剥除阿婆的改编和Wilder的电影中的melodramatic元素，John Mayhew和Romaine的对话中也暗示，这些元素就像让Mayhew痛哭流涕的Romaine的歌声，不过是自欺欺人的“浪漫”罢了。</p>
 <p>另外，Phelps的这一版本里加入了不少对人物心理的刻画，角色也更为复杂而丰满。Wilder的电影里除了Romaine，大部分角色还是善恶分明的，例如深受大家喜爱的爵士律师Sir Wilfrid Robarts就是一个无懈可击的好人，他聪明、能言善辯、富有正义感，还卖的一手好萌。而Phelps把Sir Wilfrid Robarts这一角色去掉了，戏份给了另一位被告律师John Mayhew（外加一个路人Sir Charles Carter）。Mayhew是一个怎样的人？相信大家看完之后，都有各自的答案，但不会是Sir Wilfrid Robarts那种单面人物。（另一个例子是女管家Janet McIntyre，剧中加入了她爱上French夫人的拉拉情节，不过个人觉得这一设定太过牵强，搞得好像英剧不带有一点LGBT的内容就政治不正确似的？）</p>
 <p>这些anti-melodramatic设定、人物复杂化，都是为了更好地探讨人性。如果说阿婆所塑造的Romaine是一个让人难分对错的矛盾体的话，那么Phelps的改编更是揭示了人性中善良与邪恶、光明与黑暗、温情与残酷等对立面的混合。</p></div>
@@ -48,7 +53,7 @@ const trigger = thread.previousElementSibling;
 window.disqus_config = function () {
   this.page.url = thread.dataset.url;
   this.page.identifier = thread.dataset.id;
-  this.page.title = document.querySelector('.post > h1').textContent;
+  this.page.title = document.querySelector('.post h1').textContent;
 };
 trigger.addEventListener('click', () => {
   trigger.disabled = true;

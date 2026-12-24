@@ -24,13 +24,18 @@
 </nav>
 </header>
 <main><article class="post">
+<div class="review-heading">
+<a class="cover" href="https://chenchiehjen.com/portfolio/a-field-of-non-field/">
+<img src="https://yszheda.github.io/blog/images/covers/13978532.webp" alt="《中空之地》剧照">
+</a>
+<div>
 <div class="meta"><time>2021.11.07</time><a href="https://yszheda.github.io/blog/category/film.html">影评</a></div>
 <h1>一场人祭</h1>
 <div class="review-info">
 <span>评<a href="https://movie.douban.com/subject/35083175/">《中空之地》</a></span>
 <a href="https://movie.douban.com/review/13978532/">豆瓣原文 ↗</a>
-<span>含剧透</span></div>
-<div class="prose"><p>首先说明一下，这是我第一次看艺术家陈界仁的作品，我只能站在一位非艺术从业者的角度、带着与片中“大哥”同属无产阶级劳工的共情，来谈谈自己业余水准的感受。在我看来，陈界仁这部作品就像一场为现代社会被异化的人招魂的人祭。</p>
+<a href="https://chenchiehjen.com/portfolio/a-field-of-non-field/">剧照 · 陈界仁 ↗</a><span>含剧透</span></div>
+</div></div><div class="prose"><p>首先说明一下，这是我第一次看艺术家陈界仁的作品，我只能站在一位非艺术从业者的角度、带着与片中“大哥”同属无产阶级劳工的共情，来谈谈自己业余水准的感受。在我看来，陈界仁这部作品就像一场为现代社会被异化的人招魂的人祭。</p>
 <p>影片以“大哥”的故事开始：“大哥”长期失业，罹患忧郁症后割腕自杀，被抢救过来后离开医院下落不明。在讲述这一故事的同时，开头和结尾的镜头两次缓缓扫过布满灰尘的电脑主板，这一画面让我想到了我们所居住的被科技与资本所规划的现代城市景观——这曾经在柯布西耶时代象征着进步与文明，可如今呢？</p>
 <p>中间大部分篇幅的影像则是葬礼队伍的一场“舞踏”。葬礼的前两部分有两首诗，我前后来美术馆看了几遍，摘录了其中的一部分（不保证正确性与完整性）。</p>
 <p>先是一位被众人抬着的男性（也许演的是“大哥”，也许演的是葬礼中扮演“大哥”的演员【我又套娃了），他一动不动平躺着，手上绑着绷带，空洞无神的眼望着天，嘴唇紧闭，显得有气无力的朗诵声却从背景传来——</p>
@@ -140,7 +145,7 @@ const trigger = thread.previousElementSibling;
 window.disqus_config = function () {
   this.page.url = thread.dataset.url;
   this.page.identifier = thread.dataset.id;
-  this.page.title = document.querySelector('.post > h1').textContent;
+  this.page.title = document.querySelector('.post h1').textContent;
 };
 trigger.addEventListener('click', () => {
   trigger.disabled = true;

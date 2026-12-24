@@ -24,13 +24,18 @@
 </nav>
 </header>
 <main><article class="post">
+<div class="review-heading">
+<a class="cover" href="https://movie.douban.com/subject/26371545/">
+<img src="https://yszheda.github.io/blog/images/covers/8411092.webp" alt="《非天非地》海报">
+</a>
+<div>
 <div class="meta"><time>2017.03.11</time><a href="https://yszheda.github.io/blog/category/film.html">影评</a></div>
 <h1>披着恐怖片外衣的反战片</h1>
 <div class="review-info">
 <span>评<a href="https://movie.douban.com/subject/26371545/">《非天非地》</a></span>
 <a href="https://movie.douban.com/review/8411092/">豆瓣原文 ↗</a>
 <span>含剧透</span></div>
-<div class="prose"><p>港真，我万万没想到这是Cogitore导演的处女作：
+</div></div><div class="prose"><p>港真，我万万没想到这是Cogitore导演的处女作：
 首先出人意料的是题材的选择。把战争片和恐怖片两种风马牛不相及的题材糅合在一起，这本身就是一大挑战。更难能可贵的是，导演在最后并不纠缠于“真主”之谜，既不为被吊起胃口的观众揭开谜底，也不满足恐怖片粉想看血腥暴力一幕的愿望，而是隐隐将反战主旨和盘托出，这在我看来很是高明。
 其次，能把战争片拍出恐怖片的惊悚氛围，我不得不佩服导演的手法老道。片中大量采用夜视镜头和热感影像，这些技术产生的影像营造了一种不同于我们眼睛直接观看的陌生化观感，这正和剧情里的超自然因素相得益彰。人物的心理刻画同样不可或缺，士兵们面对神秘“敌人”的无助与绝望，也对惊悚氛围的营造起到了推波助澜的作用。
 另外，导演想是对片中细节下了一番工夫，仔细一回味似乎没有赘笔。例如结尾将四只羊的尸体当做四位失踪士兵的尸体的设计，正好呼应开头提到的一处细节——一位士兵被炸得遍地都是，能找到的残骸所剩无几，最后士官便加了足量的尘土，一起封好当做遗体运回去安葬。
@@ -49,7 +54,7 @@ const trigger = thread.previousElementSibling;
 window.disqus_config = function () {
   this.page.url = thread.dataset.url;
   this.page.identifier = thread.dataset.id;
-  this.page.title = document.querySelector('.post > h1').textContent;
+  this.page.title = document.querySelector('.post h1').textContent;
 };
 trigger.addEventListener('click', () => {
   trigger.disabled = true;

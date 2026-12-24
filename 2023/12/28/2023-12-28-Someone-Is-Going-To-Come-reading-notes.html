@@ -24,9 +24,14 @@
 </nav>
 </header>
 <main><article class="post">
+<div class="review-heading">
+<a class="cover" href="https://book.douban.com/subject/25956998/">
+<img src="https://yszheda.github.io/blog/images/covers/15627292.webp" alt="《有人将至》书封">
+</a>
+<div>
 <div class="meta"><time>2023.12.28</time><a href="https://yszheda.github.io/blog/category/reading.html">阅读</a></div>
 <h1>《有人将至》随想</h1>
-<div class="prose"><p>我是在福瑟最近获得诺奖后才开始了解这位作家，阅读他的作品。读完《有人将至》和《秋之梦》这两本福瑟戏剧作品中译本后，我又回头读了本书前言邹鲁路老师的《“世界尽头与冷酷仙境”—— 约恩•福瑟戏剧作品中的关键意象》，我觉得邹老师这篇导读文章超棒，对很多像我一样不熟悉福瑟的中文读者很有帮助，当然我自己也有很多和邹老师文学评论不大一样的感想。正好前段时间和普通读者群的朋友们一起共读北欧戏剧，其中就有福瑟的《有人将至（Someone Is Going To Come）》。花花老师给这部剧设置的导读问题（死亡、存在主义、语言风格、重复、语言的音乐性、模糊性和象征主义、老照片和夜壶的意象、声音意象、元戏剧性、女性主义）给了我很多新的启发，我在数次读这部作品的过程中又有了更多的触动和思考。最后，我把这些零零碎碎的想法整理成三个主题：图像意象、声音意象和时间。需要说明的是，作为一位特别普通的普通读者，我没有能力去解读甚至评论福瑟的作品，这些小文只是我非常个人向的一些感想（所以我也经常抑制不住某些个人兴趣偏离文本😂）。此外，由于我最近看得比较多的是这部剧英文的电子版，所以我的引文也会选用英文的版本。</p>
+</div></div><div class="prose"><p>我是在福瑟最近获得诺奖后才开始了解这位作家，阅读他的作品。读完《有人将至》和《秋之梦》这两本福瑟戏剧作品中译本后，我又回头读了本书前言邹鲁路老师的《“世界尽头与冷酷仙境”—— 约恩•福瑟戏剧作品中的关键意象》，我觉得邹老师这篇导读文章超棒，对很多像我一样不熟悉福瑟的中文读者很有帮助，当然我自己也有很多和邹老师文学评论不大一样的感想。正好前段时间和普通读者群的朋友们一起共读北欧戏剧，其中就有福瑟的《有人将至（Someone Is Going To Come）》。花花老师给这部剧设置的导读问题（死亡、存在主义、语言风格、重复、语言的音乐性、模糊性和象征主义、老照片和夜壶的意象、声音意象、元戏剧性、女性主义）给了我很多新的启发，我在数次读这部作品的过程中又有了更多的触动和思考。最后，我把这些零零碎碎的想法整理成三个主题：图像意象、声音意象和时间。需要说明的是，作为一位特别普通的普通读者，我没有能力去解读甚至评论福瑟的作品，这些小文只是我非常个人向的一些感想（所以我也经常抑制不住某些个人兴趣偏离文本😂）。此外，由于我最近看得比较多的是这部剧英文的电子版，所以我的引文也会选用英文的版本。</p>
 <h1 id="_1">（一）图像意象</h1>
 <h2 id="_2">画像与照片</h2>
 <p>《有人将至》中最直观的图像意象就是老房子里Man的家庭成员的画像和照片。</p>
@@ -131,7 +136,7 @@ const trigger = thread.previousElementSibling;
 window.disqus_config = function () {
   this.page.url = thread.dataset.url;
   this.page.identifier = thread.dataset.id;
-  this.page.title = document.querySelector('.post > h1').textContent;
+  this.page.title = document.querySelector('.post h1').textContent;
 };
 trigger.addEventListener('click', () => {
   trigger.disabled = true;
