@@ -2,6 +2,7 @@ Title: Hello World
 Date: 2013-04-12 22:19:00
 description: setup Octopress
 Tags: tech, CS, octopress, octopress, gitcafe, github, pygments, Archlinux, blog, 博客, 个人博客, github pages, gitcafe pages
+Disqus_ID: http://galoisplusplus.gitcafe.com/blog/2013/04/12/hello-world/
 Slug: 20130412-hello-world
 Category: tech
 *Octopress*確實是個好東東，花了半小時折騰了下，現在終於可以用*Markdown*來寫blog了！

@@ -2,6 +2,7 @@ Title: R.I.P. Maestro Claudio Abbado
 Date: 2014-01-21 00:25:00
 description: R.I.P. Maestro Claudio Abbado
 Tags: Classical music, life, Classical music, Claudio Abbado, Abbado, 阿巴多, 古典音乐, 指挥家
+Disqus_ID: http://galoisplusplus.gitcafe.com/blog/2014/01/21/r-dot-i-p-claudio-abbado/
 Slug: 20140121-r-dot-i-p-claudio-abbado
 Category: music
 

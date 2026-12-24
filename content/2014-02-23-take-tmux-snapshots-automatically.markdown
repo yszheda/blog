@@ -2,6 +2,7 @@ Title: Take Tmux Snapshots Automatically
 Date: 2014-02-23 16:12:00
 description: Take Tmux Snapshots Automatically
 Tags: tmux, cron, tech, CS, tmux, snapshots, cron, bash, shell, 脚本, Archlinux, linux, Linux, UNIX
+Disqus_ID: http://galoisplusplus.gitcafe.com/blog/2014/02/23/take-tmux-snapshots-automatically/
 Slug: 20140223-take-tmux-snapshots-automatically
 Category: tech
 前段时间学校的EECS楼发生火灾，最近隔三差五停电检修，打断我在server上跑的实验。

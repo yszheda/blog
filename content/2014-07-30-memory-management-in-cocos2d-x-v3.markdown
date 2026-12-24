@@ -2,6 +2,7 @@ Title: cocos2d-x V3.x内存管理分析
 Date: 2014-07-30 22:13:00
 description: Memory Management in cocos2d-x V3.x
 Tags: cocos2d-x, CS, tech, cocos2d-x, cocos, cocos2d, 内存, 内存管理, memory management, 游戏开发, 手游开发, mobile game, game devolopment
+Disqus_ID: http://galoisplusplus.gitcafe.com/blog/2014/07/30/memory-management-in-cocos2d-x-v3/
 Slug: 20140730-memory-management-in-cocos2d-x-v3
 Category: tech
 cocos2d-x移植自Objective C的cocos2d，其内存管理其实也来自于OC。因而对于写过OC程序的朋友来讲，cocos2d-x的内存管理应该是一目了然的，但对于本渣这枚没接触过OC的C++码农来说，或许直接看cocos2d-x源代码才是最直接快捷的方式。

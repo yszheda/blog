@@ -2,6 +2,7 @@ Title: LaTeX Tips
 Date: 2013-04-13 17:21:00
 description: Tips for using LaTeX
 Tags: tech, CS, LaTeX, LaTeX, latex, tex, BibTeX, mendeley, chapterbib, listings, minted, xypic, Graphviz, media9, bibtex2html, HEVEA, ocaml
+Disqus_ID: http://galoisplusplus.gitcafe.com/blog/2013/04/13/latex-tips/
 Slug: 20130413-latex-tips
 Category: tech
 早先我用MS office或open source的[OOo](http://www.openoffice.org/)来编辑文档，后来渐渐转向google docs和LibreOffice，学会了$\LaTeX$后，由于$\LaTeX$所见即所得（WYSIWYG）的特征节省了我不少排版的时间，所以如今成为我撰写文档、幻灯片（beamer）的主要工具。以下主要是我折腾$\LaTeX$的点点滴滴，有些也许很少能被用到（例如插入u3d来显示3D物体），大部分与也主要是一些不错的辅助工具和如何解决我遇到的一些问题，如果你只是初学者、想系统地学习$\LaTeX$，那么我建议你看一下大名鼎鼎的[A (Not So) Short In­tro­duc­tion to $\LaTeX$](http://www.ctan.org/tex-archive/info/lshort/)；如果你看完这篇文章觉得有些工具不错、想继续深入了解，我想最科学的方式还是阅读官方文档、订阅官方的user maillist，当然也欢迎与我交流啦XD

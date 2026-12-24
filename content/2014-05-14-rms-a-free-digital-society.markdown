@@ -2,6 +2,7 @@ Title: RMS: A Free Digital Society
 Date: 2014-05-14 15:45:00
 description: RMS(Richard Stallman)'s talk "A Free Digital Society"
 Tags: tech, CS, RMS, Richard Stallman, Free Software, 自由软件
+Disqus_ID: http://galoisplusplus.gitcafe.com/blog/2014/05/14/rms-a-free-digital-society/
 Slug: 20140514-rms-a-free-digital-society
 Category: tech
 RMS（Richard Stallman）这次居然来学校布道了，我也有幸能近距离围观到传说中的自由软件神教教主。

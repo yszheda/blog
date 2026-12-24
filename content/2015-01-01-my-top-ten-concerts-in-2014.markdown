@@ -2,6 +2,7 @@ Title: 我的2014年度十大现场音乐会
 Date: 2015-01-01 03:55:00
 description: My Top-10 Concerts in 2014
 Tags: Classical music, life, Classical music, concert
+Disqus_ID: http://galoisplusplus.gitcafe.com/blog/2015/01/01/my-top-ten-concerts-in-2014/
 Slug: 20150101-my-top-ten-concerts-in-2014
 Category: music
 跟风来写个年度十大，回想起来2014年虽然听了一些渣演和车祸，但总的来说还是听得蛮爽的。

@@ -15,6 +15,38 @@
 <h1>{{ article.title }}</h1>
 <div class="prose">{{ article.content|typeset }}</div>
 {% for tag in article.tags|unique(attribute='slug') %}<a class="tag" href="{{ SITEURL }}/{{ tag.url }}"># {{ tag.name|e }}</a>{% endfor %}
-{% block comments %}{% endblock %}
+{% if DISQUS_SHORTNAME and article.status == 'published' %}
+<section class="discussion" aria-label="文章评论">
+<h2>评论</h2>
+<button type="button" aria-controls="disqus_thread">加载 Disqus 评论</button>
+<div id="disqus_thread" data-forum="{{ DISQUS_SHORTNAME }}"
+     data-url="{{ CANONICAL_ROOT }}/{{ article.url }}"
+     data-id="{{ article.disqus_id|default(article.slug)|e }}">
+<noscript>请启用 JavaScript 后加载评论。</noscript>
+</div>
+<script>
+const thread = document.getElementById('disqus_thread');
+const trigger = thread.previousElementSibling;
+window.disqus_config = function () {
+  this.page.url = thread.dataset.url;
+  this.page.identifier = thread.dataset.id;
+  this.page.title = document.querySelector('.post > h1').textContent;
+};
+trigger.addEventListener('click', () => {
+  trigger.disabled = true;
+  trigger.textContent = '正在加载…';
+  const script = document.createElement('script');
+  script.src = 'https://' + thread.dataset.forum + '.disqus.com/embed.js';
+  script.onload = () => { trigger.hidden = true; };
+  script.onerror = () => {
+    trigger.disabled = false;
+    trigger.textContent = '加载失败，点击重试';
+    script.remove();
+  };
+  document.head.appendChild(script);
+});
+</script>
+</section>
+{% endif %}
 </article>
 {% endblock %}

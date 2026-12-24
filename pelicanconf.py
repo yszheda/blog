@@ -43,3 +43,6 @@ def excerpt(html):
 
 
 JINJA_FILTERS = {"excerpt": excerpt, "typeset": typeset}
+
+CANONICAL_ROOT = "https://yszheda.github.io/blog"
+DISQUS_SHORTNAME = "galoisplusplus-blog"

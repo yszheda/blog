@@ -2,6 +2,7 @@ Title: MPI Debug Tips
 Date: 2013-06-08 00:12:00
 description: Tips for debugging MPI program
 Tags: tech, CS, MPI, debug, MPI, valgrind, memcheck, padb, gdb, debug, parallel programming, 并行程序, 平行程式, 调试, 除錯
+Disqus_ID: http://galoisplusplus.gitcafe.com/blog/2013/06/08/mpi-debug-tips/
 Slug: 20130608-mpi-debug-tips
 Category: tech
 debug一个并行程序（parallel program）向来是件很麻烦的事情（```Erlang```等functional programming language另当别论），

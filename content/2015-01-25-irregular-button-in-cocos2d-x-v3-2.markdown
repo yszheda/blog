@@ -3,6 +3,7 @@ Date: 2015-01-25 01:33:00
 description: Irregular Button in cocos2d-x V3.x
 Tags: tech, CS, cocos2d-x, cocos2d-x, cocos, cocos2d, button, widget, irregular, 不规则按钮, UI, 按钮, opengl, gl, OpenGL ES, 游戏开发, 手游开发, mobile game, game devolopment
 Category: tech
+Disqus_ID: http://galoisplusplus.gitcafe.io/galoisplusplus/blog/2015/01/25/irregular-button-in-cocos2d-x-v3-2/
 Slug: 20150125-irregular-button-in-cocos2d-x-v3-2
 之前曾经在[cocos2d-x V3.x不规则按钮]({filename}/2014-10-31-irregular-button-in-cocos2d-x-v3.markdown)探讨过在cocos2d-x 3.x版本实现不规则按钮的方法，后来本渣又琢磨了下仿照RenderTexture类调用OpenGL ES API来获取图片像素信息的方式。这种方式由于按钮图片的Texture已在内存中，且不需要解析图片文件格式，因此相比之前用Image::initWithImageFile还是要快一些的。
 
