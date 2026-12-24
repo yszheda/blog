@@ -4,6 +4,12 @@ description: the BFO Concert
 Tags: Classical music, life, Classical music, concert, BFO, Budapest Festival Orchestra, Ivan Fischer, Renaud Capuçon
 Slug: 20140315-the-bfo-concert
 Category: music
+
+<figure class="concert-banner">
+<a href="https://enews.url.com.tw/ntch/76130"><img src="{static}/images/covers/bfo-tifa-2014.webp" alt="2014 年 3 月 14、15 日，布达佩斯节庆管弦乐团在台北国家音乐厅的演出宣传图"></a>
+<figcaption>2014 TIFA · 两厅院电子报</figcaption>
+</figure>
+
 今晚去听布达佩斯节日管弦乐团（Budapest Festival Orchestra）的音乐会。
 BFO成立至今也不过三十年，却早已成为享誉全球的著名乐团，甚至在《留声机》的一次排名中被列入世界前十名交响乐团之中。
 BFO的音乐总监兼创办人之一的Ivan Fischer是一位出生音乐世家的匈牙利指挥家（他的兄长Adam Fischer也是一位指挥家，师承自Swarowsky和Ferrara）。

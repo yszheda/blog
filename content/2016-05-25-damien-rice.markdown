@@ -4,6 +4,12 @@ description: Damien Rice
 Tags: Classical music, life, Damien Rice, 戴米恩·莱斯, 民谣, 独立摇滚, 民谣摇滚
 Slug: 20160525-damien-rice
 Category: music
+Cover: damien-rice-shanghai-2016
+Subject: Damien Rice 上海音乐会
+Subject_URL: https://spli-t.com/pastevents/2015-16-contemporale-series-damien-rice/
+Cover_Kind: 演出宣传照
+Image_Credit: 演出宣传照 · Split Works
+
 本乐渣由于平时很少听歌，对很多流行歌及歌手不甚了解。恰好上交厅这一乐季请了不少跨界或非古典的音乐家，其中之一便是我朋友石头所喜爱的爱尔兰歌手——被粉丝们成为「大米」的Damien Rice。在他的安利之下，我也去听了米叔的演唱会，这也是本渣第一回现场听流行音乐。
 
 以本渣听惯了古典乐的木耳听来，米叔的歌不仅不重口味，而且还挺有规律：一般在高潮之前是渐强，渐强的同时还会做渐快处理；达到高潮后却是突然弱下来，形成力度的强烈对比，这有点像贝圣作品中常见的cresc.后跟了p而不是dim.；末了还会来那么几下，跟交响乐中被解读成“阳性终止”的如出一辙【好吧，本渣只能污到这里了，请参考Susan McClary的名著《阴性终止（Feminine Endings）》，大致就是前戏很长、痿得突然、最后再射...

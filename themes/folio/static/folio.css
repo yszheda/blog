@@ -156,3 +156,5 @@ code, pre { font-family: ui-monospace, Menlo, Consolas, monospace }
   .records.solo { float: right; width: 148px; margin: .4em 0 1em 1.6em }
   .records.solo figure { width: 100% }
 }
+.concert-banner { margin: 1.5em auto; text-align: center }
+.concert-banner figcaption { color: var(--muted); font-size: 14px }

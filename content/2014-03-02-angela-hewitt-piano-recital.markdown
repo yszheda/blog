@@ -4,6 +4,12 @@ description: Angela Hewitt Piano Recital
 Tags: Classical music, life, Classical music, concert, piano, Angela Hewitt, 古典音乐, 休伊特, 钢琴, 钢琴家, 音乐会, 音乐
 Slug: 20140302-angela-hewitt-piano-recital
 Category: music
+Cover: hewitt-tifa-2014
+Subject: 安洁拉·休伊特钢琴独奏会
+Subject_URL: https://tifa.npac-ntch.org/2014/tw/music/angela-hewitt-piano-recital/
+Cover_Kind: 演出宣传照
+Image_Credit: 演出宣传照 · 2014 TIFA
+
 昨晚去听了Angela Hewitt的钢琴独奏会。Hewitt的演出还是挺难得的——她08年曾来帝都弹《平均律》，对观众的表现留下了不好的印象，之后就已经基本不来大陆了。这次的曲目也很有意思，上半场是BWV808和贝多芬第31号钢琴奏鸣曲（op110），下半场是BWV903和李斯特的奏鸣曲。这些曲子曲风迥异，但却都有一段赋格。
 
 <!-- more -->
