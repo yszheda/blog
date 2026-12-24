@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block content %}
+{% for item, posts in (categories if page_name == 'categories' else authors if page_name == 'authors' else tags)|sort(attribute='0.name') %}
+<a class="tag" href="{{ SITEURL }}/{{ item.url }}">{{ item.name|e }} · {{ posts|length }}</a>
+{% endfor %}
+{% endblock %}

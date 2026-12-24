@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% set heading = SECTIONS.get(category.slug,category.name) if category else tag.name if tag else author.name if author else '最新文章' %}
+{% block title %}{{ heading|e }} · {{ SITENAME }}{% endblock %}
+{% block content %}
+<div class="section"><h1>{{ heading|e }}</h1><span>{{ articles_paginator.count }} 篇文章</span></div>
+{% for post in articles_page.object_list %}
+<article class="entry">
+<div class="meta"><time datetime="{{ post.date.date() }}">{{ post.date.strftime('%Y.%m.%d') }}</time><a href="{{ SITEURL }}/{{ post.category.url }}">{{ SECTIONS.get(post.category.slug,post.category.name) }}</a></div>
+<a class="story" href="{{ SITEURL }}/{{ post.url }}">
+<h2>{{ post.title }}</h2>
+<p>{{ post.content|excerpt|truncate(180,true)|e }}</p>
+</a>
+</article>
+{% endfor %}
+<div class="pager">
+{% if articles_page.has_previous() %}<a href="{{ SITEURL }}/{{ articles_previous_page.url }}">← 上一页</a>{% endif %}
+<span>{{ articles_page.number }} / {{ articles_paginator.num_pages }}</span>
+{% if articles_page.has_next() %}<a href="{{ SITEURL }}/{{ articles_next_page.url }}">下一页 →</a>{% endif %}
+</div>
+{% endblock %}

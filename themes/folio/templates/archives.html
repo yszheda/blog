@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}文章归档 · {{ SITENAME }}{% endblock %}
+{% block content %}
+<div class="section"><h1>文章归档</h1><a href="{{ SITEURL }}/tags.html">浏览标签 →</a></div>
+{% for post in dates %}
+{% if loop.changed(post.date.year) %}<h2>{{ post.date.year }}</h2>{% endif %}
+<a class="record" href="{{ SITEURL }}/{{ post.url }}"><time>{{ post.date.strftime('%m.%d') }}</time>{{ post.title }}</a>
+{% endfor %}
+{% endblock %}

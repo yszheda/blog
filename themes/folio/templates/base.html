@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{{ SITENAME }}{% endblock %}</title>
+<link rel="icon" type="image/svg+xml" href="{{ SITEURL }}/theme/mark.svg">
+<link rel="stylesheet" href="{{ SITEURL }}/theme/folio.css">
+{% block head %}{% endblock %}
+</head>
+<body>
+{% set home = page_name == 'index' and not article %}
+<header class="{{ 'mast' if home else 'compact' }}">
+<a class="brand" href="{{ SITEURL }}/index.html">
+<img src="{{ SITEURL }}/theme/mark.svg" alt="" width="90" height="104">
+<span>Galois<span>PlusPlus</span></span>
+</a>
+{% if home %}<img class="violin" srcset="{{ SITEURL }}/theme/violin-small.webp 340w, {{ SITEURL }}/theme/violin.webp 900w" sizes="(max-width: 620px) 27vw, (max-width: 1170px) 38vw, 440px" src="{{ SITEURL }}/theme/violin.webp" alt="" width="1200" height="400">{% endif %}
+<nav aria-label="主导航">
+{% for name,url in [('首页','index'),('技术','category/tech'),('音乐','category/music'),('阅读','category/reading'),('归档','archives')] %}
+<a href="{{ SITEURL }}/{{ url }}.html" {% if page_name == url or (article and article.category.url == url+'.html') %}aria-current="page"{% endif %}>{{ name }}</a>
+{% endfor %}
+<a class="github" href="https://github.com/yszheda">GitHub ↗</a>
+</nav>
+</header>
+<main>{% block content %}{% endblock %}</main>
+<footer><span>© {{ SITENAME }}</span><a href="#top">回到顶部 ↑</a></footer>
+</body></html>
