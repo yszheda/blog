@@ -36,8 +36,14 @@ for page in root.rglob("*.html"):
     if page in posts:
         threads.append(doc.select_one("#disqus_thread")["data-id"])
         body = doc.select_one(".prose")
+        cover = doc.select_one(".cover img")
+        if cover:
+            name = Path(cover["src"]).stem
+            assert (root / "images/covers" / f"{name}-thumb.webp").is_file()
         if page.stem.startswith("douban-"):
             _, kind, rid = page.stem.split("-")
+            if not cover or name != rid:
+                errors.append(f"{page.name}: incorrect or missing cover")
             expected = f"https://{kind}.douban.com/review/{rid}/"
             if rid in review_ids or not doc.select_one(f'.review-info a[href="{expected}"]'):
                 errors.append(f"{page.name}: duplicate or missing Douban source")
@@ -64,7 +70,11 @@ home = BeautifulSoup((root / "index.html").read_text(), "html.parser")
 assert not home.select("script, link[rel=preload]"), "Unexpected homepage dependencies"
 assets = ["index.html", "theme/folio.css", "theme/mark.svg"]
 shared = sum((root / name).stat().st_size for name in assets)
+# Count all ten lazy-loaded thumbnails, even those below the fold.
+thumbnails = sum((root / "images/covers" / Path(el["src"]).name).stat().st_size
+                 for el in home.select("img.thumb"))
+assert thumbnails <= 20_000, "Homepage thumbnail budget exceeded"
 for image, limit in [("violin.webp", 90_000), ("violin-small.webp", 35_000)]:
     total = shared + (root / "theme" / image).stat().st_size
-    print(image, total, "uncompressed homepage bytes")
+    print(image, total + thumbnails, "homepage bytes including", thumbnails, "thumbnail bytes")
     assert total <= limit, f"Homepage exceeds {limit} bytes with {image}"

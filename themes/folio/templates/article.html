@@ -11,15 +11,24 @@
 {% endblock %}
 {% block content %}
 <article class="post">
+{% if article.cover %}
+<div class="review-heading">
+<a class="cover" href="{{ article.cover_source|default(article.subject_url)|e }}">
+<img src="{{ SITEURL }}/images/covers/{{ article.cover }}.webp" alt="《{{ article.subject|e }}》{{ '剧照' if article.cover_source else '海报' if article.category.slug == 'film' else '书封' }}">
+</a>
+<div>
+{% endif %}
 <div class="meta"><time>{{ article.date.strftime('%Y.%m.%d') }}</time><a href="{{ SITEURL }}/{{ article.category.url }}">{{ SECTIONS.get(article.category.slug,article.category.name) }}</a></div>
 <h1>{{ article.title }}</h1>
 {% if article.review_url %}
 <div class="review-info">
 <span>评<a href="{{ article.subject_url|e }}">《{{ article.subject|e }}》</a></span>
 <a href="{{ article.review_url|e }}">豆瓣原文 ↗</a>
+{% if article.cover_source %}<a href="{{ article.cover_source|e }}">剧照 · 陈界仁 ↗</a>{% endif %}
 {% if article.spoiler == 'yes' %}<span>含剧透</span>{% endif %}
 </div>
 {% endif %}
+{% if article.cover %}</div></div>{% endif %}
 <div class="prose">{{ article.content|typeset }}</div>
 {% for tag in article.tags|unique(attribute='slug') %}<a class="tag" href="{{ SITEURL }}/{{ tag.url }}"># {{ tag.name|e }}</a>{% endfor %}
 {% if DISQUS_SHORTNAME and article.status == 'published' %}
@@ -37,7 +46,7 @@ const trigger = thread.previousElementSibling;
 window.disqus_config = function () {
   this.page.url = thread.dataset.url;
   this.page.identifier = thread.dataset.id;
-  this.page.title = document.querySelector('.post > h1').textContent;
+  this.page.title = document.querySelector('.post h1').textContent;
 };
 trigger.addEventListener('click', () => {
   trigger.disabled = true;
