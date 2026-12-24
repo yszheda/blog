@@ -174,7 +174,7 @@ Tis the times' plague, when madmen lead the blind.
 
 曾看过一篇分析《等待戈多》中四大角色（Didi、Gogo、Pozzo、Lucky，即排除了充当戈多信使的男孩以外的所有角色。有趣的是，这次的制作中，男孩似乎也由Lucky的演员扮演）的[文章](http://www.samuel-beckett.net/Penelope/four_symbolism.html)，其中谈到「四」的种种文化象征，例如幸运女神Fortuna转动的轮子的四角（顶端代表获得权势者(regno/I reign)、底部代表无权势者(sum sine regno/I am without a kingdom)、一角代表即将获得权势者(regnabo/I shall reign)也就是Lucky、一角代表即将失去权势者(regnavi/I have reigned)）。
 
-![中世纪手稿《Carmina Burana》中的Fortuna之轮](https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/CarminaBurana_wheel.jpg/412px-CarminaBurana_wheel.jpg)
+![中世纪手稿《Carmina Burana》中的Fortuna之轮](https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/CarminaBurana_wheel.jpg/500px-CarminaBurana_wheel.jpg)
 
 这里我也开开脑洞：既然Didi和Gogo是一个整体、Pozzo和Lucky也是一个整体，那么有没有可能他们其实都只是同一人的不同面孔？那么这个人会不会就是神秘的Godot？再结合剧本中荒诞的元素和近乎梦幻的情境，四角色会不会只是Godot幻觉里创造的产物？
 

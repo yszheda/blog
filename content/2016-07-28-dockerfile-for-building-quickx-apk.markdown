@@ -5,7 +5,7 @@ Tags: cocos2d-x, Docker, CS, tech, Docker, cocos2d-x, cocos, cocos2d, 游戏开�
 Slug: 20160728-dockerfile-for-building-quickx-apk
 Category: tech
 
-前段时间本渣在做服务器端开发时，采用了`Docker`作为解决方案的一部分，最初的动机主要是想用`namespace`做环境隔离、用`cgroups`做资源限制，却也切身体会到`Docker`所带来的构建上的便利。故而本渣也回头去想之前cocos2d-x客户端的开发工作是否也能`Docker`化，很快就找到了一个很适合采用`Docker`的场景，那就是打apk包。从之前[搭建cocos2d-x游戏开发环境的博文](/2014/08/03/20140803-customize-dev-environment-for-cocos2d-x.html)中不难发现，要搭建打包环境特别麻烦，不仅需要下一堆软件包，而且安装Android SDK和NDK时还会遇到GFW的问题。也正是因为这个缘故，我们团队只有最开始的三位老司机在开发机上搭好了这套环境，之后陆陆续续来的新人都没做过这项工作，所以平时打包也基本是在这几台开发机上。这简直太应该`Docker`化了！有了一套配好打包环境的`Docker` image，再也不用担心小鲜肉跑来要求打包、占用开发机了！而且还可以扔到服务器上去做，多省心啊！想想就excited，于是本渣马上就折腾起`Dockerfile`来了！
+前段时间本渣在做服务器端开发时，采用了`Docker`作为解决方案的一部分，最初的动机主要是想用`namespace`做环境隔离、用`cgroups`做资源限制，却也切身体会到`Docker`所带来的构建上的便利。故而本渣也回头去想之前cocos2d-x客户端的开发工作是否也能`Docker`化，很快就找到了一个很适合采用`Docker`的场景，那就是打apk包。从之前[搭建cocos2d-x游戏开发环境的博文]({filename}/2014-08-03-customize-dev-environment-for-cocos2d-x.markdown)中不难发现，要搭建打包环境特别麻烦，不仅需要下一堆软件包，而且安装Android SDK和NDK时还会遇到GFW的问题。也正是因为这个缘故，我们团队只有最开始的三位老司机在开发机上搭好了这套环境，之后陆陆续续来的新人都没做过这项工作，所以平时打包也基本是在这几台开发机上。这简直太应该`Docker`化了！有了一套配好打包环境的`Docker` image，再也不用担心小鲜肉跑来要求打包、占用开发机了！而且还可以扔到服务器上去做，多省心啊！想想就excited，于是本渣马上就折腾起`Dockerfile`来了！
 
 首先要确定基础镜像。本渣一开始以为，配置`Linux`下的cocos2d-x打包环境需要在执行cocos2d-x代码里的`build/install-deps-linux.sh`，而这个脚本需要用到`Debian`系的包管理器，所以就选了`Ubuntu`作为基础镜像。
 

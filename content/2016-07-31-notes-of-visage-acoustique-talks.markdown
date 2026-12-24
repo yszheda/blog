@@ -107,7 +107,7 @@ Category: music
 
 <!-- more -->
 
-![image](https://img1.doubanio.com/view/event_poster/raw/public/97b0ef75392ddf9.jpg)
+[查看「声音的面容」活动海报（豆瓣）](https://img1.doubanio.com/view/event_poster/raw/public/97b0ef75392ddf9.jpg)
 
 以上摘自姜宇辉老师的主题言说：「后声音艺术与恐惧的情动（affect of fear）」。
 

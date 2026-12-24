@@ -199,7 +199,7 @@ PS.秀姨原本今年要来魔都演一场的，后来取消了，还好本渣�
 - 小提琴独奏：Capucon
 
 详情请见博文：
-[the BFO Concert](/2014/03/15/20140315-the-bfo-concert.html)
+[the BFO Concert]({filename}/2014-03-15-the-bfo-concert.markdown)
 
 ## No.1 ##
 
