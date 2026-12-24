@@ -30,14 +30,14 @@
 <div class="prose"><p>这篇日志应该叫「六美分历险记」的，「六美分」顾名思义嘛，自然是指CentOS-6。</p>
 <p>下面扯扯为何对本屌来说是「历险」和为虾米要「历险」：
 偶对red hat系的向来无爱。当偶还是linux小白时，就曾在虚拟机里折腾过高大上的fedora，没用过多久就遇到了kernel panic啊有木有！差点把小白吓退散了有木有！
-后来很长一段时间都是随大众用Ubuntu，接触了Debian系的_dpkg_就果断和_rpm_阵营分道扬镳啊，直到又重新折腾起「中立邪恶」的Arch，现在玩的是非主流的吃豆人(pacman)——<del>还是能把系统滚死的吃豆人哦，刺激吧XD</del>。
+后来很长一段时间都是随大众用Ubuntu，接触了Debian系的<em>dpkg</em>就果断和<em>rpm</em>阵营分道扬镳啊，直到又重新折腾起「中立邪恶」的Arch，现在玩的是非主流的吃豆人(pacman)——<del>还是能把系统滚死的吃豆人哦，刺激吧XD</del>。
 在Arch的蛊惑下，偶走向了「追新」的sb之路，不隔三差五来一次upgrade享受之后「咦，居然没挂」的快感简直就像少了什么——<del>何弃疗</del>。
 阔素捏，实验室的机器偏偏全是六美分，服务器嘛，要稳定才是王道，这偶也素明事理滴（想起前几天看到<a href="http://www.zhihu.com/question/21421588">知乎某问题</a>，Arch党表示躺中啊XD）。
 但是......本屌一看gcc还是4.4.7就不爽啊，package要老至少也要对c++11支持好点吧......
 于是一不做二不休，发挥在Arch下折腾的本事，手动更新gcc，顺带把clang也装上。</p>
 <!-- more -->
 <h2 id="tmux">tmux</h2>
-<p>在折腾gcc和clang之前，偶先把好用的_tmux_装上。
+<p>在折腾gcc和clang之前，偶先把好用的<em>tmux</em>装上。
 结果<code>yum install tmux</code>后六美分就抱怨装不上了，
 于是偶直接源代码安装省事。
 执行tmux又跑不起来，说是找不到<code>libevent</code>的动态链接库。

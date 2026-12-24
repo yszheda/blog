@@ -29,7 +29,7 @@
 <h1>cocos2d-x V3.x内存管理分析</h1>
 <div class="prose"><p>cocos2d-x移植自Objective C的cocos2d，其内存管理其实也来自于OC。因而对于写过OC程序的朋友来讲，cocos2d-x的内存管理应该是一目了然的，但对于本渣这枚没接触过OC的C++码农来说，或许直接看cocos2d-x源代码才是最直接快捷的方式。</p>
 <h1 id="node">Node类</h1>
-<p>我们首先来看_Node_类的代码，<em>Node_是cocos2d-x中极重要的基类，许多常用的_Scene</em>、<em>Layer</em>、_MenuItem_等都继承自Node。</p>
+<p>我们首先来看<em>Node</em>类的代码，<em>Node</em>是cocos2d-x中极重要的基类，许多常用的<em>Scene</em>、<em>Layer</em>、<em>MenuItem</em>等都继承自Node。</p>
 <!-- more -->
 <p>Node的创建是通过以下的接口，该函数返回一个Node的静态对象指针：
 <div class="highlight"><pre><span></span><code><span class="w">    </span><span class="cm">/**</span>
@@ -84,7 +84,7 @@
 </code></pre></div>
 这样，继承Node的子类（例如<code>ExampleLayer</code>）只需要在类声明(class declaration)中加入<code>CREATE_FUNC(类名)</code>（例如<code>CREATE_FUNC(ExampleLayer)</code>），再override下init函数即可。</p>
 <h1 id="ref">Ref类</h1>
-<p>在cocos2d-x中，_Node_类的父类是_Ref_类，之前我们所看到的<code>autorelease</code>方法实际上就来自于这个父类。</p>
+<p>在cocos2d-x中，<em>Node</em>类的父类是<em>Ref</em>类，之前我们所看到的<code>autorelease</code>方法实际上就来自于这个父类。</p>
 <p>下面我们先来看Ref类的声明，这里为了突出重点，我们忽略script binding的情况：
 <div class="highlight"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">CC_DLL</span><span class="w"> </span><span class="n">Ref</span>
 <span class="p">{</span>
