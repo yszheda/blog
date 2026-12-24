@@ -7,9 +7,9 @@ Slug: 20130412-hello-world
 Category: tech
 *Octopress*確實是個好東東，花了半小時折騰了下，現在終於可以用*Markdown*來寫blog了！
 
-不過偶還是被它自動生成的_Liquid_模板坑了555，吐嘈一下...
+不過偶還是被它自動生成的*Liquid*模板坑了555，吐嘈一下...
 
-另一個要吐嘈的是在對嵌入的code做syntax highlight時總是無法```rake generate```成功。查到octopress是用_pygments_來做highlight的，但明明在```pygmentize -L```中有顯示的programming language（例如C）卻無法正確被highlight！這不科學！
+另一個要吐嘈的是在對嵌入的code做syntax highlight時總是無法```rake generate```成功。查到octopress是用*pygments*來做highlight的，但明明在```pygmentize -L```中有顯示的programming language（例如C）卻無法正確被highlight！這不科學！
 
 後來看到這其實是python版本的問題，Archlinux下默認以python開頭的package都是python3的，而octopress所用的**pygments.rb**其實只支持python2！
 我也看到octopress的github上有類似的issue，但是我merge了貌似已經fix bug的branch2.1，還是沒有解決問題。

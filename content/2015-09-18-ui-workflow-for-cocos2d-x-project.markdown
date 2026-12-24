@@ -54,7 +54,7 @@ Category: tech
 
 2.由本渣把被多个系统共用的资源整理出来——呼呼，幸好UI主美大大是个很有条理的大好人，帮本渣整理了绝大部分，发张好人卡嘻嘻——拷到公共资源目录（例如`tp_proj/${lang}/common1/common1`）下，每个人把各自要做的系统资源也拷到单独的目录下（例如武将系统的拷到`tp_proj/${lang}/hero1/hero1`）。
 
-- __注意：由于`TexturePacker`导入资源的需要，这里必须是两级目录！__第二个`common1`决定了`TexturePacker`生成的sprite frame名称遵循`common1/${spriteFrameName}`的格式，这就是之前所提到的防止名字冲突的做法。
+- **注意：由于`TexturePacker`导入资源的需要，这里必须是两级目录！**第二个`common1`决定了`TexturePacker`生成的sprite frame名称遵循`common1/${spriteFrameName}`的格式，这就是之前所提到的防止名字冲突的做法。
 
 - 同理，同一目录下的文件当然不能同名。
 
@@ -66,7 +66,7 @@ Category: tech
 
 ![image]({static}/images/ui-workflow/1_2_tp.png)
 
-- __注意：在`TexturePacker`的"Size constraints"选项里选Any Size，不要选择默认的POT！__
+- **注意：在`TexturePacker`的"Size constraints"选项里选Any Size，不要选择默认的POT！**
 
 - `TexturePacker`的tps项目文件统一放到第一级目录（例如`tp_proj/${lang}/common1`）下，和图片一起提交到版本控制里。
 
@@ -126,13 +126,13 @@ Category: tech
 
 # Q&A #
 
-- __Q. 图集做多大？__
+- **Q. 图集做多大？**
 
 - A:
 根据cocos2d-x的[官方说法](http://www.cocos2d-x.org/wiki/Max_size_of_textures_in_cocos2d-x_depends_on_each_platform)，一般是2048x2048，除非需要支持龊设备才用1024x1024。
 
 
-- __Q. 做某个系统UI的图集超过上述最大尺寸肿么办？__
+- **Q. 做某个系统UI的图集超过上述最大尺寸肿么办？**
 
 - A:
 
@@ -140,7 +140,7 @@ Category: tech
 
   + 当图集超尺寸时就把多出的图放到新目录下（例如`tp_proj/${lang}/common2/common2`，这就是需要加数字的原因啦！），直到每个目录做的图集都在最大尺寸内为止（其实就是bin packing问题哈，不过反正我们做UI又不需要求最优解是吧？XD）。以后加新资源都先往数字最大的目录下加，图集超尺寸就继续建新目录。
 
-- __Q. UI图片资源有更新肿么办？__
+- **Q. UI图片资源有更新肿么办？**
 
 - A:
 
@@ -150,7 +150,7 @@ Category: tech
 
   - 如果想在`cocostudio`看到最新的改动，需要再重新导入资源，因为`cocostudio`会把资源拷贝一份到自己项目目录下的`cocostudio`目录。这可能麻烦一点，但本渣已经帮你想好了，为此写了个`bash`脚本用`rsync`把`TexturePacker`项目的图片都同步到指定的或者所有`cocostudio`项目的`cocostudio`目录，你先把`cocostudio`关了，运行同步脚本就好。神马？你用的是windows不支持shell脚本？哎唷大熊弟，干嘛用渣win这种系统啊......好吧，本渣终于找到了个能用的`Python`的仿`rsync`库，现在也有`Python`版脚本啦！
 
-- __Q. 我做的系统里一些图片资源以前被其他系统用到，我不想把它们放入新的图集，如何找到它们放在哪个图集里？__
+- **Q. 我做的系统里一些图片资源以前被其他系统用到，我不想把它们放入新的图集，如何找到它们放在哪个图集里？**
 
 - A:
 图片同名自然好找的啦，那样你就不用问了。如果不同名呢？嘿嘿，本渣早就想到了，写好了[脚本](https://gist.github.com/yszheda/05382886bdbd3abd279a)，支持搜索与指定的文件内容相同的文件、以及搜索所有与指定目录里文件内容相同的文件：
@@ -161,7 +161,7 @@ Category: tech
 --8<-- "find_texture.py"
 ```
 
-- __Q. 我想把一些图片资源从一张图集里移到另一张图集里，或者把某些图片删掉，会影响到用到这些资源的`cocostudio`项目，该怎么办？__
+- **Q. 我想把一些图片资源从一张图集里移到另一张图集里，或者把某些图片删掉，会影响到用到这些资源的`cocostudio`项目，该怎么办？**
 
 - A:
 在`cocostudio`里手动操作？当然可以啊，但是神烦！
@@ -197,12 +197,12 @@ Category: tech
 
 对了，你们最后还是需要打开`cocostudio`发布一下csb的，因为`cocostudio`代码没公开，本渣不造它是肿么生成二进制文件的，否则早就想放脚本里了......
 
-- __Q. 每次往图集项目目录里添加或修改图片后都要打开`TexturePacker`点publish吗？__
+- **Q. 每次往图集项目目录里添加或修改图片后都要打开`TexturePacker`点publish吗？**
 
 - A:
 不用，因为`TexturePacker`有命令行工具，本渣又写好了脚本......你懂的。
 
-- __Q. 之前提到`TexturePacker`有一些选项（例如"Size constraints"选项）不能用默认值，如果我忘了改怎么办？__
+- **Q. 之前提到`TexturePacker`有一些选项（例如"Size constraints"选项）不能用默认值，如果我忘了改怎么办？**
 
 唉，本渣造你们和我一样懒啦，早就写了批量更新`TexturePacker`的tps项目文件的[脚本](https://gist.github.com/yszheda/655d565e832b38beeb098ccfca68b684)。另外，本渣还发现，tps里记录的是文件的相对路径，由于一些人放的相对路径与项目版本控制主线里的相对路径不一致产生了问题，有的甚至还带有中文路径，脚本里也做了相应的检查和处理。
 

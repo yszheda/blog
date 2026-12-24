@@ -8,7 +8,7 @@ Category: tech
 cocos2d-x移植自Objective C的cocos2d，其内存管理其实也来自于OC。因而对于写过OC程序的朋友来讲，cocos2d-x的内存管理应该是一目了然的，但对于本渣这枚没接触过OC的C++码农来说，或许直接看cocos2d-x源代码才是最直接快捷的方式。
 
 # Node类 #
-我们首先来看_Node_类的代码，_Node_是cocos2d-x中极重要的基类，许多常用的_Scene_、_Layer_、_MenuItem_等都继承自Node。
+我们首先来看*Node*类的代码，*Node*是cocos2d-x中极重要的基类，许多常用的*Scene*、*Layer*、*MenuItem*等都继承自Node。
 
 <!-- more -->
 
@@ -72,7 +72,7 @@ static __TYPE__* create() \
 这样，继承Node的子类（例如`ExampleLayer`）只需要在类声明(class declaration)中加入`CREATE_FUNC(类名)`（例如`CREATE_FUNC(ExampleLayer)`），再override下init函数即可。
 
 # Ref类 #
-在cocos2d-x中，_Node_类的父类是_Ref_类，之前我们所看到的`autorelease`方法实际上就来自于这个父类。
+在cocos2d-x中，*Node*类的父类是*Ref*类，之前我们所看到的`autorelease`方法实际上就来自于这个父类。
 
 下面我们先来看Ref类的声明，这里为了突出重点，我们忽略script binding的情况：
 ```c++
