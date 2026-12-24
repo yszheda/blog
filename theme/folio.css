@@ -143,3 +143,16 @@ code, pre { font-family: ui-monospace, Menlo, Consolas, monospace }
 .production { margin: 2em auto; text-align: center }
 .production img { width: 150px }
 .production figcaption { color: var(--muted); font-size: 15px }
+
+/* Keep editions together and let individual sleeves sit beside the review. */
+.records { clear: both; display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin: 1.6em auto }
+.records figure { width: min(148px, 45%); margin: 0; text-align: center }
+.records img { width: 100%; aspect-ratio: 1; object-fit: contain; margin: 0 auto .55rem }
+.records figcaption { font-size: 14px; line-height: 1.5; color: var(--muted) }
+.records figcaption a { color: inherit; text-decoration-color: var(--rule) }
+.records figcaption a:hover { color: var(--wine) }
+.prose:has(.records) :is(h1,h2,h3,h4) { clear: both }
+@media (min-width: 620px) {
+  .records.solo { float: right; width: 148px; margin: .4em 0 1em 1.6em }
+  .records.solo figure { width: 100% }
+}
