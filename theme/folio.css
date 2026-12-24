@@ -115,3 +115,9 @@ code, pre { font-family: ui-monospace, Menlo, Consolas, monospace }
 .discussion { margin-top: 44px; border-top: 1px solid var(--rule); padding-top: 12px }
 .discussion button { background: transparent; padding: .55em 1.2em; color: var(--wine); border: 1px solid currentColor; border-radius: 4px; font: inherit; cursor: pointer }
 .discussion button:hover { background: var(--wine); color: white }
+.review-info { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 18px; color: var(--muted); font-size: 14px; margin-top: -16px }
+.review-info a { color: var(--wine) }
+.review-info a:hover { text-decoration: underline }
+@media (min-width: 801px) and (max-width: 890px) {
+  .compact nav { gap: 17px }
+}

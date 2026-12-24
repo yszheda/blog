@@ -18,89 +18,85 @@
 <a href="https://yszheda.github.io/blog/category/tech.html" >技术</a>
 <a href="https://yszheda.github.io/blog/category/music.html" >音乐</a>
 <a href="https://yszheda.github.io/blog/category/reading.html" >阅读</a>
+<a href="https://yszheda.github.io/blog/category/film.html" >影评</a>
 <a href="https://yszheda.github.io/blog/archives.html" >归档</a>
 <a class="github" href="https://github.com/yszheda">GitHub ↗</a>
 </nav>
 </header>
-<main><div class="section"><h1>GaloisPlusPlus</h1><span>86 篇文章</span></div>
+<main><div class="section"><h1>GaloisPlusPlus</h1><span>117 篇文章</span></div>
 <article class="entry">
-<div class="meta"><time datetime="2014-09-20">2014.09.20</time><a href="https://yszheda.github.io/blog/category/tech.html">技术</a></div>
-<a class="story" href="https://yszheda.github.io/blog/2014/09/20/20140920-gridview-in-cocos2d-x.html">
-<h2>cocos2d-x二维TableView/GridView的实现</h2>
-<p>对于刚开始接触cocos2d-x的TableView的人来说，这个UI类看上去并非顾名思义的是个Table，而仅仅是个一维的List。
-因为项目需要，我封装了一个TableView的子类来实现二维的功能。效果如下：</p>
+<div class="meta"><time datetime="2016-01-02">2016.01.02</time><a href="https://yszheda.github.io/blog/category/music.html">音乐</a></div>
+<a class="story" href="https://yszheda.github.io/blog/2016/01/02/20160102-my-top-ten-concerts-in-2015.html">
+<h2>我的2015年度十大现场音乐会</h2>
+<p>时间过得真快，一转眼一年又过去了，又到了众乐迷回顾年度十大的时候啦～</p>
 </a>
 </article>
 <article class="entry">
-<div class="meta"><time datetime="2014-09-02">2014.09.02</time><a href="https://yszheda.github.io/blog/category/tech.html">技术</a></div>
-<a class="story" href="https://yszheda.github.io/blog/2014/09/02/20140902-bmfont-generator.html">
-<h2>BMFont字体生成脚本</h2>
-<p>最近我们游戏需要用到BMFont字体，但又没有好的免费工具给美术大大们生成字体所需要的图集和fnt文件。
-好在本渣在网上找到了一份详尽的fnt格式说明文档，我们三位前端开发者都是用Mac，所以本渣就用自己熟悉的bash写了一个生成BMFont的脚本。
-我们只需要让美术大大们出好字体里每个字符的图片png，将图片命名成字符的名字（例如数字0的图片需要命名...</p>
+<div class="meta"><time datetime="2015-12-19">2015.12.19</time><a href="https://yszheda.github.io/blog/category/tech.html">技术</a></div>
+<a class="story" href="https://yszheda.github.io/blog/2015/12/19/20151219-spine-memory-leaks.html">
+<h2>记一次spine内存泄露排查</h2>
+<p>最近用Instruments的Leaks工具排查我们cocos2d-x游戏的一些内存泄露问题，大部分属于之前我们C++代码的bug，还有几个是lua代码中sqlite使用不当造成的内存泄露（例如数据库连接没有close，prepare的stmt没有finalize），总的来说这些都不难改。而且由于我们主要用的是lua，lua有垃圾回收，所以Leaks显...</p>
 </a>
 </article>
 <article class="entry">
-<div class="meta"><time datetime="2014-08-31">2014.08.31</time><a href="https://yszheda.github.io/blog/category/tech.html">技术</a></div>
-<a class="story" href="https://yszheda.github.io/blog/2014/08/31/20140831-optimize-local-src-files-and-local-c-includes-in-android-dot-mk.html">
-<h2>如何自动设好Android.mk的LOCAL_SRC_FILES和LOCAL_C_INCLUDES</h2>
-<p>用cocos2d-x开发Android游戏时，需要在Android.mk文件中，为LOCAL_SRC_FILES变量指定要编译的源代码，以及为LOCAL_C_INCLUDES变量指定头文件。当项目文件越来越多时，这种手动修改很浪费时间。好在Android.mk其实就是一个makefile，我们可以借助makefile语法来自动完成这部分工作。</p>
+<div class="meta"><time datetime="2015-11-21">2015.11.21</time><a href="https://yszheda.github.io/blog/category/tech.html">技术</a></div>
+<a class="story" href="https://yszheda.github.io/blog/2015/11/21/20151121-android-crash-in-cocos2d-x.html">
+<h2>记一次cocos2d-x游戏android崩溃排查</h2>
+<p>最近查google breakpad回传的crash log，发现了不少cocos2d::FileUtilsAndroid::getData引起的崩溃。崩溃日志的关键信息如下：</p>
 </a>
 </article>
 <article class="entry">
-<div class="meta"><time datetime="2014-08-03">2014.08.03</time><a href="https://yszheda.github.io/blog/category/tech.html">技术</a></div>
-<a class="story" href="https://yszheda.github.io/blog/2014/08/03/20140803-customize-dev-environment-for-cocos2d-x.html">
-<h2>Customize Development Environment for cocos2d-x</h2>
-<p>本渣不久前答完辩毕了业，很快就入职开始新的搬砖历程——在一个只有四名码农的团队里做cocos2d-x的前端开发——说起来我们还是公司第一个做大型手游和cocos2d-x手游的团队呢！搬砖的第一步自然是配置相关环境啦，这里就来记录一下自己近来在这方面的学习和折腾吧。</p>
+<div class="meta"><time datetime="2015-10-24">2015.10.24</time><a href="https://yszheda.github.io/blog/category/music.html">音乐</a></div>
+<a class="story" href="https://yszheda.github.io/blog/2015/10/24/20151024-The-24-hour-Ring-by-Tyrolean-Festival-Erl.html">
+<h2>蒂罗尔音乐节24小时音乐会版《指环》随想</h2>
+<p>一开始听说魔都要演指环（Der Ring Des Nibelungen）时，我还小纠结了下——虽然我并非Wagner迷，但也梦想着有朝一日能在拜罗伊特“圣地”感受下纯正的「总体艺术」，这次来演指环的是Gustav Kuhn指导的Tyrolean音乐节团，据说他们的制作也很正，自然也不想错过；但指环全剧正常演要四个晚上，恰恰这个月魔都其他好演出不少，一些...</p>
 </a>
 </article>
 <article class="entry">
-<div class="meta"><time datetime="2014-07-30">2014.07.30</time><a href="https://yszheda.github.io/blog/category/tech.html">技术</a></div>
-<a class="story" href="https://yszheda.github.io/blog/2014/07/30/20140730-memory-management-in-cocos2d-x-v3.html">
-<h2>cocos2d-x V3.x内存管理分析</h2>
-<p>cocos2d-x移植自Objective C的cocos2d，其内存管理其实也来自于OC。因而对于写过OC程序的朋友来讲，cocos2d-x的内存管理应该是一目了然的，但对于本渣这枚没接触过OC的C++码农来说，或许直接看cocos2d-x源代码才是最直接快捷的方式。</p>
+<div class="meta"><time datetime="2015-09-18">2015.09.18</time><a href="https://yszheda.github.io/blog/category/tech.html">技术</a></div>
+<a class="story" href="https://yszheda.github.io/blog/2015/09/18/20150918-ui-workflow-for-cocos2d-x-project.html">
+<h2>cocos2d-x前端开发UI流程</h2>
+<p>手游前端开发中有一项很基础的流程，就是把美术资源拼成程序能用的UI界面。由于cocos2d-x并没有一套成熟的工具链，我们最开始是由美术大大们出效果图和切图资源，然后我们码农根据效果图，在C++代码中写设置位置、大小等界面逻辑。这种原始的人肉写界面代码的方法需要编译、链接、运行后才能看到最终的界面效果，如果效果不满意还需要重新来一遍，无疑大大降低了开发...</p>
 </a>
 </article>
 <article class="entry">
-<div class="meta"><time datetime="2014-07-25">2014.07.25</time><a href="https://yszheda.github.io/blog/category/tech.html">技术</a></div>
-<a class="story" href="https://yszheda.github.io/blog/2014/07/25/20140725-git-svn-tips.html">
-<h2>git-svn Tips</h2>
-<p>假设我们要checkout的支线叫&#34;another-branch&#34;，首先在.git/config添加：</p>
+<div class="meta"><time datetime="2015-09-05">2015.09.05</time><a href="https://yszheda.github.io/blog/category/music.html">音乐</a></div>
+<a class="story" href="https://yszheda.github.io/blog/2015/09/05/20150905-Shlomo-Mintz-Plays-Bach-Partita-for-Solo-Violin.html">
+<h2>Shlomo Mintz演奏巴赫小无组曲</h2>
+<p>九月初以色列小提琴家敏茨（Shlomo Mintz）来魔都演奏全本巴赫小无，这算是继今年四月份古特曼（Natalia Gutman）演奏全本巴赫大无之后魔都乐迷们的又一大幸事了。原本作为这两部作品的脑残粉，敏茨的这两场独奏会本渣也是非去不可的，然而演出时间却让本渣真心尴尬——周六晚和周一晚平时都得上班——幸而今年反法西斯胜利纪念日法定放假，使我厂不得不...</p>
 </a>
 </article>
 <article class="entry">
-<div class="meta"><time datetime="2014-06-23">2014.06.23</time><a href="https://yszheda.github.io/blog/category/tech.html">技术</a></div>
-<a class="story" href="https://yszheda.github.io/blog/2014/06/23/20140623-optimizing-special-matrix-multiplication-in-cuda.html">
-<h2>加速CUDA中的一类特殊矩阵乘法</h2>
-<p>矩阵乘法是利用GPU加速一般运算的经典范例，在NVIDIA官方的CUDA C Programming Guide和CUDA C Best Practices Guide也都有示范代码来说明如何加速矩阵乘法。本渣这里要介绍的是如何加速矩阵乘法的一类特殊情况——大小悬殊的两个矩阵的乘法。</p>
+<div class="meta"><time datetime="2015-08-19">2015.08.19</time><a href="https://yszheda.github.io/blog/category/misc.html">misc</a></div>
+<a class="story" href="https://yszheda.github.io/blog/2015/08/19/jian-ce-quick-cocos2d-xyou-xi-de-luanei-cun-xie-lou.html">
+<h2>检测quick-cocos2d-x游戏的lua内存泄漏</h2>
+<p>description: detect lua memory leak in quick-cocos2d-x
+Tags: cocos2d-x, CS, tech, cocos2d-x, cocos, cocos2d, 游戏开发, 手游开发, game, mobile game, game devolopment, 内存泄露, memory leak, ...</p>
 </a>
 </article>
 <article class="entry">
-<div class="meta"><time datetime="2014-05-22">2014.05.22</time><a href="https://yszheda.github.io/blog/category/tech.html">技术</a></div>
-<a class="story" href="https://yszheda.github.io/blog/2014/05/22/20140522-practical-vim-reading-notes.html">
-<h2>Practical Vim 读书笔记</h2>
-<p>之前我在Drew Neil大牛的vimcasts网站上学到了不少Vim技巧，也知道他出了一本《Practical Vim》的书，当时就很想拜读一下：</p>
+<div class="meta"><time datetime="2015-08-16">2015.08.16</time><a href="https://yszheda.github.io/blog/category/music.html">音乐</a></div>
+<a class="story" href="https://yszheda.github.io/blog/2015/08/16/20150816-Bach-Six-Suites-for-Solo-Cello.html">
+<h2>胡言乱语话大无</h2>
+<p>最早是写给要本渣安利古典音乐汁圆的好基友滴，干脆再把本小白的胡言乱语放出来祸害下其他小白报复社会好了XD</p>
 </a>
 </article>
 <article class="entry">
-<div class="meta"><time datetime="2014-05-14">2014.05.14</time><a href="https://yszheda.github.io/blog/category/tech.html">技术</a></div>
-<a class="story" href="https://yszheda.github.io/blog/2014/05/14/20140514-rms-a-free-digital-society.html">
-<h2>RMS: A Free Digital Society</h2>
-<p>RMS（Richard Stallman）这次居然来学校布道了，我也有幸能近距离围观到传说中的自由软件神教教主。
-这次RMS做了一次非技术性的演讲，题目是「A Free Digital Society」。
-由于没有翻译，直接听英文还是略累的，好在RMS的语速不快，发音清楚，所以我还能听懂大意：
-RMS澄清了各种对自由软件（free software）的...</p>
+<div class="meta"><time datetime="2015-07-20">2015.07.20</time><a href="https://yszheda.github.io/blog/category/tech.html">技术</a></div>
+<a class="story" href="https://yszheda.github.io/blog/2015/07/20/20150720-profilers-for-cocos2d-x.html">
+<h2>cocos2d-x游戏的性能检测</h2>
+<p>前段时间本渣负责了一些优化我们cocos2d-x游戏性能方面的工作，在这里做一点记录。</p>
 </a>
 </article>
 <article class="entry">
-<div class="meta"><time datetime="2014-04-10">2014.04.10</time><a href="https://yszheda.github.io/blog/category/tech.html">技术</a></div>
-<a class="story" href="https://yszheda.github.io/blog/2014/04/10/20140410-awk-tips.html">
-<h2>Awk Tips</h2>
-<p>近期做毕设实验用了大量自动化脚本，借机做点awk的记录，其实都没神马技术含量，比较基础，大神们轻拍～</p>
+<div class="meta"><time datetime="2015-07-06">2015.07.06</time><a href="https://yszheda.github.io/blog/category/tech.html">技术</a></div>
+<a class="story" href="https://yszheda.github.io/blog/2015/07/06/20150706-patch-for-quickx-button.html">
+<h2>quick-cocos2d-x按钮补丁</h2>
+<p>最近在处理一个略奇怪的问题：app在某些情况下点按钮会消失后又重新出现，报bug的童鞋们把现象描述得有些扑朔迷离，因此本渣在排查问题时花了不少时间，在查了一些不相关的问题之后最后终于确定了现象和原因（详情请参见本渣另一篇博文）。本渣也发现了quickx的按钮类UIButton在实现上存在的一些问题，与其不改动其内部实现去做个workaround，还不如...</p>
 </a>
 </article>
 <div class="pager">
-<a href="https://yszheda.github.io/blog/author/galoisplusplus6.html">← 上一页</a><span>7 / 9</span>
+<a href="https://yszheda.github.io/blog/author/galoisplusplus6.html">← 上一页</a><span>7 / 12</span>
 <a href="https://yszheda.github.io/blog/author/galoisplusplus8.html">下一页 →</a></div>
 </main>
 <footer><span>© GaloisPlusPlus</span><a href="#top">回到顶部 ↑</a></footer>

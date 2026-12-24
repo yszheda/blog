@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>书如其名 · GaloisPlusPlus</title>
+<link rel="icon" type="image/svg+xml" href="https://yszheda.github.io/blog/theme/mark.svg">
+<link rel="stylesheet" href="https://yszheda.github.io/blog/theme/folio.css">
+</head>
+<body>
+<header class="compact">
+<a class="brand" href="https://yszheda.github.io/blog/index.html">
+<img src="https://yszheda.github.io/blog/theme/mark.svg" alt="" width="90" height="104">
+<span>Galois<span>PlusPlus</span></span>
+</a>
+<nav aria-label="主导航">
+<a href="https://yszheda.github.io/blog/index.html" >首页</a>
+<a href="https://yszheda.github.io/blog/category/tech.html" >技术</a>
+<a href="https://yszheda.github.io/blog/category/music.html" >音乐</a>
+<a href="https://yszheda.github.io/blog/category/reading.html" aria-current="page">阅读</a>
+<a href="https://yszheda.github.io/blog/category/film.html" >影评</a>
+<a href="https://yszheda.github.io/blog/archives.html" >归档</a>
+<a class="github" href="https://github.com/yszheda">GitHub ↗</a>
+</nav>
+</header>
+<main><article class="post">
+<div class="meta"><time>2014.01.08</time><a href="https://yszheda.github.io/blog/category/reading.html">阅读</a></div>
+<h1>书如其名</h1>
+<div class="review-info">
+<span>评<a href="https://book.douban.com/subject/1383341/">《顧爾德面面觀》</a></span>
+<a href="https://book.douban.com/review/6499453/">豆瓣原文 ↗</a>
+<span>含剧透</span></div>
+<div class="prose"><p>这本小论文集算是囊括了古尔德在诸多方面的涉猎，也做了较深入的点评——作为一名还未能分析古尔德演奏的精妙之处的业余土鳖古典音乐迷，偶必须承认自己很多地方并未读懂。</p>
+<p>以下说说偶觉得有意思的地方：</p>
+<ol>
+<li>
+<p>作曲家Jacques Hetu对古尔德演奏他的《钢琴变奏曲》的点评，恰如古尔德本身的演奏一样，首尾尊重对方的理解（正），而中间却是「衬底」式的（反）。</p>
+</li>
+<li>
+<p>Ghyslaine Guertin用尼采的日神酒神精神和Adorno的《新音乐哲学》来诠释古尔德的音乐思想。这篇文章写得还是易于理解的，后面原本收录来作为它的注脚的两篇文章——Anne Mette Hjort的《音乐的自律》和Claude Levesque的《音乐的精神》——都太高端了。前者主要是评论Adorno的音乐哲学，后者从尼采《悲剧的诞生》出发探讨音乐的本质，让偶这个只看过一点尼采的哲学渣渣理解不能。不过总的来说，我觉得古尔德所认为的未来作曲家、演奏家和听众的界限将模糊直至消解的理念是很具前瞻性。（关于作曲家、演奏家和听众这三者的关系，本书的其他文章也有讨论到。）</p>
+</li>
+<li>
+<p>偶得承认当初能看完这一本专业性偏强的书很大程度上是看到Francois Delalande的《古尔德的手势》这一标题所引发的兴趣，而且这种兴趣本身并不亚于对古尔德演奏各种奇怪手势的兴趣。当然偶无法理解古尔德为何要在演奏时做那么多「小动作」，更没想到还有人专门研究他的手势，还洋洋洒洒写了一篇长文——D教授你这么屌，古尔德粉们知道么...</p>
+</li>
+</ol></div>
+<a class="tag" href="https://yszheda.github.io/blog/tag/shu-ping.html"># 书评</a><a class="tag" href="https://yszheda.github.io/blog/tag/gu-er-de-mian-mian-guan.html"># 顧爾德面面觀</a><section class="discussion" aria-label="文章评论">
+<h2>评论</h2>
+<button type="button" aria-controls="disqus_thread">加载 Disqus 评论</button>
+<div id="disqus_thread" data-forum="galoisplusplus-blog"
+     data-url="https://yszheda.github.io/blog/2014/01/08/douban-book-6499453.html"
+     data-id="douban-book-6499453">
+<noscript>请启用 JavaScript 后加载评论。</noscript>
+</div>
+<script>
+const thread = document.getElementById('disqus_thread');
+const trigger = thread.previousElementSibling;
+window.disqus_config = function () {
+  this.page.url = thread.dataset.url;
+  this.page.identifier = thread.dataset.id;
+  this.page.title = document.querySelector('.post > h1').textContent;
+};
+trigger.addEventListener('click', () => {
+  trigger.disabled = true;
+  trigger.textContent = '正在加载…';
+  const script = document.createElement('script');
+  script.src = 'https://' + thread.dataset.forum + '.disqus.com/embed.js';
+  script.onload = () => { trigger.hidden = true; };
+  script.onerror = () => {
+    trigger.disabled = false;
+    trigger.textContent = '加载失败，点击重试';
+    script.remove();
+  };
+  document.head.appendChild(script);
+});
+</script>
+</section>
+</article>
+</main>
+<footer><span>© GaloisPlusPlus</span><a href="#top">回到顶部 ↑</a></footer>
+</body></html>
