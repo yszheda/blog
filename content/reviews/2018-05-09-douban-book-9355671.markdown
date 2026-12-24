@@ -6,6 +6,7 @@ Slug: douban-book-9355671
 Subject: 北欧文艺复兴美术
 Subject_URL: https://book.douban.com/subject/4887954/
 Review_URL: https://book.douban.com/review/9355671/
+Cover: 9355671
 
 这本书介绍得比较蜻蜓点水，我原本只是想在网上多找找资料自我扫盲一下的，没想到倒因此发现了不少人名拼错的地方，那就根据年份信息找对应的历史人物吧，结果发现年份也不对...作者真是太粗心辣
 

@@ -4,6 +4,9 @@ description: reading notes of Jun'ichirō Tanizaki's 'The Makioka Sisters'
 Tags: reading, 谷崎润一郎, 日本文学
 Category: reading
 Slug: 2022-12-29-Sasameyuki-reading-notes
+Subject: 细雪
+Subject_URL: https://book.douban.com/subject/35659837/
+Cover: 14852003
 
 柄谷行人在《日本现代文学的起源》中以德富芦花的《不如归》和正冈子规的《六尺病床》为例，比较了日本文学中对于疾病的两种不同的描写：德富芦花对于结核病的浪漫化描述是把这种病当作一种隐喻，而正冈子规对结核病的描写是“写生”式的（“将痛苦当做痛苦、丑恶当做丑恶”）。《细雪》中，大部分对于疾病的描写是“写生”，比如板仓和妙子的重疾，但某些情节却是用了疾病的隐喻意义。
 

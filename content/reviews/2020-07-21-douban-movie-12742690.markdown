@@ -7,6 +7,7 @@ Subject: 第一次的离别
 Subject_URL: https://movie.douban.com/subject/30337172/
 Review_URL: https://movie.douban.com/review/12742690/
 Spoiler: yes
+Cover: 12742690
 
 在与影院第一次这么久的离别后看《第一次的离别》让人有着多重的感慨。
 

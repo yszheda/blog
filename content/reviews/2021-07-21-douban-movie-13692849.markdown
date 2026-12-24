@@ -7,6 +7,7 @@ Subject: Blood Relative
 Subject_URL: https://movie.douban.com/subject/19945426/
 Review_URL: https://movie.douban.com/review/13692849/
 Spoiler: yes
+Cover: 13692849
 
 我不造良介学院对于本片的简介为啥写着“前所未有地深入剖析了印度破碎的医疗体系”，在我看来本片对于医疗体系的批判只是隔靴搔痒罢了。
 

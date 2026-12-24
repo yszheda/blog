@@ -7,6 +7,7 @@ Subject: 卡门组曲·彼得鲁什卡
 Subject_URL: https://movie.douban.com/subject/34809115/
 Review_URL: https://movie.douban.com/review/10628708/
 Spoiler: yes
+Cover: 10628708
 
 Edward Clug是当下名声显赫的编舞家，这版他编舞的《彼得鲁什卡》也确实让我感到耳目一新。
 

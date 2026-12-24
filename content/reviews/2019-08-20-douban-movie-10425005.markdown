@@ -7,6 +7,7 @@ Subject: 国王与我
 Subject_URL: https://movie.douban.com/subject/33402260/
 Review_URL: https://movie.douban.com/review/10425005/
 Spoiler: yes
+Cover: 10425005
 
 上半场内心OS：
 情节各种秀white savior蜜汁优越感，各种嘲讽泰国礼仪制度、夜郎自大、愚昧落后，真是醉，难不成最后要靠一个白人英语老师拯救国王和国家？

@@ -7,6 +7,7 @@ Subject: 洛丽塔
 Subject_URL: https://book.douban.com/subject/1465324/
 Review_URL: https://book.douban.com/review/10453210/
 Spoiler: yes
+Cover: 10453210
 
 （读书会共读旧文）
 

@@ -6,6 +6,7 @@ Slug: douban-movie-6719328
 Subject: 悲惨世界
 Subject_URL: https://movie.douban.com/subject/6860160/
 Review_URL: https://movie.douban.com/review/6719328/
+Cover: 6719328
 
 作为《悲惨世界》原著党和原音乐剧粉，一开始罗素大叔和狼叔一开金口，本渣差点喷出一口老血...好在尽管唱功坑爹，但老戏骨们的演技还是很到位的。
 

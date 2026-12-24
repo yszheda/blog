@@ -7,6 +7,7 @@ Subject: 顧爾德面面觀
 Subject_URL: https://book.douban.com/subject/1383341/
 Review_URL: https://book.douban.com/review/6499453/
 Spoiler: yes
+Cover: 6499453
 
 这本小论文集算是囊括了古尔德在诸多方面的涉猎，也做了较深入的点评——作为一名还未能分析古尔德演奏的精妙之处的业余土鳖古典音乐迷，偶必须承认自己很多地方并未读懂。
 

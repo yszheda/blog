@@ -7,6 +7,7 @@ Subject: 瑪麗的真相
 Subject_URL: https://book.douban.com/subject/6435363/
 Review_URL: https://book.douban.com/review/14690656/
 Spoiler: yes
+Cover: 14690656
 
 原来台版中译的译者不同，于是出于版本比较的好奇找来又读了一遍。
 

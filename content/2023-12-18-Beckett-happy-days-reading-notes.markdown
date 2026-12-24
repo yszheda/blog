@@ -4,6 +4,9 @@ description: reading notes of Beckett's 'Happy Days'
 Tags: reading, 贝克特, Beckett, 爱尔兰文学, 外国文学, 爱尔兰文学, 剧本, 戏剧
 Category: reading
 Slug: 20231218-Beckett-happy-days-reading-notes
+Subject: 开心的日子
+Subject_URL: https://book.douban.com/subject/26747155/
+Cover: 15627355
 
 
 # 伪装成对话的独白

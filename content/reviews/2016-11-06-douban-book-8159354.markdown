@@ -7,6 +7,7 @@ Subject: 呼吸
 Subject_URL: https://book.douban.com/subject/26874238/
 Review_URL: https://book.douban.com/review/8159354/
 Spoiler: yes
+Cover: 8159354
 
 今天在书店翻了一下，恰好看到一篇讲埃尔加和萝莉的文章，里面黑腐国音乐的说法实在令我惊骇。杨照先生的大意是：“二十世纪以前英国音乐乏善可陈”“二十世纪以前，连东欧小国都诞生了不少大作曲家，但英国泱泱大国却空无一人”。第一次看到这么信口雌黄的说法，在此不得不澄清下事实了：
 
