@@ -40,7 +40,6 @@ nul
 *.zip
 
 # Node.js
-package-lock.json
 node_modules/
 *.tar.gz
 *.zip

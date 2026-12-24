@@ -1,6 +1,4 @@
-# Pelican static site generator
-pelican>=4.11.0
-markdown>=3.4
-
-# Optional: for local development
-# ghp-import>=2.1.0
+pelican[markdown]>=4.11,<5
+pymdown-extensions==10.16.1
+beautifulsoup4>=4.12,<5
+Pillow>=10

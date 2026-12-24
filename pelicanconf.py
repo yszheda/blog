@@ -1,103 +1,45 @@
-#!/usr/bin/env python
-# -*- coding: utf-8 -*- #
-from __future__ import unicode_literals
+import sys
+from pathlib import Path
 
-AUTHOR = "Galoisplusplus"
-SITENAME = "Galoisplusplus"
-SITEDESCRIPTION = "A blog about technology, classical music, and more by Galoisplusplus"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from typeset import typeset
+from bs4 import BeautifulSoup
 
-# LOCAL PREVIEW SETTINGS
-# For local development, use empty SITEURL to make links work locally
-# For GitHub Pages deployment
-SITEURL = "https://yszheda.github.io/blog"
-
-
-
+AUTHOR = SITENAME = "GaloisPlusPlus"
+SITEURL = ""
 PATH = "content"
-
 TIMEZONE = "Asia/Shanghai"
-DEFAULT_LANG = "en"
-
-# Feed generation
-FEED_ALL_ATOM = None
-CATEGORY_FEED_ATOM = None
-TRANSLATION_FEED_ATOM = None
-AUTHOR_FEED_ATOM = None
-AUTHOR_FEED_RSS = None
-
-# Blogroll
-LINKS = (
-    ("Pelican", "http://getpelican.com/"),
-    ("Python.org", "http://python.org/"),
-)
-
-# Social widget
-SOCIAL = (
-    ("GitHub", "https://github.com/yszheda"),
-    ("Twitter", "https://twitter.com/yszheda"),
-)
-
+DEFAULT_LANG = "zh"
+THEME = "themes/folio"
 DEFAULT_PAGINATION = 10
-
-# Theme settings - Using simple theme (built-in)
-THEME = "themes/pelican-fh5co-marble"
-
-# Static files
-STATIC_PATHS = ["static/images", "static/downloads", "static/css"]
-print("STATIC_PATHS:", STATIC_PATHS)
-
-EXTRA_PATH_METADATA = {
-    "static/css/custom.css": {"path": "static/css/custom.css"},
-    "static/css/monokai.css": {"path": "static/css/monokai.css"},
-}
-
-# URL configuration matching Octopress structure
-ARTICLE_URL = "{date:%Y}/{date:%m}/{date:%d}/{slug}.html"
-ARTICLE_SAVE_AS = "{date:%Y}/{date:%m}/{date:%d}/{slug}.html"
-CATEGORY_URL = "category/{slug}.html"
-CATEGORY_SAVE_AS = "category/{slug}.html"
-TAG_URL = "tag/{slug}.html"
-TAG_SAVE_AS = "tag/{slug}.html"
-AUTHOR_URL = "author/{slug}.html"
-AUTHOR_SAVE_AS = "author/{slug}.html"
-
-# Markdown configuration
+RELATIVE_URLS = True
+ARTICLE_URL = ARTICLE_SAVE_AS = "{date:%Y}/{date:%m}/{date:%d}/{slug}.html"
+STATIC_PATHS = ["images", "samples"]
+FEED_ALL_ATOM = CATEGORY_FEED_ATOM = TRANSLATION_FEED_ATOM = None
+AUTHOR_FEED_ATOM = AUTHOR_FEED_RSS = None
+DIRECT_TEMPLATES = ["index", "archives", "tags", "categories", "authors"]
+PLUGINS = []
 MARKDOWN = {
     "extension_configs": {
-        "markdown.extensions.codehilite": {
-            "linenums": True,
-            "css_class": "highlight",
-        },
-        "markdown.extensions.extra": {},
         "markdown.extensions.meta": {},
+        "markdown.extensions.extra": {},
         "markdown.extensions.toc": {},
-        "markdown.extensions.tables": {},
-        "markdown.extensions.fenced_code": {},
+        "pymdownx.highlight": {"css_class": "highlight", "guess_lang": True},
+        "pymdownx.superfences": {},
+        "pymdownx.arithmatex": {"generic": True},
+        "pymdownx.snippets": {"base_path": ["content/samples"], "check_paths": True},
     },
     "output_format": "html5",
 }
-
-# Code highlighting
-PYGMENTS_STYLE = "monokai"
-
-# Plugins
-PLUGIN_PATHS = ["pelican_plugins"]
-PLUGINS = ["i18n_subsites", "simple_translate"]
-
-# Internationalization settings for i18n_subsites plugin
-I18N_SUBSITES = {
-    'en': {
-        'SITENAME': 'Galoisplusplus',
-        'SITEDESCRIPTION': 'A blog about technology, classical music, and more by Galoisplusplus',
-    }
-}
-
-# Content processing
-READERS = {}
-
-# Optional: Enable typographic enhancements
-TYPOGRIFY = False
+SECTIONS = {"tech": "技术", "music": "音乐", "reading": "阅读"}
 
 
-# Logo for theme (optional)
-LOGO = "/blog/static/images/trebleclef.png"
+def excerpt(html):
+    doc = BeautifulSoup(html, "html.parser")
+    for p in doc.find_all("p"):
+        if not p.find_parent(["pre", "blockquote", "object"]) and p.get_text(strip=True):
+            return p.get_text().strip().replace("\\(\\LaTeX\\)", "LaTeX")
+    return ""
+
+
+JINJA_FILTERS = {"excerpt": excerpt, "typeset": typeset}
