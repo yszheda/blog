@@ -1,0 +1,312 @@
+Title: 自干“编辑”的准勘误表（附：“北欧”文艺复兴美术提纲）
+Date: 2018-05-09 21:32:50
+Category: reading
+Tags: 书评, 北欧文艺复兴美术
+Slug: douban-book-9355671
+Subject: 北欧文艺复兴美术
+Subject_URL: https://book.douban.com/subject/4887954/
+Review_URL: https://book.douban.com/review/9355671/
+
+这本书介绍得比较蜻蜓点水，我原本只是想在网上多找找资料自我扫盲一下的，没想到倒因此发现了不少人名拼错的地方，那就根据年份信息找对应的历史人物吧，结果发现年份也不对...作者真是太粗心辣
+
+* 多米尼哥·基兰达奥的姓是Ghirlandaio而非Ghilrandaio
+
+* Jan Gossaertt应为Jan Gossaert
+
+* Jan de Beer被写成Jan de Pol
+
+* Jan Mostart其实是Jan Mostaert
+
+* Naerten van Heemskerck应为Maarten van Heemskerck
+
+* 范德魏登原名被写成Roger van der Weyden。其实范德魏登荷兰名叫Rogier而不是Roger，虽然追本溯源都是同一个名，但总有点张冠李戴了（同理，我们也不会把他的法文名写成Rogier de la Pasture吧？）
+
+* 海特亨·托特·信·扬斯卒年是1495而不是1493
+
+* Marinus van Reymerswaele生卒年：约1490 – 约1546
+
+* Antonis Mor生卒年：1517 – 1577
+
+* Adam Elsheime应为Adam Elsheimer
+
+* Agnolo Bronzino卒年是1572而非1527
+
+* 枫丹白露（Fontainebleau）拼成Foutainbloar是什么鬼
+
+* Rosso Fiorentino名字没写对，他的意大利名为Giovanni Battista di Jacopo
+
+* 普列马提乔卒年简直错得离谱，他生于1504年，逝于1570年，本书印成1505-1507年，这是要搞个美术史上两岁大绘画大师的大新闻吗？
+
+* Francesco Pelligrino查无此人，或许是Francesco Primaticcio？
+
+* Leonce Thiry查无此人，或许是Léonard Thiry?作者还给了个“利翁斯”的中文名，搞得我也不确定了（滑稽）
+
+* Boyvin只给了姓，不造是谁，反正不会是高卢管风琴家Jacques Boyvin（年份不对）后来钟神指点迷津，原来是René Boyvin。
+
+* 老克卢埃（Jean Clouet）生卒年：1480 - 1541
+
+* Toussint Dubreil应为Toussaint Dubreuil
+
+* 布鲁塞尔市政厅设计师是Jacob van Thienen和Jan van Ruysbroeck，造了个Jacopo van Tinea是啥人物？
+
+* 老Peter Vischer的姓拼成了Visher
+
+* 德国雕塑家Hans Witten查无此人？
+
+---
+
+## 附：“北欧”文艺复兴美术提纲
+
+本人整理的查缺补漏checklist
+
+---
+
+## 尼德兰
+
+## <strong>绘画</strong>
+
+### <strong>15世纪</strong>
+
+<ul><li><a href="https://commons.wikimedia.org/wiki/Category%3AEarly_Netherlandish_painters">https://commons.wikimedia.org/wiki/Category:Early_Netherlandish_painters</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Robert_Campin">the Master of Flémalle</a><ul><li><a href="https://zh.wikipedia.org/wiki/%E7%BD%97%E4%BC%AF%E7%89%B9%C2%B7%E5%9D%8E%E5%B9%B3">罗伯特·坎平</a></li>
+</ul>
+</li>
+<li><a href="https://en.wikipedia.org/wiki/Hubert_van_Eyck">Hubert van Eyck</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Jan_van_Eyck">Jan van Eyck</a><ul><li>“Alsich kan（尽我所能）”</li>
+<li>学者<a href="https://en.wikipedia.org/wiki/Erwin_Panofsky">Erwin Panofsky</a>提出的disguised symbolism理论：<a href="http://refractory.unimelb.edu.au/tag/disguised-symbolism/">http://refractory.unimelb.edu.au/tag/disguised-symbolism/</a></li>
+</ul>
+</li>
+<li><a href="https://en.wikipedia.org/wiki/Petrus_Christus">Petrus Christus</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Rogier_van_der_Weyden">Rogier van der Weyden</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Hans_Memling">Hans Memling</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Gerard_David">Gerard David</a></li>
+</ul>
+
+北方画派
+
+<ul><li><a href="https://en.wikipedia.org/wiki/Dieric_Bouts">Dieric Bouts</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Geertgen_tot_Sint_Jans">Geertgen tot Sint Jans</a><ul><li><a href="https://zh.wikipedia.org/wiki/%E6%B5%B7%E7%89%B9%E4%BA%A8%C2%B7%E6%89%98%E7%89%B9%C2%B7%E4%BF%A1%C2%B7%E6%89%AC%E6%96%AF">海特亨·托特·信·扬斯</a></li>
+</ul>
+</li>
+<li><a href="https://en.wikipedia.org/wiki/Hugo_van_der_Goes">Hugo van der Goes</a><ul><li>影响了意大利画家<a href="https://en.wikipedia.org/wiki/Domenico_Ghirlandaio">Domenico Ghirlandaio</a></li>
+</ul>
+</li>
+<li><a href="https://en.wikipedia.org/wiki/Hieronymus_Bosch">Hieronymus Bosch</a><ul><li>Pre-Surrealist</li>
+</ul>
+</li>
+</ul>
+
+### <strong>16世纪</strong>
+
+"Italianizers" / "Romanists"
+
+<ul><li><a href="https://en.wikipedia.org/wiki/Jan_Gossaert">Jan Gossaert</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Bernard_van_Orley">Bernard van Orley</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Antwerp_Mannerism">Antwerp Mannerism</a></li>
+<li><a href="https://www.britannica.com/topic/Antwerp-Mannerists">https://www.britannica.com/topic/Antwerp-Mannerists</a><ul><li><a href="https://en.wikipedia.org/wiki/Adriaen_Isenbrandt">Adriaen Isenbrandt</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Herri_met_de_Bles">Herri met de Bles</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Lancelot_Blondeel">Lancelot Blondeel</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Jan_de_Beer_%28painter%29">Jan de Beer</a></li>
+</ul>
+</li>
+<li><a href="https://en.wikipedia.org/wiki/Jan_Mostaert">Jan Mostaert</a></li>
+<li>“尼德兰小品画家之祖”<a href="https://en.wikipedia.org/wiki/Lucas_van_Leyden">Lucas van Leyden</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Jan_van_Scorel">Jan van Scorel</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Maarten_van_Heemskerck">Maarten van Heemskerck</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Pieter_Coecke_van_Aelst">Pieter Coecke van Aelst</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Lambert_Lombard">Lambert Lombard</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Jan_Provoost">Jan Provoost</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Pieter_Pourbus">Pieter Pourbus</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Frans_Floris">Frans Floris</a></li>
+<li>独立风俗画主要创始人<ul><li><a href="https://en.wikipedia.org/wiki/Quentin_Matsys">Quentin Massys (Dutch: Quinten Matsijs)</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Hieronymus_Bosch">Hieronymus Bosch</a></li>
+</ul>
+</li>
+<li><a href="https://en.wikipedia.org/wiki/Marinus_van_Reymerswaele">Marinus van Reymerswaele</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Pieter_Aertsen">Pieter Aertsen</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Joachim_Beuckelaer">Joachim Beuckelaer</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Joachim_Patinir">Joachim Patinir</a>将风景提到绘画主要地位的代表性画家</li>
+<li><a href="https://en.wikipedia.org/wiki/Joos_van_Cleve">Joos van Cleve</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Antonis_Mor">Antonis Mor</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Pieter_Bruegel_the_Elder">Pieter Bruegel the Elder</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Pieter_Brueghel_the_Younger">Pieter Brueghel the Younger</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Jan_Brueghel_the_Elder">Jan Brueghel the Elder</a></li>
+</ul>
+
+### <strong>研究</strong>
+
+<ul><li><a href="https://en.wikipedia.org/wiki/Jacob_Burckhardt">Jacob Burckhardt</a>《he Civilization of the Renaissance in Italy》</li>
+<li><a href="https://en.wikipedia.org/wiki/Hippolyte_Taine">Hippolyte Taine</a>《艺术哲学》</li>
+<li><a href="https://en.wikipedia.org/wiki/Hugh_Honour">Hugh Honour</a>&amp;John Fleming《The Visual Arts: A History》</li>
+<li><a href="https://en.wikipedia.org/wiki/Erwin_Panofsky">Erwin Panofsky</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Wilhelm_Worringer">Wilhelm Worringer</a>《抽象与移情》</li>
+</ul>
+
+## <strong>雕塑</strong>
+
+<ul><li><a href="https://en.wikipedia.org/wiki/Claus_Sluter">Claus Sluter</a></li>
+</ul>
+
+## <strong>建筑</strong>
+
+<ul><li><a href="https://en.wikipedia.org/wiki/Brussels_Town_Hall">Brussels Town Hall</a><ul><li><a href="https://en.wikipedia.org/wiki/Jacob_van_Thienen">Jacob van Thienen</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Jan_van_Ruysbroeck_%28architect%29">Jan van Ruysbroeck</a></li>
+</ul>
+</li>
+<li><a href="https://en.wikipedia.org/wiki/Matheus_de_Layens">Matheus de Layens</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Cornelis_Floris_de_Vriendt">Cornelis Floris</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Pieter_Coecke_van_Aelst">Pieter Coecke van Aelst</a></li>
+</ul>
+
+---
+
+## 德国
+
+## <strong>绘画</strong>
+
+### <strong>15世纪</strong>
+
+#### <strong>早期版画艺术</strong>
+
+<ul><li><a href="https://en.wikipedia.org/wiki/Master_E._S.">Master E. S.</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Martin_Schongauer">Martin Schongauer</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Stefan_Lochner">Stefan Lochner</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Konrad_Witz">Konrad Witz</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Lucas_Moser">Lucas Moser</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Michael_Pacher">Michael Pacher</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Hans_Pleydenwurff">Hans Pleydenwurff</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Michael_Wolgemut">Michael Wolgemut</a></li>
+</ul>
+
+### <strong>16世纪</strong>
+
+<ul><li><a href="https://en.wikipedia.org/wiki/Albrecht_D%C3%BCrer">Albrecht Dürer</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Matthias_Gr%C3%BCnewald">Matthias Grünewald</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Hans_Burgkmair">Hans Burgkmair</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Hans_Baldung">Hans Baldung</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Danube_school">多瑙河画派Donauschule</a><ul><li><a href="https://en.wikipedia.org/wiki/Lucas_Cranach_the_Elder">Lucas Cranach the Elder</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Albrecht_Altdorfer">Albrecht Altdorfer</a> Andre Gide认为Altdorfer作品是“无功利性的”风景画</li>
+<li><a href="https://en.wikipedia.org/wiki/Wolf_Huber">Wolf Huber</a></li>
+</ul>
+</li>
+<li><a href="https://en.wikipedia.org/wiki/Hans_Holbein_the_Elder">Hans Holbein the Elder</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Hans_Holbein_the_Younger">Hans Holbein the Younger</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Hans_von_Aachen">Hans von Aachen</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Adam_Elsheimer">Adam Elsheimer</a></li>
+</ul>
+
+## <strong>雕塑</strong>
+
+<ul><li><a href="https://en.wikipedia.org/wiki/Hans_Multscher">Hans Multscher</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Michael_Pacher">Michael Pacher</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Bernt_Notke">Bernt Notke</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Tilman_Riemenschneider">Tilman Riemenschneider</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Peter_Vischer_the_Elder">Peter Vischer the Elder</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Veit_Stoss">Veit Stoss</a></li>
+</ul>
+
+## <strong>建筑</strong>
+
+<ul><li><a href="https://en.wikipedia.org/wiki/Albrechtsburg">Albrechtsburg</a></li>
+</ul>
+
+---
+
+## 法国
+
+## <strong>绘画</strong>
+
+### <a href="https://en.wikipedia.org/wiki/International_Gothic"><strong>International Gothic</strong></a>
+
+<ul><li><a href="https://en.wikipedia.org/wiki/Simone_Martini">Simone Martini</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Master_of_the_Parement">Maître du Parement de Narbonne</a><ul><li>Jean d'Orleans</li>
+<li><a href="https://en.wikipedia.org/wiki/Jean_Bondol">Jean Bondol</a></li>
+</ul>
+</li>
+</ul>
+
+### <strong>15世纪</strong>
+
+<ul><li><a href="https://en.wikipedia.org/wiki/Limbourg_brothers">Limbourg brothers</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Jean_Fouquet">Jean Fouquet</a></li>
+<li>普洛文斯画派<ul><li><a href="https://en.wikipedia.org/wiki/Pierre_de_Luxembourg">Pierre de Luxembourg</a></li>
+<li>Jacques Yverni</li>
+</ul>
+</li>
+<li><a href="https://en.wikipedia.org/wiki/Enguerrand_Quarton">Enguerrand Quarton</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Nicolas_Froment">Nicolas Froment</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Josse_Lieferinxe">"Master of St. Sebastian" Josse Lieferinxe</a></li>
+<li>亚眠画派L'ecole d'Amiens</li>
+<li>缓和艺术L'Art de la Détente<ul><li>“穆兰画师”？<a href="https://en.wikipedia.org/wiki/Jean_Perr%C3%A9al">Jean Perréal</a></li>
+</ul>
+</li>
+<li><a href="https://en.wikipedia.org/wiki/Simon_Marmion">Simon Marmion</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Jean_Bourdichon">Jean Bourdichon</a></li>
+</ul>
+
+### <strong>16世纪</strong>
+
+#### <a href="https://en.wikipedia.org/wiki/Francis_I_of_France"><strong>François I</strong></a>
+
+<ul><li><a href="https://en.wikipedia.org/wiki/Bronzino">Agnolo Bronzino</a></li>
+<li>邀请了达芬奇和<a href="https://en.wikipedia.org/wiki/Andrea_del_Sarto">Andrea del Sarto</a></li>
+<li><a href="https://en.wikipedia.org/wiki/School_of_Fontainebleau">Ecole de Fontainebleau</a></li>
+<li>枫丹白露宫大量采用灰泥材料（stucco decoration）</li>
+</ul>
+
+#### <strong>意大利旅法画家</strong>
+
+<ul><li><a href="https://en.wikipedia.org/wiki/Rosso_Fiorentino">Rosso Fiorentino</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Francesco_Primaticcio">Francesco Primaticcio</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Benvenuto_Cellini">Benvenuto Cellini</a></li>
+</ul>
+
+### <a href="https://en.wikipedia.org/wiki/School_of_Fontainebleau#First_School_of_Fontainebleau_%28from_1531%29"><strong>First School of Fontainebleau (from 1531)</strong></a>
+
+<ul><li><a href="https://en.wikipedia.org/wiki/Francesco_Primaticcio">Francesco Primaticcio</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Niccol%C3%B2_dell%27Abbate">Niccolò dell'Abbate</a></li>
+</ul>
+
+### <strong>法国肖像画派</strong>
+
+<ul><li><a href="https://en.wikipedia.org/wiki/Jean_Clouet">Jean Clouet</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Fran%C3%A7ois_Clouet">François Clouet</a></li>
+<li>Dumonstier家族<ul><li><a href="https://en.wikipedia.org/wiki/Pierre_Dumonstier_I">Pierre Dumonstier I</a></li>
+</ul>
+</li>
+</ul>
+
+### <a href="https://en.wikipedia.org/wiki/School_of_Fontainebleau#Second_School_of_Fontainebleau_%28from_1594%29"><strong>Second School of Fontainebleau (from 1594)</strong></a>
+
+<ul><li><a href="https://en.wikipedia.org/wiki/Martin_Fr%C3%A9minet">Martin Fréminet</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Toussaint_Dubreuil">Toussaint Dubreuil</a></li>
+</ul>
+
+### <strong>16世纪下半叶</strong>
+
+<ul><li><a href="https://en.wikipedia.org/wiki/Antoine_Caron">Antoine Caron</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Jean_Cousin_the_Elder">Jean Cousin the Elder</a></li>
+<li><a href="https://en.wikipedia.org/wiki/%C3%89tienne_Delaune">Étienne Delaune</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Jacques_I_Androuet_du_Cerceau">Jacques I Androuet du Cerceau</a></li>
+</ul>
+
+## <strong>雕塑</strong>
+
+<ul><li><a href="https://en.wikipedia.org/wiki/Michel_Colombe">Michel Colombe</a></li>
+<li>死亡题材创作</li>
+<li><a href="https://en.wikipedia.org/wiki/Jean_Goujon">Jean Goujon</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Germain_Pilon">Germain Pilon</a></li>
+</ul>
+
+## <strong>建筑</strong>
+
+<ul><li><a href="https://en.wikipedia.org/wiki/Ch%C3%A2teau_de_Blois">Château de Blois</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Ch%C3%A2teau_de_Chambord">Château de Chambord</a><ul><li><a href="https://en.wikipedia.org/wiki/Domenico_da_Cortona">Domenico da Cortona</a></li>
+</ul>
+</li>
+<li><a href="https://en.wikipedia.org/wiki/Ch%C3%A2teau_d%27Anet">Château d'Anet</a><ul><li><a href="https://en.wikipedia.org/wiki/Philibert_de_l%27Orme">Philibert de l'Orme</a></li>
+</ul>
+</li>
+<li><a href="https://en.wikipedia.org/wiki/Pierre_Lescot">Pierre Lescot</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Jacques_I_Androuet_du_Cerceau">Jacques I Androuet du Cerceau</a>三本《建筑艺术论》</li>
+</ul>
