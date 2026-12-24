@@ -1,268 +1,164 @@
-<!DOCTYPE html>
-<html lang="zh">
+<!doctype html>
+<html lang="zh-CN">
 <head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <title>Galoisplusplus - cocos2d-x实现打字特效</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="../../../theme/css/animate.css">
-    <link rel="stylesheet" href="../../../theme/css/icomoon.css">
-    <link rel="stylesheet" href="../../../theme/css/bootstrap.css">
-    <link rel="stylesheet" href="../../../theme/css/style.css">
-    <link rel="stylesheet" href="../../../theme/css/custom.css">
-  
-
-
-    <meta name="description" content="Typewriting Effect in cocos2d-x" />
-
-    <meta name="tags" content="tech" />
-    <meta name="tags" content="CS" />
-    <meta name="tags" content="cocos2d-x" />
-    <meta name="tags" content="quick" />
-    <meta name="tags" content="quickx" />
-    <meta name="tags" content="quick-cocos2d-x" />
-    <meta name="tags" content="cocos" />
-    <meta name="tags" content="cocos2d" />
-    <meta name="tags" content="特效" />
-    <meta name="tags" content="打字特效" />
-    <meta name="tags" content="effect" />
-    <meta name="tags" content="typewriting" />
-    <meta name="tags" content="游戏开发" />
-    <meta name="tags" content="手游开发" />
-    <meta name="tags" content="mobile game" />
-    <meta name="tags" content="game devolopment" />
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cocos2d-x实现打字特效 · GaloisPlusPlus</title>
+<link rel="icon" type="image/svg+xml" href="https://yszheda.github.io/blog/theme/mark.svg">
+<link rel="stylesheet" href="https://yszheda.github.io/blog/theme/folio.css">
+<link rel="stylesheet" href="https://yszheda.github.io/blog/theme/highlight.css">
 </head>
 <body>
-  <article>
-    <header>
-      <h2>
-        <a href="../../../2015/02/01/20150201-label-typewriting-effect.html" rel="bookmark"
-           title="Permalink to cocos2d-x实现打字特效">cocos2d-x实现打字特效</a></h2>
-      
-    </header>
-    <p>这次分享一个在cocos2d-x中实现打字特效的小功能。</p>
-<p>首先，cocos2d-x中label默认是utf8编码，quickx提供了一个<code>string.utf8len</code>接口，这里再加一个截取子字符串的函数：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span>
-<span class="normal">14</span>
-<span class="normal">15</span>
-<span class="normal">16</span>
-<span class="normal">17</span>
-<span class="normal">18</span>
-<span class="normal">19</span>
-<span class="normal">20</span>
-<span class="normal">21</span>
-<span class="normal">22</span>
-<span class="normal">23</span>
-<span class="normal">24</span>
-<span class="normal">25</span>
-<span class="normal">26</span>
-<span class="normal">27</span>
-<span class="normal">28</span>
-<span class="normal">29</span>
-<span class="normal">30</span>
-<span class="normal">31</span>
-<span class="normal">32</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kr">function</span> <span class="nf">utf8str</span><span class="p">(</span><span class="n">str</span><span class="p">,</span> <span class="n">start</span><span class="p">,</span> <span class="n">num</span><span class="p">)</span>
-    <span class="kd">local</span> <span class="kr">function</span> <span class="nf">utf8CharSize</span><span class="p">(</span><span class="n">char</span><span class="p">)</span>
-        <span class="kr">if</span> <span class="ow">not</span> <span class="n">char</span> <span class="kr">then</span>
-            <span class="kr">return</span> <span class="mi">0</span>
-        <span class="kr">elseif</span> <span class="n">char</span> <span class="o">&gt;</span> <span class="mi">240</span> <span class="kr">then</span>
-            <span class="kr">return</span> <span class="mi">4</span>
-        <span class="kr">elseif</span> <span class="n">char</span> <span class="o">&gt;</span> <span class="mi">225</span> <span class="kr">then</span>
-            <span class="kr">return</span> <span class="mi">3</span>
-        <span class="kr">elseif</span> <span class="n">char</span> <span class="o">&gt;</span> <span class="mi">192</span> <span class="kr">then</span>
-            <span class="kr">return</span> <span class="mi">2</span>
-        <span class="kr">else</span>
-            <span class="kr">return</span> <span class="mi">1</span>
-        <span class="kr">end</span>
-    <span class="kr">end</span>
-    <span class="kd">local</span> <span class="n">startIdx</span> <span class="o">=</span> <span class="mi">1</span>
-    <span class="kr">while</span> <span class="n">start</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="kr">do</span>
-        <span class="kd">local</span> <span class="n">char</span> <span class="o">=</span> <span class="nb">string.byte</span><span class="p">(</span><span class="n">str</span><span class="p">,</span> <span class="n">startIdx</span><span class="p">)</span>
-        <span class="n">startIdx</span> <span class="o">=</span> <span class="n">startIdx</span> <span class="o">+</span> <span class="n">utf8CharSize</span><span class="p">(</span><span class="n">char</span><span class="p">)</span>
-        <span class="n">start</span> <span class="o">=</span> <span class="n">start</span> <span class="o">-</span> <span class="mi">1</span>
-    <span class="kr">end</span>
-    <span class="kd">local</span> <span class="n">endIdx</span> <span class="o">=</span> <span class="n">startIdx</span>
-    <span class="kr">while</span> <span class="n">num</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="kr">do</span>
-        <span class="kr">if</span> <span class="n">endIdx</span> <span class="o">&gt;</span> <span class="o">#</span><span class="n">str</span> <span class="kr">then</span>
-            <span class="n">endIdx</span> <span class="o">=</span> <span class="o">#</span><span class="n">str</span>
-            <span class="kr">break</span>
-        <span class="kr">end</span>
-        <span class="kd">local</span> <span class="n">char</span> <span class="o">=</span> <span class="nb">string.byte</span><span class="p">(</span><span class="n">str</span><span class="p">,</span> <span class="n">idx</span><span class="p">)</span>
-        <span class="n">endIdx</span> <span class="o">=</span> <span class="n">endIdx</span> <span class="o">+</span> <span class="n">utf8CharSize</span><span class="p">(</span><span class="n">char</span><span class="p">)</span>
-        <span class="n">num</span> <span class="o">=</span> <span class="n">num</span> <span class="o">-</span> <span class="mi">1</span>
-    <span class="kr">end</span>
-    <span class="kr">return</span> <span class="n">str</span><span class="p">:</span><span class="n">sub</span><span class="p">(</span><span class="n">startIdx</span><span class="p">,</span> <span class="n">endIdx</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+<header class="compact">
+<a class="brand" href="https://yszheda.github.io/blog/index.html">
+<img src="https://yszheda.github.io/blog/theme/mark.svg" alt="" width="90" height="104">
+<span>Galois<span>PlusPlus</span></span>
+</a>
+<nav aria-label="主导航">
+<a href="https://yszheda.github.io/blog/index.html" >首页</a>
+<a href="https://yszheda.github.io/blog/category/tech.html" aria-current="page">技术</a>
+<a href="https://yszheda.github.io/blog/category/music.html" >音乐</a>
+<a href="https://yszheda.github.io/blog/category/reading.html" >阅读</a>
+<a href="https://yszheda.github.io/blog/archives.html" >归档</a>
+<a class="github" href="https://github.com/yszheda">GitHub ↗</a>
+</nav>
+</header>
+<main><article class="post">
+<div class="meta"><time>2015.02.01</time><a href="https://yszheda.github.io/blog/category/tech.html">技术</a></div>
+<h1>cocos2d-x实现打字特效</h1>
+<div class="prose"><p>这次分享一个在cocos2d-x中实现打字特效的小功能。</p>
+<p>首先，cocos2d-x中label默认是utf8编码，quickx提供了一个<code>string.utf8len</code>接口，这里再加一个截取子字符串的函数：
+<div class="highlight"><pre><span></span><code><span class="kr">function</span><span class="w"> </span><span class="nf">utf8str</span><span class="p">(</span><span class="nv">str</span><span class="p">,</span><span class="w"> </span><span class="nv">start</span><span class="p">,</span><span class="w"> </span><span class="nv">num</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">local</span><span class="w"> </span><span class="kr">function</span><span class="w"> </span><span class="nf">utf8CharSize</span><span class="p">(</span><span class="nv">char</span><span class="p">)</span>
+<span class="w">        </span><span class="kr">if</span><span class="w"> </span><span class="ow">not</span><span class="w"> </span><span class="nv">char</span><span class="w"> </span><span class="kr">then</span>
+<span class="w">            </span><span class="kr">return</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">        </span><span class="kr">elseif</span><span class="w"> </span><span class="nv">char</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">240</span><span class="w"> </span><span class="kr">then</span>
+<span class="w">            </span><span class="kr">return</span><span class="w"> </span><span class="mi">4</span>
+<span class="w">        </span><span class="kr">elseif</span><span class="w"> </span><span class="nv">char</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">225</span><span class="w"> </span><span class="kr">then</span>
+<span class="w">            </span><span class="kr">return</span><span class="w"> </span><span class="mi">3</span>
+<span class="w">        </span><span class="kr">elseif</span><span class="w"> </span><span class="nv">char</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">192</span><span class="w"> </span><span class="kr">then</span>
+<span class="w">            </span><span class="kr">return</span><span class="w"> </span><span class="mi">2</span>
+<span class="w">        </span><span class="kr">else</span>
+<span class="w">            </span><span class="kr">return</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">        </span><span class="kr">end</span>
+<span class="w">    </span><span class="kr">end</span>
+<span class="w">    </span><span class="kd">local</span><span class="w"> </span><span class="nv">startIdx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">    </span><span class="kr">while</span><span class="w"> </span><span class="nv">start</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="kr">do</span>
+<span class="w">        </span><span class="kd">local</span><span class="w"> </span><span class="nv">char</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">string.byte</span><span class="p">(</span><span class="nv">str</span><span class="p">,</span><span class="w"> </span><span class="nv">startIdx</span><span class="p">)</span>
+<span class="w">        </span><span class="nv">startIdx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">startIdx</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nf">utf8CharSize</span><span class="p">(</span><span class="nv">char</span><span class="p">)</span>
+<span class="w">        </span><span class="nv">start</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">start</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">    </span><span class="kr">end</span>
+<span class="w">    </span><span class="kd">local</span><span class="w"> </span><span class="nv">endIdx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">startIdx</span>
+<span class="w">    </span><span class="kr">while</span><span class="w"> </span><span class="nv">num</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="kr">do</span>
+<span class="w">        </span><span class="kr">if</span><span class="w"> </span><span class="nv">endIdx</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">#</span><span class="nv">str</span><span class="w"> </span><span class="kr">then</span>
+<span class="w">            </span><span class="nv">endIdx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">#</span><span class="nv">str</span>
+<span class="w">            </span><span class="kr">break</span>
+<span class="w">        </span><span class="kr">end</span>
+<span class="w">        </span><span class="kd">local</span><span class="w"> </span><span class="nv">char</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">string.byte</span><span class="p">(</span><span class="nv">str</span><span class="p">,</span><span class="w"> </span><span class="nv">idx</span><span class="p">)</span>
+<span class="w">        </span><span class="nv">endIdx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">endIdx</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nf">utf8CharSize</span><span class="p">(</span><span class="nv">char</span><span class="p">)</span>
+<span class="w">        </span><span class="nv">num</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">num</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">    </span><span class="kr">end</span>
+<span class="w">    </span><span class="kr">return</span><span class="w"> </span><span class="nv">str</span><span class="p">:</span><span class="nf">sub</span><span class="p">(</span><span class="nv">startIdx</span><span class="p">,</span><span class="w"> </span><span class="nv">endIdx</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
 <span class="kr">end</span>
-</code></pre></div></td></tr></table></div>
-
-<p>第一种实现方式是一开始把每个字符scale到0，延迟一定时间后再scale到原大小：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span>
-<span class="normal">14</span>
-<span class="normal">15</span>
-<span class="normal">16</span>
-<span class="normal">17</span>
-<span class="normal">18</span>
-<span class="normal">19</span>
-<span class="normal">20</span>
-<span class="normal">21</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1">-- textDelayTime为每个字显示的延迟时间</span>
-<span class="kr">function</span> <span class="nf">typewriting</span><span class="p">(</span><span class="n">label</span><span class="p">,</span> <span class="n">textDelayTime</span><span class="p">)</span>
-    <span class="n">string</span> <span class="o">=</span> <span class="n">label</span><span class="p">:</span><span class="n">getString</span><span class="p">()</span>
-    <span class="c1">-- 这里考虑了label可能有换行的情况</span>
-    <span class="kd">local</span> <span class="n">totalLen</span> <span class="o">=</span> <span class="n">string</span><span class="p">.</span><span class="n">utf8len</span><span class="p">(</span><span class="n">string</span><span class="p">)</span> <span class="o">+</span> <span class="n">label</span><span class="p">:</span><span class="n">getStringNumLines</span><span class="p">()</span>
-    <span class="kr">for</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> <span class="n">totalLen</span> <span class="kr">do</span>
-        <span class="kd">local</span> <span class="n">sprite</span> <span class="o">=</span> <span class="n">label</span><span class="p">:</span><span class="n">getLetter</span><span class="p">(</span><span class="n">i</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
-        <span class="kr">if</span> <span class="n">sprite</span> <span class="kr">then</span>
-            <span class="n">sprite</span><span class="p">:</span><span class="n">setScale</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
-        <span class="kr">end</span>
-    <span class="kr">end</span>
-    <span class="kd">local</span> <span class="n">textAppear</span> <span class="o">=</span> <span class="n">cc</span><span class="p">.</span><span class="n">ScaleTo</span><span class="p">:</span><span class="n">create</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
-    <span class="kr">for</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> <span class="n">totalLen</span> <span class="kr">do</span>
-        <span class="kd">local</span> <span class="n">textDelay</span> <span class="o">=</span> <span class="n">cc</span><span class="p">.</span><span class="n">DelayTime</span><span class="p">:</span><span class="n">create</span><span class="p">(</span><span class="n">textDelayTime</span> <span class="o">*</span> <span class="p">(</span><span class="n">i</span> <span class="o">-</span> <span class="mi">1</span><span class="p">))</span>
-        <span class="kd">local</span> <span class="n">textActionSeq</span> <span class="o">=</span> <span class="n">cc</span><span class="p">.</span><span class="n">Sequence</span><span class="p">:</span><span class="n">create</span><span class="p">(</span><span class="n">textDelay</span><span class="p">,</span> <span class="n">textAppear</span><span class="p">)</span>
-        <span class="kd">local</span> <span class="n">sprite</span> <span class="o">=</span> <span class="n">label</span><span class="p">:</span><span class="n">getLetter</span><span class="p">(</span><span class="n">i</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
-        <span class="kr">if</span> <span class="n">sprite</span> <span class="kr">then</span>
-            <span class="n">sprite</span><span class="p">:</span><span class="n">runAction</span><span class="p">(</span><span class="n">textActionSeq</span><span class="p">)</span>
-        <span class="kr">end</span>
-    <span class="kr">end</span>
+</code></pre></div></p>
+<p>第一种实现方式是一开始把每个字符scale到0，延迟一定时间后再scale到原大小：
+<div class="highlight"><pre><span></span><code><span class="c1">-- textDelayTime为每个字显示的延迟时间</span>
+<span class="kr">function</span><span class="w"> </span><span class="nf">typewriting</span><span class="p">(</span><span class="nv">label</span><span class="p">,</span><span class="w"> </span><span class="nv">textDelayTime</span><span class="p">)</span>
+<span class="w">    </span><span class="nv">string</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">label</span><span class="p">:</span><span class="nf">getString</span><span class="p">()</span>
+<span class="w">    </span><span class="c1">-- 这里考虑了label可能有换行的情况</span>
+<span class="w">    </span><span class="kd">local</span><span class="w"> </span><span class="nv">totalLen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">string</span><span class="p">.</span><span class="nf">utf8len</span><span class="p">(</span><span class="nv">string</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nv">label</span><span class="p">:</span><span class="nf">getStringNumLines</span><span class="p">()</span>
+<span class="w">    </span><span class="kr">for</span><span class="w"> </span><span class="nv">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">totalLen</span><span class="w"> </span><span class="kr">do</span>
+<span class="w">        </span><span class="kd">local</span><span class="w"> </span><span class="nv">sprite</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">label</span><span class="p">:</span><span class="nf">getLetter</span><span class="p">(</span><span class="nv">i</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+<span class="w">        </span><span class="kr">if</span><span class="w"> </span><span class="nv">sprite</span><span class="w"> </span><span class="kr">then</span>
+<span class="w">            </span><span class="nv">sprite</span><span class="p">:</span><span class="nf">setScale</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="w">        </span><span class="kr">end</span>
+<span class="w">    </span><span class="kr">end</span>
+<span class="w">    </span><span class="kd">local</span><span class="w"> </span><span class="nv">textAppear</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">cc</span><span class="p">.</span><span class="py">ScaleTo</span><span class="p">:</span><span class="nf">create</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+<span class="w">    </span><span class="kr">for</span><span class="w"> </span><span class="nv">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">totalLen</span><span class="w"> </span><span class="kr">do</span>
+<span class="w">        </span><span class="kd">local</span><span class="w"> </span><span class="nv">textDelay</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">cc</span><span class="p">.</span><span class="py">DelayTime</span><span class="p">:</span><span class="nf">create</span><span class="p">(</span><span class="nv">textDelayTime</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="nv">i</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">))</span>
+<span class="w">        </span><span class="kd">local</span><span class="w"> </span><span class="nv">textActionSeq</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">cc</span><span class="p">.</span><span class="py">Sequence</span><span class="p">:</span><span class="nf">create</span><span class="p">(</span><span class="nv">textDelay</span><span class="p">,</span><span class="w"> </span><span class="nv">textAppear</span><span class="p">)</span>
+<span class="w">        </span><span class="kd">local</span><span class="w"> </span><span class="nv">sprite</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">label</span><span class="p">:</span><span class="nf">getLetter</span><span class="p">(</span><span class="nv">i</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+<span class="w">        </span><span class="kr">if</span><span class="w"> </span><span class="nv">sprite</span><span class="w"> </span><span class="kr">then</span>
+<span class="w">            </span><span class="nv">sprite</span><span class="p">:</span><span class="nf">runAction</span><span class="p">(</span><span class="nv">textActionSeq</span><span class="p">)</span>
+<span class="w">        </span><span class="kr">end</span>
+<span class="w">    </span><span class="kr">end</span>
 <span class="kr">end</span>
-</code></pre></div></td></tr></table></div>
-
-<p>这种实现的效果有跳入感，换一种方式，用visibility来控制：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span>
-<span class="normal">14</span>
-<span class="normal">15</span>
-<span class="normal">16</span>
-<span class="normal">17</span>
-<span class="normal">18</span>
-<span class="normal">19</span>
-<span class="normal">20</span>
-<span class="normal">21</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1">-- textDelayTime为每个字显示的延迟时间</span>
-<span class="kr">function</span> <span class="nf">typewriting</span><span class="p">(</span><span class="n">label</span><span class="p">,</span> <span class="n">textDelayTime</span><span class="p">)</span>
-    <span class="n">string</span> <span class="o">=</span> <span class="n">label</span><span class="p">:</span><span class="n">getString</span><span class="p">()</span>
-    <span class="c1">-- 这里考虑了label可能有换行的情况</span>
-    <span class="kd">local</span> <span class="n">totalLen</span> <span class="o">=</span> <span class="n">string</span><span class="p">.</span><span class="n">utf8len</span><span class="p">(</span><span class="n">string</span><span class="p">)</span> <span class="o">+</span> <span class="n">label</span><span class="p">:</span><span class="n">getStringNumLines</span><span class="p">()</span>
-    <span class="kr">for</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> <span class="n">totalLen</span> <span class="kr">do</span>
-        <span class="kd">local</span> <span class="n">sprite</span> <span class="o">=</span> <span class="n">label</span><span class="p">:</span><span class="n">getLetter</span><span class="p">(</span><span class="n">i</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
-        <span class="kr">if</span> <span class="n">sprite</span> <span class="kr">then</span>
-            <span class="n">sprite</span><span class="p">:</span><span class="n">setVisible</span><span class="p">(</span><span class="kc">false</span><span class="p">)</span>
-        <span class="kr">end</span>
-    <span class="kr">end</span>
-    <span class="kd">local</span> <span class="n">textAppear</span> <span class="o">=</span> <span class="n">cc</span><span class="p">.</span><span class="n">Show</span><span class="p">:</span><span class="n">create</span><span class="p">()</span>
-    <span class="kr">for</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> <span class="n">totalLen</span> <span class="kr">do</span>
-        <span class="kd">local</span> <span class="n">textDelay</span> <span class="o">=</span> <span class="n">cc</span><span class="p">.</span><span class="n">DelayTime</span><span class="p">:</span><span class="n">create</span><span class="p">(</span><span class="n">textDelayTime</span> <span class="o">*</span> <span class="p">(</span><span class="n">i</span> <span class="o">-</span> <span class="mi">1</span><span class="p">))</span>
-        <span class="kd">local</span> <span class="n">textActionSeq</span> <span class="o">=</span> <span class="n">cc</span><span class="p">.</span><span class="n">Sequence</span><span class="p">:</span><span class="n">create</span><span class="p">(</span><span class="n">textDelay</span><span class="p">,</span> <span class="n">textAppear</span><span class="p">)</span>
-        <span class="kd">local</span> <span class="n">sprite</span> <span class="o">=</span> <span class="n">label</span><span class="p">:</span><span class="n">getLetter</span><span class="p">(</span><span class="n">i</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
-        <span class="kr">if</span> <span class="n">sprite</span> <span class="kr">then</span>
-            <span class="n">sprite</span><span class="p">:</span><span class="n">runAction</span><span class="p">(</span><span class="n">textActionSeq</span><span class="p">)</span>
-        <span class="kr">end</span>
-    <span class="kr">end</span>
+</code></pre></div></p>
+<p>这种实现的效果有跳入感，换一种方式，用visibility来控制：
+<div class="highlight"><pre><span></span><code><span class="c1">-- textDelayTime为每个字显示的延迟时间</span>
+<span class="kr">function</span><span class="w"> </span><span class="nf">typewriting</span><span class="p">(</span><span class="nv">label</span><span class="p">,</span><span class="w"> </span><span class="nv">textDelayTime</span><span class="p">)</span>
+<span class="w">    </span><span class="nv">string</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">label</span><span class="p">:</span><span class="nf">getString</span><span class="p">()</span>
+<span class="w">    </span><span class="c1">-- 这里考虑了label可能有换行的情况</span>
+<span class="w">    </span><span class="kd">local</span><span class="w"> </span><span class="nv">totalLen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">string</span><span class="p">.</span><span class="nf">utf8len</span><span class="p">(</span><span class="nv">string</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nv">label</span><span class="p">:</span><span class="nf">getStringNumLines</span><span class="p">()</span>
+<span class="w">    </span><span class="kr">for</span><span class="w"> </span><span class="nv">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">totalLen</span><span class="w"> </span><span class="kr">do</span>
+<span class="w">        </span><span class="kd">local</span><span class="w"> </span><span class="nv">sprite</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">label</span><span class="p">:</span><span class="nf">getLetter</span><span class="p">(</span><span class="nv">i</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+<span class="w">        </span><span class="kr">if</span><span class="w"> </span><span class="nv">sprite</span><span class="w"> </span><span class="kr">then</span>
+<span class="w">            </span><span class="nv">sprite</span><span class="p">:</span><span class="nf">setVisible</span><span class="p">(</span><span class="kc">false</span><span class="p">)</span>
+<span class="w">        </span><span class="kr">end</span>
+<span class="w">    </span><span class="kr">end</span>
+<span class="w">    </span><span class="kd">local</span><span class="w"> </span><span class="nv">textAppear</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">cc</span><span class="p">.</span><span class="py">Show</span><span class="p">:</span><span class="nf">create</span><span class="p">()</span>
+<span class="w">    </span><span class="kr">for</span><span class="w"> </span><span class="nv">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">totalLen</span><span class="w"> </span><span class="kr">do</span>
+<span class="w">        </span><span class="kd">local</span><span class="w"> </span><span class="nv">textDelay</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">cc</span><span class="p">.</span><span class="py">DelayTime</span><span class="p">:</span><span class="nf">create</span><span class="p">(</span><span class="nv">textDelayTime</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="nv">i</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">))</span>
+<span class="w">        </span><span class="kd">local</span><span class="w"> </span><span class="nv">textActionSeq</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">cc</span><span class="p">.</span><span class="py">Sequence</span><span class="p">:</span><span class="nf">create</span><span class="p">(</span><span class="nv">textDelay</span><span class="p">,</span><span class="w"> </span><span class="nv">textAppear</span><span class="p">)</span>
+<span class="w">        </span><span class="kd">local</span><span class="w"> </span><span class="nv">sprite</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">label</span><span class="p">:</span><span class="nf">getLetter</span><span class="p">(</span><span class="nv">i</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+<span class="w">        </span><span class="kr">if</span><span class="w"> </span><span class="nv">sprite</span><span class="w"> </span><span class="kr">then</span>
+<span class="w">            </span><span class="nv">sprite</span><span class="p">:</span><span class="nf">runAction</span><span class="p">(</span><span class="nv">textActionSeq</span><span class="p">)</span>
+<span class="w">        </span><span class="kr">end</span>
+<span class="w">    </span><span class="kr">end</span>
 <span class="kr">end</span>
-</code></pre></div></td></tr></table></div>
-
-<p>这种效果也没好多少，最后本渣换了一种思路，不按一个字一个字来runAction了，改为把label作为整体来runAction，在action中去setString，这种方式的效果好多了：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span>
-<span class="normal">14</span>
-<span class="normal">15</span>
-<span class="normal">16</span>
-<span class="normal">17</span>
-<span class="normal">18</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1">-- textDelayTime为每个字显示的延迟时间</span>
-<span class="kr">function</span> <span class="nf">typewriting</span><span class="p">(</span><span class="n">label</span><span class="p">,</span> <span class="n">textDelayTime</span><span class="p">)</span>
-    <span class="n">string</span> <span class="o">=</span> <span class="n">label</span><span class="p">:</span><span class="n">getString</span><span class="p">()</span>
-    <span class="c1">-- 这里考虑了label可能有换行的情况</span>
-    <span class="kd">local</span> <span class="n">totalLen</span> <span class="o">=</span> <span class="n">string</span><span class="p">.</span><span class="n">utf8len</span><span class="p">(</span><span class="n">string</span><span class="p">)</span> <span class="o">+</span> <span class="n">label</span><span class="p">:</span><span class="n">getStringNumLines</span><span class="p">()</span>
-    <span class="n">label</span><span class="p">:</span><span class="n">setString</span><span class="p">(</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
-    <span class="kd">local</span> <span class="n">textActions</span> <span class="o">=</span> <span class="p">{}</span>
-    <span class="kr">for</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> <span class="n">totalLen</span> <span class="kr">do</span>
-        <span class="kd">local</span> <span class="n">textDelay</span> <span class="o">=</span> <span class="n">cc</span><span class="p">.</span><span class="n">DelayTime</span><span class="p">:</span><span class="n">create</span><span class="p">(</span><span class="n">textDelayTime</span><span class="p">)</span>
-        <span class="kd">local</span> <span class="n">textAppear</span> <span class="o">=</span> <span class="n">cc</span><span class="p">.</span><span class="n">CallFunc</span><span class="p">:</span><span class="n">create</span><span class="p">(</span><span class="kr">function</span><span class="p">()</span>
-            <span class="n">label</span><span class="p">:</span><span class="n">setString</span><span class="p">(</span><span class="n">utf8str</span><span class="p">(</span><span class="n">string</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">i</span><span class="p">))</span>
-        <span class="kr">end</span><span class="p">)</span>
-        <span class="nb">table.insert</span><span class="p">(</span><span class="n">textActions</span><span class="p">,</span> <span class="n">textDelay</span><span class="p">)</span>
-        <span class="nb">table.insert</span><span class="p">(</span><span class="n">textActions</span><span class="p">,</span> <span class="n">textAppear</span><span class="p">)</span>
-    <span class="kr">end</span>
-    <span class="kd">local</span> <span class="n">textActionSeq</span> <span class="o">=</span> <span class="n">cc</span><span class="p">.</span><span class="n">Sequence</span><span class="p">:</span><span class="n">create</span><span class="p">(</span><span class="n">textActions</span><span class="p">)</span>
-    <span class="n">label</span><span class="p">:</span><span class="n">runAction</span><span class="p">(</span><span class="n">textActionSeq</span><span class="p">)</span>
+</code></pre></div></p>
+<p>这种效果也没好多少，最后本渣换了一种思路，不按一个字一个字来runAction了，改为把label作为整体来runAction，在action中去setString，这种方式的效果好多了：
+<div class="highlight"><pre><span></span><code><span class="c1">-- textDelayTime为每个字显示的延迟时间</span>
+<span class="kr">function</span><span class="w"> </span><span class="nf">typewriting</span><span class="p">(</span><span class="nv">label</span><span class="p">,</span><span class="w"> </span><span class="nv">textDelayTime</span><span class="p">)</span>
+<span class="w">    </span><span class="nv">string</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">label</span><span class="p">:</span><span class="nf">getString</span><span class="p">()</span>
+<span class="w">    </span><span class="c1">-- 这里考虑了label可能有换行的情况</span>
+<span class="w">    </span><span class="kd">local</span><span class="w"> </span><span class="nv">totalLen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">string</span><span class="p">.</span><span class="nf">utf8len</span><span class="p">(</span><span class="nv">string</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nv">label</span><span class="p">:</span><span class="nf">getStringNumLines</span><span class="p">()</span>
+<span class="w">    </span><span class="nv">label</span><span class="p">:</span><span class="nf">setString</span><span class="p">(</span><span class="s2">""</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">local</span><span class="w"> </span><span class="nv">textActions</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{}</span>
+<span class="w">    </span><span class="kr">for</span><span class="w"> </span><span class="nv">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">totalLen</span><span class="w"> </span><span class="kr">do</span>
+<span class="w">        </span><span class="kd">local</span><span class="w"> </span><span class="nv">textDelay</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">cc</span><span class="p">.</span><span class="py">DelayTime</span><span class="p">:</span><span class="nf">create</span><span class="p">(</span><span class="nv">textDelayTime</span><span class="p">)</span>
+<span class="w">        </span><span class="kd">local</span><span class="w"> </span><span class="nv">textAppear</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">cc</span><span class="p">.</span><span class="py">CallFunc</span><span class="p">:</span><span class="nf">create</span><span class="p">(</span><span class="kr">function</span><span class="p">()</span>
+<span class="w">            </span><span class="nv">label</span><span class="p">:</span><span class="nf">setString</span><span class="p">(</span><span class="nf">utf8str</span><span class="p">(</span><span class="nv">string</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nv">i</span><span class="p">))</span>
+<span class="w">        </span><span class="kr">end</span><span class="p">)</span>
+<span class="w">        </span><span class="nb">table.insert</span><span class="p">(</span><span class="nv">textActions</span><span class="p">,</span><span class="w"> </span><span class="nv">textDelay</span><span class="p">)</span>
+<span class="w">        </span><span class="nb">table.insert</span><span class="p">(</span><span class="nv">textActions</span><span class="p">,</span><span class="w"> </span><span class="nv">textAppear</span><span class="p">)</span>
+<span class="w">    </span><span class="kr">end</span>
+<span class="w">    </span><span class="kd">local</span><span class="w"> </span><span class="nv">textActionSeq</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">cc</span><span class="p">.</span><span class="py">Sequence</span><span class="p">:</span><span class="nf">create</span><span class="p">(</span><span class="nv">textActions</span><span class="p">)</span>
+<span class="w">    </span><span class="nv">label</span><span class="p">:</span><span class="nf">runAction</span><span class="p">(</span><span class="nv">textActionSeq</span><span class="p">)</span>
 <span class="kr">end</span>
-</code></pre></div></td></tr></table></div>
-    <footer>
-      <p>Published: <time datetime="2015-02-01T02:36:00+08:00">
-        Sun 01 February 2015
-      </time></p>
-        <address>
-          By             <a href="../../../author/galoisplusplus.html">Galoisplusplus</a>
-        </address>
-        <p>
-          Category: <a href="../../../category/tech.html">tech</a>
-        </p>
-        <p>
-          Tags:
-            <a href="../../../tag/tech.html">tech</a>
-            <a href="../../../tag/cs.html">CS</a>
-            <a href="../../../tag/cocos2d-x.html">cocos2d-x</a>
-            <a href="../../../tag/quick.html">quick</a>
-            <a href="../../../tag/quickx.html">quickx</a>
-            <a href="../../../tag/quick-cocos2d-x.html">quick-cocos2d-x</a>
-            <a href="../../../tag/cocos.html">cocos</a>
-            <a href="../../../tag/cocos2d.html">cocos2d</a>
-            <a href="../../../tag/te-xiao.html">特效</a>
-            <a href="../../../tag/da-zi-te-xiao.html">打字特效</a>
-            <a href="../../../tag/effect.html">effect</a>
-            <a href="../../../tag/typewriting.html">typewriting</a>
-            <a href="../../../tag/you-xi-kai-fa.html">游戏开发</a>
-            <a href="../../../tag/shou-you-kai-fa.html">手游开发</a>
-            <a href="../../../tag/mobile-game.html">mobile game</a>
-            <a href="../../../tag/game-devolopment.html">game devolopment</a>
-        </p>
-    </footer>
-  </article>
-</body>
-</html>
+</code></pre></div></p></div>
+<a class="tag" href="https://yszheda.github.io/blog/tag/tech.html"># tech</a><a class="tag" href="https://yszheda.github.io/blog/tag/cs.html"># CS</a><a class="tag" href="https://yszheda.github.io/blog/tag/cocos2d-x.html"># cocos2d-x</a><a class="tag" href="https://yszheda.github.io/blog/tag/quick.html"># quick</a><a class="tag" href="https://yszheda.github.io/blog/tag/quickx.html"># quickx</a><a class="tag" href="https://yszheda.github.io/blog/tag/quick-cocos2d-x.html"># quick-cocos2d-x</a><a class="tag" href="https://yszheda.github.io/blog/tag/cocos.html"># cocos</a><a class="tag" href="https://yszheda.github.io/blog/tag/cocos2d.html"># cocos2d</a><a class="tag" href="https://yszheda.github.io/blog/tag/te-xiao.html"># 特效</a><a class="tag" href="https://yszheda.github.io/blog/tag/da-zi-te-xiao.html"># 打字特效</a><a class="tag" href="https://yszheda.github.io/blog/tag/effect.html"># effect</a><a class="tag" href="https://yszheda.github.io/blog/tag/typewriting.html"># typewriting</a><a class="tag" href="https://yszheda.github.io/blog/tag/you-xi-kai-fa.html"># 游戏开发</a><a class="tag" href="https://yszheda.github.io/blog/tag/shou-you-kai-fa.html"># 手游开发</a><a class="tag" href="https://yszheda.github.io/blog/tag/mobile-game.html"># mobile game</a><a class="tag" href="https://yszheda.github.io/blog/tag/game-devolopment.html"># game devolopment</a><section class="discussion" aria-label="文章评论">
+<h2>评论</h2>
+<button type="button" aria-controls="disqus_thread">加载 Disqus 评论</button>
+<div id="disqus_thread" data-forum="galoisplusplus-blog"
+     data-url="https://yszheda.github.io/blog/2015/02/01/20150201-label-typewriting-effect.html"
+     data-id="20150201-label-typewriting-effect">
+<noscript>请启用 JavaScript 后加载评论。</noscript>
+</div>
+<script>
+const thread = document.getElementById('disqus_thread');
+const trigger = thread.previousElementSibling;
+window.disqus_config = function () {
+  this.page.url = thread.dataset.url;
+  this.page.identifier = thread.dataset.id;
+  this.page.title = document.querySelector('.post > h1').textContent;
+};
+trigger.addEventListener('click', () => {
+  trigger.disabled = true;
+  trigger.textContent = '正在加载…';
+  const script = document.createElement('script');
+  script.src = 'https://' + thread.dataset.forum + '.disqus.com/embed.js';
+  script.onload = () => { trigger.hidden = true; };
+  script.onerror = () => {
+    trigger.disabled = false;
+    trigger.textContent = '加载失败，点击重试';
+    script.remove();
+  };
+  document.head.appendChild(script);
+});
+</script>
+</section>
+</article>
+</main>
+<footer><span>© GaloisPlusPlus</span><a href="#top">回到顶部 ↑</a></footer>
+</body></html>

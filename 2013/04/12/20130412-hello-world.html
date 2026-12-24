@@ -1,43 +1,31 @@
-<!DOCTYPE html>
-<html lang="zh">
+<!doctype html>
+<html lang="zh-CN">
 <head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <title>Galoisplusplus - Hello World</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="../../../theme/css/animate.css">
-    <link rel="stylesheet" href="../../../theme/css/icomoon.css">
-    <link rel="stylesheet" href="../../../theme/css/bootstrap.css">
-    <link rel="stylesheet" href="../../../theme/css/style.css">
-    <link rel="stylesheet" href="../../../theme/css/custom.css">
-  
-
-
-    <meta name="description" content="setup Octopress" />
-
-    <meta name="tags" content="tech" />
-    <meta name="tags" content="CS" />
-    <meta name="tags" content="octopress" />
-    <meta name="tags" content="gitcafe" />
-    <meta name="tags" content="github" />
-    <meta name="tags" content="pygments" />
-    <meta name="tags" content="Archlinux" />
-    <meta name="tags" content="blog" />
-    <meta name="tags" content="博客" />
-    <meta name="tags" content="个人博客" />
-    <meta name="tags" content="github pages" />
-    <meta name="tags" content="gitcafe pages" />
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hello World · GaloisPlusPlus</title>
+<link rel="icon" type="image/svg+xml" href="https://yszheda.github.io/blog/theme/mark.svg">
+<link rel="stylesheet" href="https://yszheda.github.io/blog/theme/folio.css">
 </head>
 <body>
-  <article>
-    <header>
-      <h2>
-        <a href="../../../2013/04/12/20130412-hello-world.html" rel="bookmark"
-           title="Permalink to Hello World">Hello World</a></h2>
-      
-    </header>
-    <p><em>Octopress</em>確實是個好東東，花了半小時折騰了下，現在終於可以用<em>Markdown</em>來寫blog了！</p>
+<header class="compact">
+<a class="brand" href="https://yszheda.github.io/blog/index.html">
+<img src="https://yszheda.github.io/blog/theme/mark.svg" alt="" width="90" height="104">
+<span>Galois<span>PlusPlus</span></span>
+</a>
+<nav aria-label="主导航">
+<a href="https://yszheda.github.io/blog/index.html" >首页</a>
+<a href="https://yszheda.github.io/blog/category/tech.html" aria-current="page">技术</a>
+<a href="https://yszheda.github.io/blog/category/music.html" >音乐</a>
+<a href="https://yszheda.github.io/blog/category/reading.html" >阅读</a>
+<a href="https://yszheda.github.io/blog/archives.html" >归档</a>
+<a class="github" href="https://github.com/yszheda">GitHub ↗</a>
+</nav>
+</header>
+<main><article class="post">
+<div class="meta"><time>2013.04.12</time><a href="https://yszheda.github.io/blog/category/tech.html">技术</a></div>
+<h1>Hello World</h1>
+<div class="prose"><p><em>Octopress</em>確實是個好東東，花了半小時折騰了下，現在終於可以用<em>Markdown</em>來寫blog了！</p>
 <p>不過偶還是被它自動生成的_Liquid_模板坑了555，吐嘈一下...</p>
 <p>另一個要吐嘈的是在對嵌入的code做syntax highlight時總是無法<code>rake generate</code>成功。查到octopress是用_pygments_來做highlight的，但明明在<code>pygmentize -L</code>中有顯示的programming language（例如C）卻無法正確被highlight！這不科學！</p>
 <p>後來看到這其實是python版本的問題，Archlinux下默認以python開頭的package都是python3的，而octopress所用的<strong>pygments.rb</strong>其實只支持python2！
@@ -53,33 +41,39 @@
 <h2 id="gitcafeoctopress">关于在gitcafe部署octopress</h2>
 <p>gitcafe上等价于github的gh-pages分支的叫做gitcafe-pages，详见<a href="http://blog.gitcafe.com/116.html">gitcafe的官方blog</a>。
 所以首先要改的是把Rakefile里面的所有的gh-pages改为gitcafe-pages。</p>
-<p>另外一个要注意的是，第一次配置时会提示"Enter the read/write url for your repository"，那是在指定git remote add origin后边的url。gitcafe的url格式与github的不一样，应该是git@gitcafe.com:your_username/your_username.git，而非git@github.com:your_username/your_username.github.io.git （这个其实就是执行Rakefile里面setup_github_pages这个task，你可以把提示For example那一行修改掉）。</p>
-    <footer>
-      <p>Published: <time datetime="2013-04-12T22:19:00+08:00">
-        Fri 12 April 2013
-      </time></p>
-        <address>
-          By             <a href="../../../author/galoisplusplus.html">Galoisplusplus</a>
-        </address>
-        <p>
-          Category: <a href="../../../category/tech.html">tech</a>
-        </p>
-        <p>
-          Tags:
-            <a href="../../../tag/tech.html">tech</a>
-            <a href="../../../tag/cs.html">CS</a>
-            <a href="../../../tag/octopress.html">octopress</a>
-            <a href="../../../tag/gitcafe.html">gitcafe</a>
-            <a href="../../../tag/github.html">github</a>
-            <a href="../../../tag/pygments.html">pygments</a>
-            <a href="../../../tag/archlinux.html">Archlinux</a>
-            <a href="../../../tag/blog.html">blog</a>
-            <a href="../../../tag/bo-ke.html">博客</a>
-            <a href="../../../tag/ge-ren-bo-ke.html">个人博客</a>
-            <a href="../../../tag/github-pages.html">github pages</a>
-            <a href="../../../tag/gitcafe-pages.html">gitcafe pages</a>
-        </p>
-    </footer>
-  </article>
-</body>
-</html>
+<p>另外一个要注意的是，第一次配置时会提示"Enter the read/write url for your repository"，那是在指定git remote add origin后边的url。gitcafe的url格式与github的不一样，应该是git@gitcafe.com:your_username/your_username.git，而非git@github.com:your_username/your_username.github.io.git （这个其实就是执行Rakefile里面setup_github_pages这个task，你可以把提示For example那一行修改掉）。</p></div>
+<a class="tag" href="https://yszheda.github.io/blog/tag/tech.html"># tech</a><a class="tag" href="https://yszheda.github.io/blog/tag/cs.html"># CS</a><a class="tag" href="https://yszheda.github.io/blog/tag/octopress.html"># octopress</a><a class="tag" href="https://yszheda.github.io/blog/tag/gitcafe.html"># gitcafe</a><a class="tag" href="https://yszheda.github.io/blog/tag/github.html"># github</a><a class="tag" href="https://yszheda.github.io/blog/tag/pygments.html"># pygments</a><a class="tag" href="https://yszheda.github.io/blog/tag/archlinux.html"># Archlinux</a><a class="tag" href="https://yszheda.github.io/blog/tag/blog.html"># blog</a><a class="tag" href="https://yszheda.github.io/blog/tag/bo-ke.html"># 博客</a><a class="tag" href="https://yszheda.github.io/blog/tag/ge-ren-bo-ke.html"># 个人博客</a><a class="tag" href="https://yszheda.github.io/blog/tag/github-pages.html"># github pages</a><a class="tag" href="https://yszheda.github.io/blog/tag/gitcafe-pages.html"># gitcafe pages</a><section class="discussion" aria-label="文章评论">
+<h2>评论</h2>
+<button type="button" aria-controls="disqus_thread">加载 Disqus 评论</button>
+<div id="disqus_thread" data-forum="galoisplusplus-blog"
+     data-url="https://yszheda.github.io/blog/2013/04/12/20130412-hello-world.html"
+     data-id="http://galoisplusplus.gitcafe.com/blog/2013/04/12/hello-world/">
+<noscript>请启用 JavaScript 后加载评论。</noscript>
+</div>
+<script>
+const thread = document.getElementById('disqus_thread');
+const trigger = thread.previousElementSibling;
+window.disqus_config = function () {
+  this.page.url = thread.dataset.url;
+  this.page.identifier = thread.dataset.id;
+  this.page.title = document.querySelector('.post > h1').textContent;
+};
+trigger.addEventListener('click', () => {
+  trigger.disabled = true;
+  trigger.textContent = '正在加载…';
+  const script = document.createElement('script');
+  script.src = 'https://' + thread.dataset.forum + '.disqus.com/embed.js';
+  script.onload = () => { trigger.hidden = true; };
+  script.onerror = () => {
+    trigger.disabled = false;
+    trigger.textContent = '加载失败，点击重试';
+    script.remove();
+  };
+  document.head.appendChild(script);
+});
+</script>
+</section>
+</article>
+</main>
+<footer><span>© GaloisPlusPlus</span><a href="#top">回到顶部 ↑</a></footer>
+</body></html>

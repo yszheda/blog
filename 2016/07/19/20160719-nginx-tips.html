@@ -1,47 +1,41 @@
-<!DOCTYPE html>
-<html lang="zh">
+<!doctype html>
+<html lang="zh-CN">
 <head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <title>Galoisplusplus - Nginx Tips</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="../../../theme/css/animate.css">
-    <link rel="stylesheet" href="../../../theme/css/icomoon.css">
-    <link rel="stylesheet" href="../../../theme/css/bootstrap.css">
-    <link rel="stylesheet" href="../../../theme/css/style.css">
-    <link rel="stylesheet" href="../../../theme/css/custom.css">
-  
-
-
-    <meta name="description" content="Nginx Tips" />
-
-    <meta name="tags" content="Linux" />
-    <meta name="tags" content="CS" />
-    <meta name="tags" content="tech" />
-    <meta name="tags" content="nginx" />
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nginx Tips · GaloisPlusPlus</title>
+<link rel="icon" type="image/svg+xml" href="https://yszheda.github.io/blog/theme/mark.svg">
+<link rel="stylesheet" href="https://yszheda.github.io/blog/theme/folio.css">
+<link rel="stylesheet" href="https://yszheda.github.io/blog/theme/highlight.css">
 </head>
 <body>
-  <article>
-    <header>
-      <h2>
-        <a href="../../../2016/07/19/20160719-nginx-tips.html" rel="bookmark"
-           title="Permalink to Nginx Tips">Nginx Tips</a></h2>
-      
-    </header>
-    <p>最近在做server端开发，需要熟悉nginx，本渣也就在这里记录下自己遇到的一些问题。其实都比较小白，纯粹当作自我扫盲啦XD 本文将不定期更新。</p>
+<header class="compact">
+<a class="brand" href="https://yszheda.github.io/blog/index.html">
+<img src="https://yszheda.github.io/blog/theme/mark.svg" alt="" width="90" height="104">
+<span>Galois<span>PlusPlus</span></span>
+</a>
+<nav aria-label="主导航">
+<a href="https://yszheda.github.io/blog/index.html" >首页</a>
+<a href="https://yszheda.github.io/blog/category/tech.html" aria-current="page">技术</a>
+<a href="https://yszheda.github.io/blog/category/music.html" >音乐</a>
+<a href="https://yszheda.github.io/blog/category/reading.html" >阅读</a>
+<a href="https://yszheda.github.io/blog/archives.html" >归档</a>
+<a class="github" href="https://github.com/yszheda">GitHub ↗</a>
+</nav>
+</header>
+<main><article class="post">
+<div class="meta"><time>2016.07.19</time><a href="https://yszheda.github.io/blog/category/tech.html">技术</a></div>
+<h1>Nginx Tips</h1>
+<div class="prose"><p>最近在做server端开发，需要熟悉nginx，本渣也就在这里记录下自己遇到的一些问题。其实都比较小白，纯粹当作自我扫盲啦XD 本文将不定期更新。</p>
 <h1 id="nginx-emerg-bind-to-ipport-failed-98-address-already-in-use">nginx: [emerg] bind() to \&lt;ip&gt;:\&lt;port&gt; failed (98: Address already in use)</h1>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nl">nginx</span><span class="p">:</span><span class="w"> </span><span class="o">[</span><span class="n">emerg</span><span class="o">]</span><span class="w"> </span><span class="n">bind</span><span class="p">()</span><span class="w"> </span><span class="k">to</span><span class="w"> </span><span class="o">&lt;</span><span class="n">ip</span><span class="o">&gt;</span><span class="err">:</span><span class="o">&lt;</span><span class="n">port</span><span class="o">&gt;</span><span class="w"> </span><span class="n">failed</span><span class="w"> </span><span class="p">(</span><span class="mi">98</span><span class="err">:</span><span class="w"> </span><span class="n">Address</span><span class="w"> </span><span class="n">already</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="k">use</span><span class="p">)</span>
-</code></pre></div></td></tr></table></div>
-
+<div class="highlight"><pre><span></span><code><span class="nl">nginx</span><span class="p">:</span><span class="w"> </span><span class="o">[</span><span class="n">emerg</span><span class="o">]</span><span class="w"> </span><span class="n">bind</span><span class="p">()</span><span class="w"> </span><span class="k">to</span><span class="w"> </span><span class="o">&lt;</span><span class="n">ip</span><span class="o">&gt;</span><span class="err">:</span><span class="o">&lt;</span><span class="n">port</span><span class="o">&gt;</span><span class="w"> </span><span class="n">failed</span><span class="w"> </span><span class="p">(</span><span class="mi">98</span><span class="err">:</span><span class="w"> </span><span class="n">Address</span><span class="w"> </span><span class="n">already</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="k">use</span><span class="p">)</span>
+</code></pre></div>
 <p>端口被占用，可以用查看使用文件或socket的命令<code>fuser</code>来杀掉占用端口的进程：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>$<span class="w"> </span>sudo<span class="w"> </span>fuser<span class="w"> </span>-k<span class="w"> </span>&lt;port&gt;/tcp
-</code></pre></div></td></tr></table></div>
-
+<div class="highlight"><pre><span></span><code>$<span class="w"> </span>sudo<span class="w"> </span>fuser<span class="w"> </span>-k<span class="w"> </span>&lt;port&gt;/tcp
+</code></pre></div>
 <p>此外，如果使用IPv6还可能出现如下报错：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nl">nginx</span><span class="p">:</span><span class="w"> </span><span class="o">[</span><span class="n">emerg</span><span class="o">]</span><span class="w"> </span><span class="n">bind</span><span class="p">()</span><span class="w"> </span><span class="k">to</span><span class="w"> </span><span class="o">[</span><span class="n">::</span><span class="o">]</span><span class="err">:</span><span class="o">&lt;</span><span class="n">port</span><span class="o">&gt;</span><span class="w"> </span><span class="n">failed</span><span class="w"> </span><span class="p">(</span><span class="mi">98</span><span class="err">:</span><span class="w"> </span><span class="n">Address</span><span class="w"> </span><span class="n">already</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="k">use</span><span class="p">)</span>
-</code></pre></div></td></tr></table></div>
-
+<div class="highlight"><pre><span></span><code><span class="nl">nginx</span><span class="p">:</span><span class="w"> </span><span class="o">[</span><span class="n">emerg</span><span class="o">]</span><span class="w"> </span><span class="n">bind</span><span class="p">()</span><span class="w"> </span><span class="k">to</span><span class="w"> </span><span class="o">[</span><span class="n">::</span><span class="o">]</span><span class="err">:</span><span class="o">&lt;</span><span class="n">port</span><span class="o">&gt;</span><span class="w"> </span><span class="n">failed</span><span class="w"> </span><span class="p">(</span><span class="mi">98</span><span class="err">:</span><span class="w"> </span><span class="n">Address</span><span class="w"> </span><span class="n">already</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="k">use</span><span class="p">)</span>
+</code></pre></div>
 <p>这是由于<code>nginx</code>配置中有<code>listen &lt;port&gt;;</code>，又有<code>listen [::]:&lt;port&gt;;</code>所致。
 根据<a href="http://nginx.org/en/docs/http/ngx_http_core_module.html#listen">nginx文档</a>的描述：</p>
 <blockquote>
@@ -49,9 +43,8 @@
 </blockquote>
 <p>也就是说，<code>listen [::]:&lt;port&gt;;</code>会同时监听IPv4和IPv6的流量，所以<code>listen &lt;port&gt;;</code>是重复配置，将它删掉即可。
 如果只想使用IPv6可以采用：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>listen [::]:&lt;port&gt; ipv6only=on;
-</code></pre></div></td></tr></table></div>
-
+<div class="highlight"><pre><span></span><code>listen [::]:&lt;port&gt; ipv6only=on;
+</code></pre></div>
 <h2 id="_1">参考</h2>
 <p><a href="http://stackoverflow.com/questions/14972792/nginx-nginx-emerg-bind-to-80-failed-98-address-already-in-use">(SOF) nginx - nginx: [emerg] bind() to [::]:80 failed (98: Address already in use)</a></p>
 <h1 id="worker_connections-are-more-than-open-file-resource-limit-1024">worker_connections are more than open file resource limit: 1024</h1>
@@ -59,17 +52,13 @@
 <p>如果nginx配置中有<code>worker_rlimit_nofile</code>参数，则打开的文件数量上限由<code>worker_rlimit_nofile</code>决定（nofile=number of open files）。
 那么<code>worker_rlimit_nofile</code>应该配多少呢？</p>
 <p>在nginx配置的core module中找到<code>worker_processes</code>数量：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>worker_processes  4;
-</code></pre></div></td></tr></table></div>
-
+<div class="highlight"><pre><span></span><code>worker_processes  4;
+</code></pre></div>
 <p>在event module中找到<code>worker_connections</code>数量：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code>events {
+<div class="highlight"><pre><span></span><code>events {
     worker_connections  1024;
 }
-</code></pre></div></td></tr></table></div>
-
+</code></pre></div>
 <p>那么最大总连接数是<code>worker_connections * worker_processes</code>，每个active connection都会占用一个文件描述符（file descriptor），所以<code>worker_rlimit_nofile</code>最好大于<code>worker_connections * worker_processes</code>。</p>
 <h2 id="_2">参考</h2>
 <p><a href="http://nginx.org/en/docs/ngx_core_module.html#worker_rlimit_nofile">nginx worker_rlimit_nofile文档</a></p>
@@ -77,44 +66,33 @@
 <p><a href="http://serverfault.com/questions/209014/how-can-i-observe-what-nginx-is-doing-to-solve-1024-worker-connections-are-n">(SOF) How can I observe what nginx is doing? (to solve: “1024 worker_connections are not enough”)</a></p>
 <p>如果nginx配置中没有<code>worker_rlimit_nofile</code>参数，则采用系统默认的打开的文件数量上限。那么如何查看并修改这一上限呢？</p>
 <p>首先在nginx配置的core module中找到nginx worker进程的用户：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>user nginx;
-</code></pre></div></td></tr></table></div>
-
+<div class="highlight"><pre><span></span><code>user nginx;
+</code></pre></div>
 <p>在终端登入这一用户：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>$<span class="w"> </span>sudo<span class="w"> </span>su<span class="w"> </span>-<span class="w"> </span>nginx
-</code></pre></div></td></tr></table></div>
-
+<div class="highlight"><pre><span></span><code>$<span class="w"> </span>sudo<span class="w"> </span>su<span class="w"> </span>-<span class="w"> </span>nginx
+</code></pre></div>
 <p>查看文件描述符的硬上限：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>$<span class="w"> </span><span class="nb">ulimit</span><span class="w"> </span>-Hn
-</code></pre></div></td></tr></table></div>
-
+<div class="highlight"><pre><span></span><code>$<span class="w"> </span><span class="nb">ulimit</span><span class="w"> </span>-Hn
+</code></pre></div>
 <p>查看文件描述符的软上限：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>$<span class="w"> </span><span class="nb">ulimit</span><span class="w"> </span>-Sn
-</code></pre></div></td></tr></table></div>
-
+<div class="highlight"><pre><span></span><code>$<span class="w"> </span><span class="nb">ulimit</span><span class="w"> </span>-Sn
+</code></pre></div>
 <p>这里硬上限是严格不能超过的上限，不能增加。软上限属于警告性质的上限，可以调高，但也不能超过硬上限。</p>
 <p>在<code>/etc/sysctl.conf</code>中修改下述数值：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>fs.file-max = 65536
-</code></pre></div></td></tr></table></div>
-
+<div class="highlight"><pre><span></span><code>fs.file-max = 65536
+</code></pre></div>
 <p>使用以下命令加载新的配置：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>$<span class="w"> </span>sysctl<span class="w"> </span>-p
-</code></pre></div></td></tr></table></div>
-
+<div class="highlight"><pre><span></span><code>$<span class="w"> </span>sysctl<span class="w"> </span>-p
+</code></pre></div>
 <p>检查是否已更新：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>$<span class="w"> </span>cat<span class="w"> </span>/proc/sys/fs/file-max
-</code></pre></div></td></tr></table></div>
-
+<div class="highlight"><pre><span></span><code>$<span class="w"> </span>cat<span class="w"> </span>/proc/sys/fs/file-max
+</code></pre></div>
 <p>一些资料提到修改<code>/etc/security/limits.conf</code>中nofile的软上限和硬上限：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span>
-<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">*</span> soft     nofile         65535
+<div class="highlight"><pre><span></span><code><span class="k">*</span> soft     nofile         65535
 <span class="k">*</span> hard     nofile         65535
 root soft     nofile         65535
 root hard     nofile         65535
-</code></pre></div></td></tr></table></div>
-
+</code></pre></div>
 <p>这种方式至少需要nginx worker进程重启才能生效。</p>
 <h2 id="_3">参考</h2>
 <p><a href="http://ss64.com/bash/ulimit.html">ulimit manual</a></p>
@@ -129,25 +107,39 @@ root hard     nofile         65535
 <p><a href="http://stackoverflow.com/questions/21515463/how-to-increase-maximum-file-open-limit-ulimit-in-ubuntu">How to increase maximum file open limit (ulimit) in Ubuntu?</a></p>
 <p><a href="http://www.cyberciti.biz/faq/linux-unix-nginx-too-many-open-files/">Nginx: 24: Too Many Open Files Error And Solution</a></p>
 <h1 id="an-upstream-response-is-buffered-to-a-temporary-file">an upstream response is buffered to a temporary file</h1>
-<h1 id="proxy_temp-failed-13-permission-denied-while-reading-upstream">proxy_temp failed (13: Permission denied) while reading upstream</h1>
-    <footer>
-      <p>Published: <time datetime="2016-07-19T11:22:00+08:00">
-        Tue 19 July 2016
-      </time></p>
-        <address>
-          By             <a href="../../../author/galoisplusplus.html">Galoisplusplus</a>
-        </address>
-        <p>
-          Category: <a href="../../../category/tech.html">tech</a>
-        </p>
-        <p>
-          Tags:
-            <a href="../../../tag/linux.html">Linux</a>
-            <a href="../../../tag/cs.html">CS</a>
-            <a href="../../../tag/tech.html">tech</a>
-            <a href="../../../tag/nginx.html">nginx</a>
-        </p>
-    </footer>
-  </article>
-</body>
-</html>
+<h1 id="proxy_temp-failed-13-permission-denied-while-reading-upstream">proxy_temp failed (13: Permission denied) while reading upstream</h1></div>
+<a class="tag" href="https://yszheda.github.io/blog/tag/linux.html"># Linux</a><a class="tag" href="https://yszheda.github.io/blog/tag/cs.html"># CS</a><a class="tag" href="https://yszheda.github.io/blog/tag/tech.html"># tech</a><a class="tag" href="https://yszheda.github.io/blog/tag/nginx.html"># nginx</a><section class="discussion" aria-label="文章评论">
+<h2>评论</h2>
+<button type="button" aria-controls="disqus_thread">加载 Disqus 评论</button>
+<div id="disqus_thread" data-forum="galoisplusplus-blog"
+     data-url="https://yszheda.github.io/blog/2016/07/19/20160719-nginx-tips.html"
+     data-id="20160719-nginx-tips">
+<noscript>请启用 JavaScript 后加载评论。</noscript>
+</div>
+<script>
+const thread = document.getElementById('disqus_thread');
+const trigger = thread.previousElementSibling;
+window.disqus_config = function () {
+  this.page.url = thread.dataset.url;
+  this.page.identifier = thread.dataset.id;
+  this.page.title = document.querySelector('.post > h1').textContent;
+};
+trigger.addEventListener('click', () => {
+  trigger.disabled = true;
+  trigger.textContent = '正在加载…';
+  const script = document.createElement('script');
+  script.src = 'https://' + thread.dataset.forum + '.disqus.com/embed.js';
+  script.onload = () => { trigger.hidden = true; };
+  script.onerror = () => {
+    trigger.disabled = false;
+    trigger.textContent = '加载失败，点击重试';
+    script.remove();
+  };
+  document.head.appendChild(script);
+});
+</script>
+</section>
+</article>
+</main>
+<footer><span>© GaloisPlusPlus</span><a href="#top">回到顶部 ↑</a></footer>
+</body></html>

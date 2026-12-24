@@ -1,57 +1,188 @@
-<!DOCTYPE html>
-<html lang="zh">
+<!doctype html>
+<html lang="zh-CN">
 <head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <title>Galoisplusplus - 检测quick-cocos2d-x游戏的lua内存泄漏</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="../../../theme/css/animate.css">
-    <link rel="stylesheet" href="../../../theme/css/icomoon.css">
-    <link rel="stylesheet" href="../../../theme/css/bootstrap.css">
-    <link rel="stylesheet" href="../../../theme/css/style.css">
-    <link rel="stylesheet" href="../../../theme/css/custom.css">
-  
-
-
-
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>检测quick-cocos2d-x游戏的lua内存泄漏 · GaloisPlusPlus</title>
+<link rel="icon" type="image/svg+xml" href="https://yszheda.github.io/blog/theme/mark.svg">
+<link rel="stylesheet" href="https://yszheda.github.io/blog/theme/folio.css">
+<link rel="stylesheet" href="https://yszheda.github.io/blog/theme/highlight.css">
 </head>
 <body>
-  <article>
-    <header>
-      <h2>
-        <a href="../../../2015/08/19/jian-ce-quick-cocos2d-xyou-xi-de-luanei-cun-xie-lou.html" rel="bookmark"
-           title="Permalink to 检测quick-cocos2d-x游戏的lua内存泄漏">检测quick-cocos2d-x游戏的lua内存泄漏</a></h2>
-      
-    </header>
-    <h1 id="keywords-cocos2d-x-quick-cocos2d-x-lua-memory-leak">keywords: cocos2d-x quick-cocos2d-x lua memory leak</h1>
+<header class="compact">
+<a class="brand" href="https://yszheda.github.io/blog/index.html">
+<img src="https://yszheda.github.io/blog/theme/mark.svg" alt="" width="90" height="104">
+<span>Galois<span>PlusPlus</span></span>
+</a>
+<nav aria-label="主导航">
+<a href="https://yszheda.github.io/blog/index.html" >首页</a>
+<a href="https://yszheda.github.io/blog/category/tech.html" >技术</a>
+<a href="https://yszheda.github.io/blog/category/music.html" >音乐</a>
+<a href="https://yszheda.github.io/blog/category/reading.html" >阅读</a>
+<a href="https://yszheda.github.io/blog/archives.html" >归档</a>
+<a class="github" href="https://github.com/yszheda">GitHub ↗</a>
+</nav>
+</header>
+<main><article class="post">
+<div class="meta"><time>2015.08.19</time><a href="https://yszheda.github.io/blog/category/misc.html">misc</a></div>
+<h1>检测quick-cocos2d-x游戏的lua内存泄漏</h1>
+<div class="prose"><h1 id="keywords-cocos2d-x-quick-cocos2d-x-lua-memory-leak">keywords: cocos2d-x quick-cocos2d-x lua memory leak</h1>
 <p>description: detect lua memory leak in quick-cocos2d-x
 Tags: cocos2d-x, CS, tech, cocos2d-x, cocos, cocos2d, 游戏开发, 手游开发, game, mobile game, game devolopment, 内存泄露, memory leak, quick-cocos2d-x, quickx, quick-x, lua
 Slug: 20150819-detect-lua-mem-leak-in-quick-x
 Category: tech</p>
 <p>虽然lua有垃圾回收机制，但在使用quick-cocos2d-x和lua开发游戏还是会有不恰当的实现方式所导致的lua内存泄露（例如对cocos2d-x的<code>Node</code>对象做了<code>retain</code>却没有<code>release</code>、把<code>local</code>变量定义成全局变量、没有根据instance的lifecycle去释放它所占有的资源等等）。最近看到云风大神写的lua内存泄露检查工具<a href="https://github.com/cloudwu/lua-snapshot">lua-snapshot</a>，便萌发了将它集成到我们游戏开发中，作为quantity assurance中一环。</p>
 <!-- more -->
-
 <h1 id="_1">配置</h1>
 <p><code>lua-snapshot</code>是用C实现的。我在网上看到不少人是把<code>lua-snapshot</code>编译成动态链接库、用<code>package.loadlib</code>来调用的，其实lua的<code>require</code>本身就能加载C库的。</p>
 <p>首先在<code>cocos2d-x/external/lua/</code>目录下将lua-snapshot代码clone下来：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>git clone https://github.com/cloudwu/lua-snapshot.git
-</code></pre></div></td></tr></table></div>
-
+<div class="highlight"><pre><span></span><code>git clone https://github.com/cloudwu/lua-snapshot.git
+</code></pre></div>
 <p>在<code>cocos2d-x/cocos/scripting/lua-bindings/manual/lua-snapshot/</code>目录中添加如下文件：</p>
-<p>[Code: lua-snapshot/lua_snapshot_extensions.h]</p>
-<p>[Code: lua-snapshot/lua_snapshot_extensions.c]</p>
-<p>[Code: lua-snapshot/lua_cocos2dx_snapshot_manual.h]</p>
-<p>[Code: lua-snapshot/lua_cocos2dx_snapshot_manual.cpp]</p>
-<p>然后找到<code>lua_module_register.h</code>文件，在<code>lua_module_register</code>函数中添加</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="w">    </span><span class="n">register_snapshot_module</span><span class="p">(</span><span class="n">L</span><span class="p">);</span>
-</code></pre></div></td></tr></table></div>
+<p><a href="https://yszheda.github.io/blog/samples/lua-snapshot/lua_snapshot_extensions.h"><code>lua-snapshot/lua_snapshot_extensions.h</code></a></p>
+<div class="highlight"><pre><span></span><code><span class="cp">#ifndef __LUA_SNAPSHOT_EXTRA_H_</span>
+<span class="cp">#define __LUA_SNAPSHOT_EXTRA_H_</span>
 
-<p>和头文件</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;lua-snapshot/lua_cocos2dx_snapshot_manual.h&quot;</span>
-</code></pre></div></td></tr></table></div>
+<span class="cp">#if defined(_USRDLL)</span>
+<span class="w">    </span><span class="cp">#define LUA_EXTENSIONS_DLL     __declspec(dllexport)</span>
+<span class="cp">#else         </span><span class="cm">/* use a DLL library */</span>
+<span class="w">    </span><span class="cp">#define LUA_EXTENSIONS_DLL</span>
+<span class="cp">#endif</span>
 
-<p>[Code: lua-snapshot/lua_module_register.h]</p>
+<span class="cp">#if __cplusplus</span>
+<span class="k">extern</span><span class="w"> </span><span class="s">"C"</span><span class="w"> </span><span class="p">{</span>
+<span class="cp">#endif</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"lauxlib.h"</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="n">LUA_EXTENSIONS_DLL</span><span class="w"> </span><span class="nf">luaopen_lua_snapshot_extensions</span><span class="p">(</span><span class="n">lua_State</span><span class="w"> </span><span class="o">*</span><span class="n">L</span><span class="p">);</span>
+
+<span class="cp">#if __cplusplus</span>
+<span class="p">}</span>
+<span class="cp">#endif</span>
+
+<span class="cp">#endif </span><span class="cm">/* __LUA_SNAPSHOT_EXTRA_H_ */</span>
+</code></pre></div>
+<p><a href="https://yszheda.github.io/blog/samples/lua-snapshot/lua_snapshot_extensions.c"><code>lua-snapshot/lua_snapshot_extensions.c</code></a></p>
+<div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">"lua_snapshot_extensions.h"</span>
+
+<span class="cp">#if __cplusplus</span>
+<span class="k">extern</span><span class="w"> </span><span class="s">"C"</span><span class="w"> </span><span class="p">{</span>
+<span class="cp">#endif</span>
+<span class="c1">// snapshot</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"lua-snapshot/snapshot.h"</span>
+
+<span class="k">static</span><span class="w"> </span><span class="n">luaL_Reg</span><span class="w"> </span><span class="n">luax_exts</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">{</span><span class="s">"snapshot"</span><span class="p">,</span><span class="w"> </span><span class="n">luaopen_snapshot</span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span><span class="nb">NULL</span><span class="p">,</span><span class="w"> </span><span class="nb">NULL</span><span class="p">}</span>
+<span class="p">};</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">luaopen_lua_snapshot_extensions</span><span class="p">(</span><span class="n">lua_State</span><span class="w"> </span><span class="o">*</span><span class="n">L</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="c1">// load extensions</span>
+<span class="w">    </span><span class="n">luaL_Reg</span><span class="o">*</span><span class="w"> </span><span class="n">lib</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">luax_exts</span><span class="p">;</span>
+<span class="w">    </span><span class="n">lua_getglobal</span><span class="p">(</span><span class="n">L</span><span class="p">,</span><span class="w"> </span><span class="s">"package"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">lua_getfield</span><span class="p">(</span><span class="n">L</span><span class="p">,</span><span class="w"> </span><span class="mi">-1</span><span class="p">,</span><span class="w"> </span><span class="s">"preload"</span><span class="p">);</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(;</span><span class="w"> </span><span class="n">lib</span><span class="o">-&gt;</span><span class="n">func</span><span class="p">;</span><span class="w"> </span><span class="n">lib</span><span class="o">++</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">lua_pushcfunction</span><span class="p">(</span><span class="n">L</span><span class="p">,</span><span class="w"> </span><span class="n">lib</span><span class="o">-&gt;</span><span class="n">func</span><span class="p">);</span>
+<span class="w">        </span><span class="n">lua_setfield</span><span class="p">(</span><span class="n">L</span><span class="p">,</span><span class="w"> </span><span class="mi">-2</span><span class="p">,</span><span class="w"> </span><span class="n">lib</span><span class="o">-&gt;</span><span class="n">name</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">lua_pop</span><span class="p">(</span><span class="n">L</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="cp">#if __cplusplus</span>
+<span class="p">}</span><span class="w"> </span><span class="c1">// extern "C"</span>
+<span class="cp">#endif</span>
+</code></pre></div>
+<p><a href="https://yszheda.github.io/blog/samples/lua-snapshot/lua_cocos2dx_snapshot_manual.h"><code>lua-snapshot/lua_cocos2dx_snapshot_manual.h</code></a></p>
+<div class="highlight"><pre><span></span><code><span class="cp">#ifndef __COCOS_SCRIPTING_LUA_BINDINGS_MANUAL_SNAPSHOT_LUA_COCOS2DX_SNAPSHOT_MANUAL_H__</span>
+<span class="cp">#define __COCOS_SCRIPTING_LUA_BINDINGS_MANUAL_SNAPSHOT_LUA_COCOS2DX_SNAPSHOT_MANUAL_H__</span>
+
+<span class="cp">#ifdef __cplusplus</span>
+<span class="k">extern</span><span class="w"> </span><span class="s">"C"</span><span class="w"> </span><span class="p">{</span>
+<span class="cp">#endif</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"tolua++.h"</span>
+<span class="cp">#ifdef __cplusplus</span>
+<span class="p">}</span>
+<span class="cp">#endif</span>
+
+<span class="n">TOLUA_API</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">register_snapshot_module</span><span class="p">(</span><span class="n">lua_State</span><span class="o">*</span><span class="w"> </span><span class="n">L</span><span class="p">);</span>
+
+<span class="cp">#endif </span><span class="c1">//#ifndef __COCOS_SCRIPTING_LUA_BINDINGS_MANUAL_SNAPSHOT_LUA_COCOS2DX_SNAPSHOT_MANUAL_H__</span>
+</code></pre></div>
+<p><a href="https://yszheda.github.io/blog/samples/lua-snapshot/lua_cocos2dx_snapshot_manual.cpp"><code>lua-snapshot/lua_cocos2dx_snapshot_manual.cpp</code></a></p>
+<div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">"lua_cocos2dx_snapshot_manual.h"</span>
+<span class="k">extern</span><span class="w"> </span><span class="s">"C"</span><span class="w"> </span><span class="p">{</span>
+<span class="cp">#if (CC_TARGET_PLATFORM == CC_PLATFORM_IOS || CC_TARGET_PLATFORM == CC_PLATFORM_ANDROID || CC_TARGET_PLATFORM == CC_PLATFORM_WIN32 || CC_TARGET_PLATFORM == CC_PLATFORM_MAC)</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"lua_snapshot_extensions.h"</span>
+<span class="cp">#endif</span>
+<span class="p">}</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"CCLuaEngine.h"</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="n">register_snapshot_module</span><span class="p">(</span><span class="n">lua_State</span><span class="o">*</span><span class="w"> </span><span class="n">L</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">lua_getglobal</span><span class="p">(</span><span class="n">L</span><span class="p">,</span><span class="w"> </span><span class="s">"_G"</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">lua_istable</span><span class="p">(</span><span class="n">L</span><span class="p">,</span><span class="mi">-1</span><span class="p">))</span><span class="c1">//stack:...,_G,</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="cp">#if (CC_TARGET_PLATFORM == CC_PLATFORM_IOS || CC_TARGET_PLATFORM == CC_PLATFORM_ANDROID || CC_TARGET_PLATFORM == CC_PLATFORM_WIN32 || CC_TARGET_PLATFORM == CC_PLATFORM_MAC)</span>
+<span class="w">        </span><span class="n">luaopen_lua_snapshot_extensions</span><span class="p">(</span><span class="n">L</span><span class="p">);</span>
+<span class="cp">#endif</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">lua_pop</span><span class="p">(</span><span class="n">L</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
+
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>然后找到<code>lua_module_register.h</code>文件，在<code>lua_module_register</code>函数中添加
+<div class="highlight"><pre><span></span><code><span class="w">    </span><span class="n">register_snapshot_module</span><span class="p">(</span><span class="n">L</span><span class="p">);</span>
+</code></pre></div>
+和头文件
+<div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">"lua-snapshot/lua_cocos2dx_snapshot_manual.h"</span>
+</code></pre></div></p>
+<p><a href="https://yszheda.github.io/blog/samples/lua-snapshot/lua_module_register.h"><code>lua-snapshot/lua_module_register.h</code></a></p>
+<div class="highlight"><pre><span></span><code><span class="cp">#ifndef __LUA_TEMPLATE_RUNTIME_FRAMEWORKS_RUNTIME_SRC_CLASSES_LUA_MODULE_REGISTER_H__</span>
+<span class="cp">#define __LUA_TEMPLATE_RUNTIME_FRAMEWORKS_RUNTIME_SRC_CLASSES_LUA_MODULE_REGISTER_H__</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"cocosdenshion/lua_cocos2dx_cocosdenshion_manual.h"</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"network/lua_cocos2dx_network_manual.h"</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"lua-snapshot/lua_cocos2dx_snapshot_manual.h"</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"cocosbuilder/lua_cocos2dx_cocosbuilder_manual.h"</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"cocostudio/lua_cocos2dx_coco_studio_manual.hpp"</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"extension/lua_cocos2dx_extension_manual.h"</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"ui/lua_cocos2dx_ui_manual.hpp"</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"spine/lua_cocos2dx_spine_manual.hpp"</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"3d/lua_cocos2dx_3d_manual.h"</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"audioengine/lua_cocos2dx_audioengine_manual.h"</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"lua/quick/lua_cocos2dx_quick_manual.hpp"</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">lua_module_register</span><span class="p">(</span><span class="n">lua_State</span><span class="o">*</span><span class="w"> </span><span class="n">L</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="c1">//Dont' change the module register order unless you know what your are doing</span>
+<span class="w">    </span><span class="n">register_cocosdenshion_module</span><span class="p">(</span><span class="n">L</span><span class="p">);</span>
+<span class="w">    </span><span class="n">register_network_module</span><span class="p">(</span><span class="n">L</span><span class="p">);</span>
+<span class="cp">#if CC_USE_CCBUILDER</span>
+<span class="w">    </span><span class="n">register_cocosbuilder_module</span><span class="p">(</span><span class="n">L</span><span class="p">);</span>
+<span class="cp">#endif</span>
+<span class="cp">#if CC_USE_CCSTUDIO</span>
+<span class="w">    </span><span class="n">register_cocostudio_module</span><span class="p">(</span><span class="n">L</span><span class="p">);</span>
+<span class="cp">#endif</span>
+<span class="w">    </span><span class="n">register_ui_moudle</span><span class="p">(</span><span class="n">L</span><span class="p">);</span>
+<span class="w">    </span><span class="n">register_extension_module</span><span class="p">(</span><span class="n">L</span><span class="p">);</span>
+<span class="cp">#if CC_USE_SPINE</span>
+<span class="w">    </span><span class="n">register_spine_module</span><span class="p">(</span><span class="n">L</span><span class="p">);</span>
+<span class="cp">#endif</span>
+<span class="cp">#if CC_USE_3D</span>
+<span class="w">    </span><span class="n">register_cocos3d_module</span><span class="p">(</span><span class="n">L</span><span class="p">);</span>
+<span class="cp">#endif</span>
+<span class="w">    </span><span class="n">register_audioengine_module</span><span class="p">(</span><span class="n">L</span><span class="p">);</span>
+<span class="w">    </span><span class="n">register_snapshot_module</span><span class="p">(</span><span class="n">L</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="cp">#endif  </span><span class="c1">// __LUA_TEMPLATE_RUNTIME_FRAMEWORKS_RUNTIME_SRC_CLASSES_LUA_MODULE_REGISTER_H__</span>
+</code></pre></div>
 <h1 id="_2">使用</h1>
 <p>由于我们游戏的界面主要是窗口，所以之前实现时便在cocos2d-x引擎的<code>Scene</code>和<code>Layer</code>中间引入了一层<code>Window</code>，并用一个全局singleton的<code>WindowManager</code>对所有<code>Window</code>对象进行管理，对窗口的创建前、创建后、销毁前、销毁后等等行为做公共处理。这样的设计给我加入内存泄露检测带来了不少便利：我只需在创建窗口实例之前记录下当时的快照snapshot1，打开窗口后根据这个窗口的功能做一些操作——通常和测试功能一起进行，也和<code>WindowManager</code>的公共逻辑无关，所以不在代码做处理——在窗口销毁前记下snapshot2，在销毁后记下snapshot3，比较这三个快照，如果一个实例不在snapshot1中而存在于snapshot2和snapshot3中，则该实例属于这个窗口操作后造成的内存泄露。</p>
 <h1 id="_3">参考资料</h1>
@@ -68,18 +199,39 @@ Category: tech</p>
 <li>
 <p>[4]<a href="http://www.codingart.info/snapshot-detect-Lua-memoryleak.html">使用snapshot检测Lua中的内存泄露</a></p>
 </li>
-</ul>
-    <footer>
-      <p>Published: <time datetime="2015-08-19T11:53:00+08:00">
-        Wed 19 August 2015
-      </time></p>
-        <address>
-          By             <a href="../../../author/galoisplusplus.html">Galoisplusplus</a>
-        </address>
-        <p>
-          Category: <a href="../../../category/misc.html">misc</a>
-        </p>
-    </footer>
-  </article>
-</body>
-</html>
+</ul></div>
+<section class="discussion" aria-label="文章评论">
+<h2>评论</h2>
+<button type="button" aria-controls="disqus_thread">加载 Disqus 评论</button>
+<div id="disqus_thread" data-forum="galoisplusplus-blog"
+     data-url="https://yszheda.github.io/blog/2015/08/19/jian-ce-quick-cocos2d-xyou-xi-de-luanei-cun-xie-lou.html"
+     data-id="jian-ce-quick-cocos2d-xyou-xi-de-luanei-cun-xie-lou">
+<noscript>请启用 JavaScript 后加载评论。</noscript>
+</div>
+<script>
+const thread = document.getElementById('disqus_thread');
+const trigger = thread.previousElementSibling;
+window.disqus_config = function () {
+  this.page.url = thread.dataset.url;
+  this.page.identifier = thread.dataset.id;
+  this.page.title = document.querySelector('.post > h1').textContent;
+};
+trigger.addEventListener('click', () => {
+  trigger.disabled = true;
+  trigger.textContent = '正在加载…';
+  const script = document.createElement('script');
+  script.src = 'https://' + thread.dataset.forum + '.disqus.com/embed.js';
+  script.onload = () => { trigger.hidden = true; };
+  script.onerror = () => {
+    trigger.disabled = false;
+    trigger.textContent = '加载失败，点击重试';
+    script.remove();
+  };
+  document.head.appendChild(script);
+});
+</script>
+</section>
+</article>
+</main>
+<footer><span>© GaloisPlusPlus</span><a href="#top">回到顶部 ↑</a></footer>
+</body></html>

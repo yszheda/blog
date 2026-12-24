@@ -1,85 +1,491 @@
-<!DOCTYPE html>
-<html lang="zh">
+<!doctype html>
+<html lang="zh-CN">
 <head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <title>Galoisplusplus - quick-cocos2d-x按钮补丁</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="../../../theme/css/animate.css">
-    <link rel="stylesheet" href="../../../theme/css/icomoon.css">
-    <link rel="stylesheet" href="../../../theme/css/bootstrap.css">
-    <link rel="stylesheet" href="../../../theme/css/style.css">
-    <link rel="stylesheet" href="../../../theme/css/custom.css">
-  
-
-
-    <meta name="description" content="patch for quick-cocos2d-x button" />
-
-    <meta name="tags" content="cocos2d-x" />
-    <meta name="tags" content="CS" />
-    <meta name="tags" content="tech" />
-    <meta name="tags" content="quick" />
-    <meta name="tags" content="quickx" />
-    <meta name="tags" content="quick-cocos2d-x" />
-    <meta name="tags" content="cocos" />
-    <meta name="tags" content="cocos2d" />
-    <meta name="tags" content="button" />
-    <meta name="tags" content="widget" />
-    <meta name="tags" content="按钮" />
-    <meta name="tags" content="UI" />
-    <meta name="tags" content="游戏开发" />
-    <meta name="tags" content="手游开发" />
-    <meta name="tags" content="mobile game" />
-    <meta name="tags" content="game devolopment" />
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>quick-cocos2d-x按钮补丁 · GaloisPlusPlus</title>
+<link rel="icon" type="image/svg+xml" href="https://yszheda.github.io/blog/theme/mark.svg">
+<link rel="stylesheet" href="https://yszheda.github.io/blog/theme/folio.css">
+<link rel="stylesheet" href="https://yszheda.github.io/blog/theme/highlight.css">
 </head>
 <body>
-  <article>
-    <header>
-      <h2>
-        <a href="../../../2015/07/06/20150706-patch-for-quickx-button.html" rel="bookmark"
-           title="Permalink to quick-cocos2d-x按钮补丁">quick-cocos2d-x按钮补丁</a></h2>
-      
-    </header>
-    <p>最近在处理一个略奇怪的问题：app在某些情况下点按钮会消失后又重新出现，报bug的童鞋们把现象描述得有些扑朔迷离，因此本渣在排查问题时花了不少时间，在查了一些不相关的问题之后最后终于确定了现象和原因（详情请参见本渣另一篇<a href="http://galoisplusplus.coding.me/blog/2015/01/04/quick-cocos2d-x-pitfalls/">博文</a>）。本渣也发现了quickx的按钮类<code>UIButton</code>在实现上存在的一些问题，与其不改动其内部实现去做个workaround，还不如根除问题。于是本渣对相关类的内部逻辑重新做了些设计和实现，相关的改动可以通过<code>patch</code>命令来采用。</p>
+<header class="compact">
+<a class="brand" href="https://yszheda.github.io/blog/index.html">
+<img src="https://yszheda.github.io/blog/theme/mark.svg" alt="" width="90" height="104">
+<span>Galois<span>PlusPlus</span></span>
+</a>
+<nav aria-label="主导航">
+<a href="https://yszheda.github.io/blog/index.html" >首页</a>
+<a href="https://yszheda.github.io/blog/category/tech.html" aria-current="page">技术</a>
+<a href="https://yszheda.github.io/blog/category/music.html" >音乐</a>
+<a href="https://yszheda.github.io/blog/category/reading.html" >阅读</a>
+<a href="https://yszheda.github.io/blog/archives.html" >归档</a>
+<a class="github" href="https://github.com/yszheda">GitHub ↗</a>
+</nav>
+</header>
+<main><article class="post">
+<div class="meta"><time>2015.07.06</time><a href="https://yszheda.github.io/blog/category/tech.html">技术</a></div>
+<h1>quick-cocos2d-x按钮补丁</h1>
+<div class="prose"><p>最近在处理一个略奇怪的问题：app在某些情况下点按钮会消失后又重新出现，报bug的童鞋们把现象描述得有些扑朔迷离，因此本渣在排查问题时花了不少时间，在查了一些不相关的问题之后最后终于确定了现象和原因（详情请参见本渣另一篇<a href="https://yszheda.github.io/blog/2015/01/04/20150104-quick-cocos2d-x-pitfalls.html">博文</a>）。本渣也发现了quickx的按钮类<code>UIButton</code>在实现上存在的一些问题，与其不改动其内部实现去做个workaround，还不如根除问题。于是本渣对相关类的内部逻辑重新做了些设计和实现，相关的改动可以通过<code>patch</code>命令来采用。</p>
 <!-- more -->
+<p><a href="https://yszheda.github.io/blog/samples/StateMachine.lua.patch"><code>StateMachine.lua.patch</code></a></p>
+<div class="highlight"><pre><span></span><code><span class="gd">--- StateMachine.lua    2015-07-14 11:15:59.000000000 +0800</span>
+<span class="gi">+++ StateMachine.lua-new    2015-07-14 11:16:24.000000000 +0800</span>
+<span class="gu">@@ -35,6 +35,8 @@</span>
+<span class="w"> </span>StateMachine.WILDCARD = "*"
+<span class="w"> </span>StateMachine.ASYNC = "ASYNC"
 
-<p>[Code: StateMachine.lua.patch]</p>
-<p>[Code: UIButton.lua.patch]</p>
-<p>[Code: UIPushButton.lua.patch]</p>
-<p>[Code: UICheckBoxButton.lua.patch]</p>
+<span class="gi">+StateMachine.NONE_STATE = "none"</span>
+<span class="gi">+</span>
+<span class="w"> </span>function StateMachine:ctor()
+<span class="w"> </span>    StateMachine.super.ctor(self, "StateMachine")
+<span class="w"> </span>end
+<span class="gu">@@ -54,12 +56,15 @@</span>
+<span class="w"> </span>    self.events_     = cfg.events or {}
+<span class="w"> </span>    self.callbacks_  = cfg.callbacks or {}
+<span class="w"> </span>    self.map_        = {}
+<span class="gd">-    self.current_    = "none"</span>
+<span class="gi">+    self.current_    = StateMachine.NONE_STATE</span>
+<span class="w"> </span>    self.inTransition_ = false
+
+<span class="gi">+    self.states_ = {}</span>
+<span class="gi">+</span>
+<span class="w"> </span>    if self.initial_ then
+<span class="gi">+        self.states_[self.initial_.state] = true</span>
+<span class="w"> </span>        self.initial_.event = self.initial_.event or "startup"
+<span class="gd">-        self:addEvent_({name = self.initial_.event, from = "none", to = self.initial_.state})</span>
+<span class="gi">+        self:addEvent_({name = self.initial_.event, from = StateMachine.NONE_STATE, to = self.initial_.state})</span>
+<span class="w"> </span>    end
+
+<span class="w"> </span>    for _, event in ipairs(self.events_) do
+<span class="gu">@@ -74,7 +79,7 @@</span>
+<span class="w"> </span>end
+
+<span class="w"> </span>function StateMachine:isReady()
+<span class="gd">-    return self.current_ ~= "none"</span>
+<span class="gi">+    return self.current_ ~= StateMachine.NONE_STATE</span>
+<span class="w"> </span>end
+
+<span class="w"> </span>function StateMachine:getState()
+<span class="gu">@@ -205,6 +210,11 @@</span>
+<span class="w"> </span>    end
+<span class="w"> </span>end
+
+<span class="gi">+function StateMachine:getAllStates()</span>
+<span class="gi">+    self.states_[StateMachine.NONE_STATE] = nil</span>
+<span class="gi">+    return self.states_ or {}</span>
+<span class="gi">+end</span>
+<span class="gi">+</span>
+<span class="w"> </span>function StateMachine:exportMethods()
+<span class="w"> </span>    self:exportMethods_({
+<span class="w"> </span>        "setupState",
+<span class="gu">@@ -216,6 +226,7 @@</span>
+<span class="w"> </span>        "isFinishedState",
+<span class="w"> </span>        "doEventForce",
+<span class="w"> </span>        "doEvent",
+<span class="gi">+        "getAllStates",</span>
+<span class="w"> </span>    })
+<span class="w"> </span>    return self.target_
+<span class="w"> </span>end
+<span class="gu">@@ -231,14 +242,20 @@</span>
+<span class="w"> </span>    if type(event.from) == "table" then
+<span class="w"> </span>        for _, name in ipairs(event.from) do
+<span class="w"> </span>            from[name] = true
+<span class="gi">+            self.states_[name] = true</span>
+<span class="w"> </span>        end
+<span class="w"> </span>    elseif event.from then
+<span class="w"> </span>        from[event.from] = true
+<span class="gi">+        self.states_[event.from] = true</span>
+<span class="w"> </span>    else
+<span class="w"> </span>        -- allow "wildcard" transition if "from" is not specified
+<span class="w"> </span>        from[StateMachine.WILDCARD] = true
+<span class="w"> </span>    end
+
+<span class="gi">+    if event.to then</span>
+<span class="gi">+        self.states_[event.to] = true</span>
+<span class="gi">+    end</span>
+<span class="gi">+</span>
+<span class="w"> </span>    self.map_[event.name] = self.map_[event.name] or {}
+<span class="w"> </span>    local map = self.map_[event.name]
+<span class="w"> </span>    for fromName, _ in pairs(from) do
+</code></pre></div>
+<p><a href="https://yszheda.github.io/blog/samples/UIButton.lua.patch"><code>UIButton.lua.patch</code></a></p>
+<div class="highlight"><pre><span></span><code><span class="gd">--- UIButton.lua    2015-07-14 11:07:15.000000000 +0800</span>
+<span class="gi">+++ UIButton.lua-new    2015-07-14 10:45:56.000000000 +0800</span>
+<span class="gu">@@ -78,6 +78,7 @@</span>
+<span class="w"> </span>    self.images_ = {}
+<span class="w"> </span>    self.sprite_ = {}
+<span class="w"> </span>    self.scale9_ = options and options.scale9
+<span class="gi">+    self.capInsets_ = options and options.capInsets</span>
+<span class="w"> </span>    self.flipX_ = options and options.flipX
+<span class="w"> </span>    self.flipY_ = options and options.flipY
+<span class="w"> </span>    self.scale9Size_ = nil
+<span class="gu">@@ -116,8 +117,16 @@</span>
+
+<span class="w"> </span>function UIButton:align(align, x, y)
+<span class="w"> </span>    display.align(self, align, x, y)
+<span class="gi">+    </span>
+<span class="gi">+    -- initButtonImage if setButtonImage has not been called</span>
+<span class="gi">+    for state, _ in pairs(self.fsm_:getAllStates()) do</span>
+<span class="gi">+        local image = self.images_[state]</span>
+<span class="gi">+        self:initButtonImage_(state, image)</span>
+<span class="gi">+    end</span>
+<span class="gi">+</span>
+<span class="w"> </span>    self:updateButtonImage_()
+<span class="gd">-    self:updateButtonLable_()</span>
+<span class="gi">+</span>
+<span class="gi">+    self:updateButtonLabel_()</span>
+
+<span class="w"> </span>    local size = self:getCascadeBoundingBox().size
+<span class="w"> </span>    local ap = self:getAnchorPoint()
+<span class="gu">@@ -140,10 +149,7 @@</span>
+
+<span class="w"> </span>function UIButton:setButtonImage(state, image, ignoreEmpty)
+<span class="w"> </span>    if ignoreEmpty and image == nil then return end
+<span class="gd">-    self.images_[state] = image</span>
+<span class="gd">-    if state == self.fsm_:getState() then</span>
+<span class="gd">-        self:updateButtonImage_()</span>
+<span class="gd">-    end</span>
+<span class="gi">+    self:initButtonImage_(state, image)</span>
+<span class="w"> </span>    return self
+<span class="w"> </span>end
+
+<span class="gu">@@ -171,7 +177,7 @@</span>
+
+<span class="w"> </span>    self.labels_[state] = label
+<span class="w"> </span>    self:addChild(label, UIButton.LABEL_ZORDER)
+<span class="gd">-    self:updateButtonLable_()</span>
+<span class="gi">+    self:updateButtonLabel_()</span>
+<span class="w"> </span>    return self
+<span class="w"> </span>end
+
+<span class="gu">@@ -245,7 +251,7 @@</span>
+
+<span class="w"> </span>function UIButton:setButtonLabelOffset(ox, oy)
+<span class="w"> </span>    self.labelOffset_ = {ox, oy}
+<span class="gd">-    self:updateButtonLable_()</span>
+<span class="gi">+    self:updateButtonLabel_()</span>
+<span class="w"> </span>    return self
+<span class="w"> </span>end
+
+<span class="gu">@@ -274,7 +280,7 @@</span>
+
+<span class="w"> </span>function UIButton:setButtonLabelAlignment(align)
+<span class="w"> </span>    self.labelAlign_ = align
+<span class="gd">-    self:updateButtonLable_()</span>
+<span class="gi">+    self:updateButtonLabel_()</span>
+<span class="w"> </span>    return self
+<span class="w"> </span>end
+
+<span class="gu">@@ -292,17 +298,19 @@</span>
+<span class="w"> </span>function UIButton:setButtonSize(width, height)
+<span class="w"> </span>    -- assert(self.scale9_, "UIButton:setButtonSize() - can't change size for non-scale9 button")
+<span class="w"> </span>    self.scale9Size_ = {width, height}
+<span class="gd">-    for i,v in ipairs(self.sprite_) do</span>
+<span class="gd">-        if self.scale9_ then</span>
+<span class="gd">-            v:setContentSize(cc.size(self.scale9Size_[1], self.scale9Size_[2]))</span>
+<span class="gd">-        else</span>
+<span class="gd">-            local size = v:getContentSize()</span>
+<span class="gd">-            local scaleX = v:getScaleX()</span>
+<span class="gd">-            local scaleY = v:getScaleY()</span>
+<span class="gd">-            scaleX = scaleX * self.scale9Size_[1]/size.width</span>
+<span class="gd">-            scaleY = scaleY * self.scale9Size_[2]/size.height</span>
+<span class="gd">-            v:setScaleX(scaleX)</span>
+<span class="gd">-            v:setScaleY(scaleY)</span>
+<span class="gi">+    for state, renderers in pairs(self.sprite_) do</span>
+<span class="gi">+        for i, v in ipairs(renderers) do</span>
+<span class="gi">+            if self.scale9_ then</span>
+<span class="gi">+                v:setContentSize(cc.size(self.scale9Size_[1], self.scale9Size_[2]))</span>
+<span class="gi">+            else</span>
+<span class="gi">+                local size = v:getContentSize()</span>
+<span class="gi">+                local scaleX = v:getScaleX()</span>
+<span class="gi">+                local scaleY = v:getScaleY()</span>
+<span class="gi">+                scaleX = scaleX * self.scale9Size_[1]/size.width</span>
+<span class="gi">+                scaleY = scaleY * self.scale9Size_[2]/size.height</span>
+<span class="gi">+                v:setScaleX(scaleX)</span>
+<span class="gi">+                v:setScaleY(scaleY)</span>
+<span class="gi">+            end</span>
+<span class="w"> </span>        end
+<span class="w"> </span>    end
+<span class="w"> </span>    return self
+<span class="gu">@@ -422,7 +430,7 @@</span>
+<span class="w"> </span>function UIButton:onChangeState_(event)
+<span class="w"> </span>    if self:isRunning() then
+<span class="w"> </span>        self:updateButtonImage_()
+<span class="gd">-        self:updateButtonLable_()</span>
+<span class="gi">+        self:updateButtonLabel_()</span>
+<span class="w"> </span>    end
+<span class="w"> </span>end
+
+<span class="gu">@@ -430,81 +438,105 @@</span>
+<span class="w"> </span>    printError("UIButton:onTouch_() - must override in inherited class")
+<span class="w"> </span>end
+
+<span class="gd">-function UIButton:updateButtonImage_()</span>
+<span class="gd">-    local state = self.fsm_:getState()</span>
+<span class="gd">-    local image = self.images_[state]</span>
+<span class="gi">+--[[</span>
+<span class="gi">+]]</span>
+<span class="gi">+function UIButton:updateButtonImageAlignment_()</span>
+<span class="gi">+    for state, renderers in pairs(self.sprite_) do</span>
+<span class="gi">+        for i, v in ipairs(renderers) do</span>
+<span class="gi">+            v:setAnchorPoint(self:getAnchorPoint())</span>
+<span class="gi">+            v:setPosition(0, 0)</span>
+<span class="gi">+        end</span>
+<span class="gi">+    end</span>
+<span class="gi">+end</span>
+
+<span class="gi">+--[[--</span>
+<span class="gi">+Init the images of the specified state, and each of them is guaranteed to be added once.</span>
+<span class="gi">+]]</span>
+<span class="gi">+function UIButton:initButtonImage_(state, image)</span>
+<span class="w"> </span>    if not image then
+<span class="w"> </span>        for _, s in pairs(self:getDefaultState_()) do
+<span class="w"> </span>            image = self.images_[s]
+<span class="w"> </span>            if image then break end
+<span class="w"> </span>        end
+<span class="w"> </span>    end
+<span class="gi">+</span>
+<span class="gi">+    local function initRenderer(renderers, i, image, isNewImage)</span>
+<span class="gi">+        if not isNewImage then</span>
+<span class="gi">+            return</span>
+<span class="gi">+        end</span>
+<span class="gi">+</span>
+<span class="gi">+        if self.scale9_ then</span>
+<span class="gi">+            renderers[i] = display.newScale9Sprite(image, 0, 0, self.scale9Size_, self.capInsets_)</span>
+<span class="gi">+            if not self.scale9Size_ then</span>
+<span class="gi">+                local size = renderers[i]:getContentSize()</span>
+<span class="gi">+                self.scale9Size_ = {size.width, size.height}</span>
+<span class="gi">+            else</span>
+<span class="gi">+                renderers[i]:setContentSize(cc.size(self.scale9Size_[1], self.scale9Size_[2]))</span>
+<span class="gi">+            end</span>
+<span class="gi">+        else</span>
+<span class="gi">+            renderers[i] = display.newSprite(image)</span>
+<span class="gi">+        end</span>
+<span class="gi">+</span>
+<span class="gi">+        if renderers[i].setFlippedX then</span>
+<span class="gi">+            if self.flipX_ then</span>
+<span class="gi">+                renderers[i]:setFlippedX(self.flipX_ or false)</span>
+<span class="gi">+            end</span>
+<span class="gi">+            if self.flipY_ then</span>
+<span class="gi">+                renderers[i]:setFlippedY(self.flipY_ or false)</span>
+<span class="gi">+            end</span>
+<span class="gi">+        end</span>
+<span class="gi">+</span>
+<span class="gi">+        self:addChild(renderers[i], UIButton.IMAGE_ZORDER)</span>
+<span class="gi">+        renderers[i]:setVisible(state == self.fsm_:getState())</span>
+<span class="gi">+    end</span>
+<span class="gi">+</span>
+<span class="w"> </span>    if image then
+<span class="gd">-        if self.currentImage_ ~= image then</span>
+<span class="gd">-            for i,v in ipairs(self.sprite_) do</span>
+<span class="gi">+        if not self.sprite_[state] then</span>
+<span class="gi">+            self.sprite_[state] = {}</span>
+<span class="gi">+        end</span>
+<span class="gi">+</span>
+<span class="gi">+        local isNewImage = (self.images_[state] ~= image)</span>
+<span class="gi">+</span>
+<span class="gi">+        if isNewImage then</span>
+<span class="gi">+            for i, v in ipairs(self.sprite_[state]) do</span>
+<span class="w"> </span>                v:removeFromParent(true)
+<span class="w"> </span>            end
+<span class="gd">-            self.sprite_ = {}</span>
+<span class="gd">-            self.currentImage_ = image</span>
+<span class="gi">+            self.sprite_[state] = {}</span>
+<span class="gi">+        end</span>
+
+<span class="gd">-            if "table" == type(image) then</span>
+<span class="gd">-                for i,v in ipairs(image) do</span>
+<span class="gd">-                    if self.scale9_ then</span>
+<span class="gd">-                        self.sprite_[i] = display.newScale9Sprite(v)</span>
+<span class="gd">-                        if not self.scale9Size_ then</span>
+<span class="gd">-                            local size = self.sprite_[i]:getContentSize()</span>
+<span class="gd">-                            self.scale9Size_ = {size.width, size.height}</span>
+<span class="gd">-                        else</span>
+<span class="gd">-                            self.sprite_[i]:setContentSize(cc.size(self.scale9Size_[1], self.scale9Size_[2]))</span>
+<span class="gd">-                        end</span>
+<span class="gd">-                    else</span>
+<span class="gd">-                        self.sprite_[i] = display.newSprite(v)</span>
+<span class="gd">-                    end</span>
+<span class="gd">-                    self:addChild(self.sprite_[i], UIButton.IMAGE_ZORDER)</span>
+<span class="gd">-                    if self.sprite_[i].setFlippedX then</span>
+<span class="gd">-                        if self.flipX_ then</span>
+<span class="gd">-                            self.sprite_[i]:setFlippedX(self.flipX_ or false)</span>
+<span class="gd">-                        end</span>
+<span class="gd">-                        if self.flipY_ then</span>
+<span class="gd">-                            self.sprite_[i]:setFlippedY(self.flipY_ or false)</span>
+<span class="gd">-                        end</span>
+<span class="gd">-                    end</span>
+<span class="gd">-                end</span>
+<span class="gd">-            else</span>
+<span class="gd">-                if self.scale9_ then</span>
+<span class="gd">-                    self.sprite_[1] = display.newScale9Sprite(image)</span>
+<span class="gd">-                    if not self.scale9Size_ then</span>
+<span class="gd">-                        local size = self.sprite_[1]:getContentSize()</span>
+<span class="gd">-                        self.scale9Size_ = {size.width, size.height}</span>
+<span class="gd">-                    else</span>
+<span class="gd">-                        self.sprite_[1]:setContentSize(cc.size(self.scale9Size_[1], self.scale9Size_[2]))</span>
+<span class="gd">-                    end</span>
+<span class="gd">-                else</span>
+<span class="gd">-                    self.sprite_[1] = display.newSprite(image)</span>
+<span class="gd">-                end</span>
+<span class="gd">-                if self.sprite_[1].setFlippedX then</span>
+<span class="gd">-                    if self.flipX_ then</span>
+<span class="gd">-                        self.sprite_[1]:setFlippedX(self.flipX_ or false)</span>
+<span class="gd">-                    end</span>
+<span class="gd">-                    if self.flipY_ then</span>
+<span class="gd">-                        self.sprite_[1]:setFlippedY(self.flipY_ or false)</span>
+<span class="gd">-                    end</span>
+<span class="gd">-                end</span>
+<span class="gd">-                self:addChild(self.sprite_[1], UIButton.IMAGE_ZORDER)</span>
+<span class="gi">+        if "table" == type(image) then</span>
+<span class="gi">+            for i, v in ipairs(image) do</span>
+<span class="gi">+                initRenderer(self.sprite_[state], i, v, isNewImage)</span>
+<span class="w"> </span>            end
+<span class="gi">+        else</span>
+<span class="gi">+            initRenderer(self.sprite_[state], 1, image, isNewImage)</span>
+<span class="w"> </span>        end
+
+<span class="gd">-        for i,v in ipairs(self.sprite_) do</span>
+<span class="gd">-            v:setAnchorPoint(self:getAnchorPoint())</span>
+<span class="gd">-            v:setPosition(0, 0)</span>
+<span class="gd">-        end</span>
+<span class="gi">+        self.images_[state] = image</span>
+<span class="gi">+</span>
+<span class="gi">+        self:updateButtonImageAlignment_()</span>
+<span class="w"> </span>    elseif not self.labels_ then
+<span class="gd">-        printError("UIButton:updateButtonImage_() - not set image for state %s", state)</span>
+<span class="gi">+        printError("UIButton:initButtonImage_() - not set image for state %s", state)</span>
+<span class="gi">+    end</span>
+<span class="gi">+end</span>
+<span class="gi">+</span>
+<span class="gi">+--[[--</span>
+<span class="gi">+NOTE:</span>
+<span class="gi">+The original updateButtonImage_ function in quickx will only add the images of the current state.</span>
+<span class="gi">+When some SpriteFrame of another state is released, it will not be displayed.</span>
+<span class="gi">+Solution:</span>
+<span class="gi">+Add all the images of all the states and use setVisible instead.</span>
+<span class="gi">+]]</span>
+<span class="gi">+function UIButton:updateButtonImage_()</span>
+<span class="gi">+    self:updateButtonImageAlignment_()</span>
+<span class="gi">+    for state, renderers in pairs(self.sprite_) do</span>
+<span class="gi">+        for i, v in ipairs(renderers) do</span>
+<span class="gi">+            v:setVisible(state == self.fsm_:getState())</span>
+<span class="gi">+        end</span>
+<span class="w"> </span>    end
+<span class="w"> </span>end
+
+<span class="gd">-function UIButton:updateButtonLable_()</span>
+<span class="gi">+function UIButton:updateButtonLabel_()</span>
+<span class="w"> </span>    if not self.labels_ then return end
+<span class="w"> </span>    local state = self.fsm_:getState()
+<span class="w"> </span>    local label = self.labels_[state]
+<span class="gu">@@ -517,9 +549,11 @@</span>
+<span class="w"> </span>    end
+
+<span class="w"> </span>    local ox, oy = self.labelOffset_[1], self.labelOffset_[2]
+<span class="gd">-    if self.sprite_[1] then</span>
+<span class="gi">+    local defaultState = self:getDefaultState_()[1]</span>
+<span class="gi">+    local sprite = (self.sprite_[defaultState] or {})[1]</span>
+<span class="gi">+    if sprite then</span>
+<span class="w"> </span>        local ap = self:getAnchorPoint()
+<span class="gd">-        local spriteSize = self.sprite_[1]:getContentSize()</span>
+<span class="gi">+        local spriteSize = sprite:getContentSize()</span>
+<span class="w"> </span>        ox = ox + spriteSize.width * (0.5 - ap.x)
+<span class="w"> </span>        oy = oy + spriteSize.height * (0.5 - ap.y)
+<span class="w"> </span>    end
+<span class="gu">@@ -535,8 +569,9 @@</span>
+<span class="w"> </span>end
+
+<span class="w"> </span>function UIButton:checkTouchInSprite_(x, y)
+<span class="gi">+    local sprite = (self.sprite_[self:getDefaultState_()] or {})[1]</span>
+<span class="w"> </span>    if self.touchInSpriteOnly_ then
+<span class="gd">-        return self.sprite_[1] and self.sprite_[1]:getCascadeBoundingBox():containsPoint(cc.p(x, y))</span>
+<span class="gi">+        return sprite and sprite:getCascadeBoundingBox():containsPoint(cc.p(x, y))</span>
+<span class="w"> </span>    else
+<span class="w"> </span>        return self:getCascadeBoundingBox():containsPoint(cc.p(x, y))
+<span class="w"> </span>    end
+</code></pre></div>
+<p><a href="https://yszheda.github.io/blog/samples/UIPushButton.lua.patch"><code>UIPushButton.lua.patch</code></a></p>
+<div class="highlight"><pre><span></span><code><span class="gd">--- UIPushButton.lua    2015-07-14 11:11:46.000000000 +0800</span>
+<span class="gi">+++ UIPushButton.lua-new    2015-07-14 11:10:11.000000000 +0800</span>
+<span class="gu">@@ -78,16 +78,6 @@</span>
+<span class="w"> </span>        or state == UIPushButton.DISABLED,
+<span class="w"> </span>        string.format("UIPushButton:setButtonImage() - invalid state %s", tostring(state)))
+<span class="w"> </span>    UIPushButton.super.setButtonImage(self, state, image, ignoreEmpty)
+<span class="gd">-</span>
+<span class="gd">-    if state == UIPushButton.NORMAL then</span>
+<span class="gd">-        if not self.images_[UIPushButton.PRESSED] then</span>
+<span class="gd">-            self.images_[UIPushButton.PRESSED] = image</span>
+<span class="gd">-        end</span>
+<span class="gd">-        if not self.images_[UIPushButton.DISABLED] then</span>
+<span class="gd">-            self.images_[UIPushButton.DISABLED] = image</span>
+<span class="gd">-        end</span>
+<span class="gd">-    end</span>
+<span class="gd">-</span>
+<span class="w"> </span>    return self
+<span class="w"> </span>end
+</code></pre></div>
+<p><a href="https://yszheda.github.io/blog/samples/UICheckBoxButton.lua.patch"><code>UICheckBoxButton.lua.patch</code></a></p>
+<div class="highlight"><pre><span></span><code><span class="gd">--- UICheckBoxButton.lua    2015-07-14 11:14:26.000000000 +0800</span>
+<span class="gi">+++ UICheckBoxButton.lua-new    2015-07-14 11:13:58.000000000 +0800</span>
+<span class="gu">@@ -97,22 +97,6 @@</span>
+<span class="w"> </span>        or state == UICheckBoxButton.ON_DISABLED,
+<span class="w"> </span>        string.format("UICheckBoxButton:setButtonImage() - invalid state %s", tostring(state)))
+<span class="w"> </span>    UICheckBoxButton.super.setButtonImage(self, state, image, ignoreEmpty)
+<span class="gd">-    if state == UICheckBoxButton.OFF then</span>
+<span class="gd">-        if not self.images_[UICheckBoxButton.OFF_PRESSED] then</span>
+<span class="gd">-            self.images_[UICheckBoxButton.OFF_PRESSED] = image</span>
+<span class="gd">-        end</span>
+<span class="gd">-        if not self.images_[UICheckBoxButton.OFF_DISABLED] then</span>
+<span class="gd">-            self.images_[UICheckBoxButton.OFF_DISABLED] = image</span>
+<span class="gd">-        end</span>
+<span class="gd">-    elseif state == UICheckBoxButton.ON then</span>
+<span class="gd">-        if not self.images_[UICheckBoxButton.ON_PRESSED] then</span>
+<span class="gd">-            self.images_[UICheckBoxButton.ON_PRESSED] = image</span>
+<span class="gd">-        end</span>
+<span class="gd">-        if not self.images_[UICheckBoxButton.ON_DISABLED] then</span>
+<span class="gd">-            self.images_[UICheckBoxButton.ON_DISABLED] = image</span>
+<span class="gd">-        end</span>
+<span class="gd">-    end</span>
+<span class="gd">-</span>
+<span class="w"> </span>    return self
+<span class="w"> </span>end
+</code></pre></div>
 <p>完整的代码请猛戳：
-<a href="https://github.com/yszheda/quickx-extensions">yszheda/quickx-extensions</a></p>
-    <footer>
-      <p>Published: <time datetime="2015-07-06T20:20:00+08:00">
-        Mon 06 July 2015
-      </time></p>
-        <address>
-          By             <a href="../../../author/galoisplusplus.html">Galoisplusplus</a>
-        </address>
-        <p>
-          Category: <a href="../../../category/tech.html">tech</a>
-        </p>
-        <p>
-          Tags:
-            <a href="../../../tag/cocos2d-x.html">cocos2d-x</a>
-            <a href="../../../tag/cs.html">CS</a>
-            <a href="../../../tag/tech.html">tech</a>
-            <a href="../../../tag/quick.html">quick</a>
-            <a href="../../../tag/quickx.html">quickx</a>
-            <a href="../../../tag/quick-cocos2d-x.html">quick-cocos2d-x</a>
-            <a href="../../../tag/cocos.html">cocos</a>
-            <a href="../../../tag/cocos2d.html">cocos2d</a>
-            <a href="../../../tag/button.html">button</a>
-            <a href="../../../tag/widget.html">widget</a>
-            <a href="../../../tag/an-niu.html">按钮</a>
-            <a href="../../../tag/ui.html">UI</a>
-            <a href="../../../tag/you-xi-kai-fa.html">游戏开发</a>
-            <a href="../../../tag/shou-you-kai-fa.html">手游开发</a>
-            <a href="../../../tag/mobile-game.html">mobile game</a>
-            <a href="../../../tag/game-devolopment.html">game devolopment</a>
-        </p>
-    </footer>
-  </article>
-</body>
-</html>
+<a href="https://github.com/yszheda/quickx-extensions">yszheda/quickx-extensions</a></p></div>
+<a class="tag" href="https://yszheda.github.io/blog/tag/cocos2d-x.html"># cocos2d-x</a><a class="tag" href="https://yszheda.github.io/blog/tag/cs.html"># CS</a><a class="tag" href="https://yszheda.github.io/blog/tag/tech.html"># tech</a><a class="tag" href="https://yszheda.github.io/blog/tag/quick.html"># quick</a><a class="tag" href="https://yszheda.github.io/blog/tag/quickx.html"># quickx</a><a class="tag" href="https://yszheda.github.io/blog/tag/quick-cocos2d-x.html"># quick-cocos2d-x</a><a class="tag" href="https://yszheda.github.io/blog/tag/cocos.html"># cocos</a><a class="tag" href="https://yszheda.github.io/blog/tag/cocos2d.html"># cocos2d</a><a class="tag" href="https://yszheda.github.io/blog/tag/button.html"># button</a><a class="tag" href="https://yszheda.github.io/blog/tag/widget.html"># widget</a><a class="tag" href="https://yszheda.github.io/blog/tag/an-niu.html"># 按钮</a><a class="tag" href="https://yszheda.github.io/blog/tag/ui.html"># UI</a><a class="tag" href="https://yszheda.github.io/blog/tag/you-xi-kai-fa.html"># 游戏开发</a><a class="tag" href="https://yszheda.github.io/blog/tag/shou-you-kai-fa.html"># 手游开发</a><a class="tag" href="https://yszheda.github.io/blog/tag/mobile-game.html"># mobile game</a><a class="tag" href="https://yszheda.github.io/blog/tag/game-devolopment.html"># game devolopment</a><section class="discussion" aria-label="文章评论">
+<h2>评论</h2>
+<button type="button" aria-controls="disqus_thread">加载 Disqus 评论</button>
+<div id="disqus_thread" data-forum="galoisplusplus-blog"
+     data-url="https://yszheda.github.io/blog/2015/07/06/20150706-patch-for-quickx-button.html"
+     data-id="20150706-patch-for-quickx-button">
+<noscript>请启用 JavaScript 后加载评论。</noscript>
+</div>
+<script>
+const thread = document.getElementById('disqus_thread');
+const trigger = thread.previousElementSibling;
+window.disqus_config = function () {
+  this.page.url = thread.dataset.url;
+  this.page.identifier = thread.dataset.id;
+  this.page.title = document.querySelector('.post > h1').textContent;
+};
+trigger.addEventListener('click', () => {
+  trigger.disabled = true;
+  trigger.textContent = '正在加载…';
+  const script = document.createElement('script');
+  script.src = 'https://' + thread.dataset.forum + '.disqus.com/embed.js';
+  script.onload = () => { trigger.hidden = true; };
+  script.onerror = () => {
+    trigger.disabled = false;
+    trigger.textContent = '加载失败，点击重试';
+    script.remove();
+  };
+  document.head.appendChild(script);
+});
+</script>
+</section>
+</article>
+</main>
+<footer><span>© GaloisPlusPlus</span><a href="#top">回到顶部 ↑</a></footer>
+</body></html>

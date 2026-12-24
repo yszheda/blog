@@ -1,126 +1,78 @@
-<!DOCTYPE html>
-<html lang="zh">
+<!doctype html>
+<html lang="zh-CN">
 <head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <title>Galoisplusplus - git-svn Tips</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="../../../theme/css/animate.css">
-    <link rel="stylesheet" href="../../../theme/css/icomoon.css">
-    <link rel="stylesheet" href="../../../theme/css/bootstrap.css">
-    <link rel="stylesheet" href="../../../theme/css/style.css">
-    <link rel="stylesheet" href="../../../theme/css/custom.css">
-  
-
-
-    <meta name="description" content="git-svn Tips" />
-
-    <meta name="tags" content="Linux" />
-    <meta name="tags" content="CS" />
-    <meta name="tags" content="tech" />
-    <meta name="tags" content="git" />
-    <meta name="tags" content="svn" />
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>git-svn Tips · GaloisPlusPlus</title>
+<link rel="icon" type="image/svg+xml" href="https://yszheda.github.io/blog/theme/mark.svg">
+<link rel="stylesheet" href="https://yszheda.github.io/blog/theme/folio.css">
+<link rel="stylesheet" href="https://yszheda.github.io/blog/theme/highlight.css">
 </head>
 <body>
-  <article>
-    <header>
-      <h2>
-        <a href="../../../2014/07/25/20140725-git-svn-tips.html" rel="bookmark"
-           title="Permalink to git-svn Tips">git-svn Tips</a></h2>
-      
-    </header>
-    <ul>
+<header class="compact">
+<a class="brand" href="https://yszheda.github.io/blog/index.html">
+<img src="https://yszheda.github.io/blog/theme/mark.svg" alt="" width="90" height="104">
+<span>Galois<span>PlusPlus</span></span>
+</a>
+<nav aria-label="主导航">
+<a href="https://yszheda.github.io/blog/index.html" >首页</a>
+<a href="https://yszheda.github.io/blog/category/tech.html" aria-current="page">技术</a>
+<a href="https://yszheda.github.io/blog/category/music.html" >音乐</a>
+<a href="https://yszheda.github.io/blog/category/reading.html" >阅读</a>
+<a href="https://yszheda.github.io/blog/archives.html" >归档</a>
+<a class="github" href="https://github.com/yszheda">GitHub ↗</a>
+</nav>
+</header>
+<main><article class="post">
+<div class="meta"><time>2014.07.25</time><a href="https://yszheda.github.io/blog/category/tech.html">技术</a></div>
+<h1>git-svn Tips</h1>
+<div class="prose"><ul>
 <li>用<code>git</code> clone远端svn仓库（repo）：</li>
 </ul>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>$<span class="w"> </span>git<span class="w"> </span>svn<span class="w"> </span>clone<span class="w"> </span>http://svn.example.com/project<span class="w"> </span><span class="o">[</span>-T<span class="w"> </span>trunk<span class="o">]</span><span class="w"> </span><span class="o">[</span>-b<span class="w"> </span>branches<span class="o">]</span><span class="w"> </span><span class="o">[</span>-t<span class="w"> </span>tags<span class="o">]</span>
-</code></pre></div></td></tr></table></div>
-
+<div class="highlight"><pre><span></span><code>$<span class="w"> </span>git<span class="w"> </span>svn<span class="w"> </span>clone<span class="w"> </span>http://svn.example.com/project<span class="w"> </span><span class="o">[</span>-T<span class="w"> </span>trunk<span class="o">]</span><span class="w"> </span><span class="o">[</span>-b<span class="w"> </span>branches<span class="o">]</span><span class="w"> </span><span class="o">[</span>-t<span class="w"> </span>tags<span class="o">]</span>
+</code></pre></div>
 <ul>
 <li>用<code>git-svn</code>从远端svn仓库拉取提交（commit）到本地：</li>
 </ul>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>$<span class="w"> </span>git<span class="w"> </span>svn<span class="w"> </span>rebase
-</code></pre></div></td></tr></table></div>
-
+<div class="highlight"><pre><span></span><code>$<span class="w"> </span>git<span class="w"> </span>svn<span class="w"> </span>rebase
+</code></pre></div>
 <ul>
 <li>用<code>git-svn</code>把本地推送到远端svn仓库：</li>
 </ul>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>$<span class="w"> </span>git<span class="w"> </span>svn<span class="w"> </span>dcommit
-</code></pre></div></td></tr></table></div>
-
+<div class="highlight"><pre><span></span><code>$<span class="w"> </span>git<span class="w"> </span>svn<span class="w"> </span>dcommit
+</code></pre></div>
 <ul>
 <li>用<code>git-svn</code>checkout远端svn仓库的另一条svn支线（branch）到本地git支线：</li>
 </ul>
 <p>假设我们要checkout的支线叫"another-branch"，首先在<code>.git/config</code>添加：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">[svn-remote &quot;another-branch&quot;]</span>
+<div class="highlight"><pre><span></span><code><span class="k">[svn-remote "another-branch"]</span>
 <span class="w">    </span><span class="na">url</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">http://svn.example.com/project/branches/another-branch</span>
 <span class="w">    </span><span class="na">fetch</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">:refs/remotes/another-branch</span>
-</code></pre></div></td></tr></table></div>
-
+</code></pre></div>
 <p>然后在命令行里执行：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal">1</span>
-<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>$<span class="w"> </span>git<span class="w"> </span>svn<span class="w"> </span>fetch<span class="w"> </span>another-branch
+<div class="highlight"><pre><span></span><code>$<span class="w"> </span>git<span class="w"> </span>svn<span class="w"> </span>fetch<span class="w"> </span>another-branch
 $<span class="w"> </span>git<span class="w"> </span>checkout<span class="w"> </span>-b<span class="w"> </span>another-branch<span class="w"> </span>remotes/another-branch
-</code></pre></div></td></tr></table></div>
-
+</code></pre></div>
 <ul>
 <li>使用<code>git-svn</code>来获取svn仓库的所有svn支线的改动：</li>
 </ul>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>$<span class="w"> </span>git<span class="w"> </span>svn<span class="w"> </span>fetch<span class="w"> </span>--fetch-all
-</code></pre></div></td></tr></table></div>
-
+<div class="highlight"><pre><span></span><code>$<span class="w"> </span>git<span class="w"> </span>svn<span class="w"> </span>fetch<span class="w"> </span>--fetch-all
+</code></pre></div>
 <ul>
 <li>用<code>git-svn</code>某条svn支线复制提交到另一条svn支线：</li>
 </ul>
 <p>我一开始想复杂了，写了下面的脚本，先在原来的支线上生成某一提交的patch，然后到另一支线打上该patch：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span>
-<span class="normal">14</span>
-<span class="normal">15</span>
-<span class="normal">16</span>
-<span class="normal">17</span>
-<span class="normal">18</span>
-<span class="normal">19</span>
-<span class="normal">20</span>
-<span class="normal">21</span>
-<span class="normal">22</span>
-<span class="normal">23</span>
-<span class="normal">24</span>
-<span class="normal">25</span>
-<span class="normal">26</span>
-<span class="normal">27</span>
-<span class="normal">28</span>
-<span class="normal">29</span>
-<span class="normal">30</span>
-<span class="normal">31</span>
-<span class="normal">32</span>
-<span class="normal">33</span>
-<span class="normal">34</span>
-<span class="normal">35</span>
-<span class="normal">36</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="ch">#!/bin/bash</span>
-<span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span><span class="nv">$1</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">&quot;-h&quot;</span><span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
-<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;Usage: &quot;</span>
-<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;</span><span class="k">$(</span>basename<span class="w"> </span><span class="nv">$0</span><span class="k">)</span><span class="s2"> &lt;git commit SHA1&gt;&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="ch">#!/bin/bash</span>
+<span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span><span class="nv">$1</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">"-h"</span><span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Usage: "</span>
+<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="k">$(</span>basename<span class="w"> </span><span class="nv">$0</span><span class="k">)</span><span class="s2"> &lt;git commit SHA1&gt;"</span>
 <span class="w">    </span><span class="nb">exit</span><span class="w"> </span><span class="m">0</span>
 <span class="k">fi</span>
 
 <span class="nv">SHA1</span><span class="o">=</span><span class="nv">$1</span>
 
-<span class="nv">REPO_DIR</span><span class="o">=</span><span class="s2">&quot;&quot;</span>
-<span class="nv">PATCH_DIR</span><span class="o">=</span><span class="s2">&quot;&quot;</span>
+<span class="nv">REPO_DIR</span><span class="o">=</span><span class="s2">""</span>
+<span class="nv">PATCH_DIR</span><span class="o">=</span><span class="s2">""</span>
 
 <span class="nv">SOURCE_BRANCH</span><span class="o">=</span>master
 <span class="nv">DEST_BRANCH</span><span class="o">=</span>dev
@@ -146,40 +98,51 @@ git<span class="w"> </span>svn<span class="w"> </span>dcommit
 
 git<span class="w"> </span>checkout<span class="w"> </span><span class="si">${</span><span class="nv">SOURCE_BRANCH</span><span class="si">}</span>
 git<span class="w"> </span>stash<span class="w"> </span>pop
-</code></pre></div></td></tr></table></div>
-
+</code></pre></div>
 <p>后来发现<code>git-svn</code>checkout的svn支线其实和git支线没什么两样，用<code>git cherry-pick</code>就可以了。</p>
 <ul>
 <li>将远端svn仓库的忽略文件列表加到git设置：</li>
 </ul>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>$<span class="w"> </span>git<span class="w"> </span>svn<span class="w"> </span>show-ignore<span class="w"> </span>&gt;&gt;<span class="w"> </span>.git/info/exclude
-</code></pre></div></td></tr></table></div>
-
+<div class="highlight"><pre><span></span><code>$<span class="w"> </span>git<span class="w"> </span>svn<span class="w"> </span>show-ignore<span class="w"> </span>&gt;&gt;<span class="w"> </span>.git/info/exclude
+</code></pre></div>
 <h1 id="references">References</h1>
 <p><a href="https://blog.tfd.co.uk/2008/11/21/adding-a-branch-to-git/">Adding a Branch to Git</a></p>
 <p><a href="https://coderwall.com/p/vfop7g/add-an-svn-remote-to-your-git-repo">Add an SVN remote to your Git repo</a></p>
 <p><a href="http://stackoverflow.com/questions/746151/add-svn-repo-to-existing-git-repo">Add svn repo to existing git repo?</a></p>
 <p><a href="http://stackoverflow.com/questions/3239759/checkout-remote-branch-using-git-svn">Checkout remote branch using git svn</a></p>
-<p><a href="http://ivanz.com/2009/01/15/selective-import-of-svn-branches-into-a-gitgit-svn-repository/">Selective import of SVN branches into a git/git-svn repository</a></p>
-    <footer>
-      <p>Published: <time datetime="2014-07-25T11:22:00+08:00">
-        Fri 25 July 2014
-      </time></p>
-        <address>
-          By             <a href="../../../author/galoisplusplus.html">Galoisplusplus</a>
-        </address>
-        <p>
-          Category: <a href="../../../category/tech.html">tech</a>
-        </p>
-        <p>
-          Tags:
-            <a href="../../../tag/linux.html">Linux</a>
-            <a href="../../../tag/cs.html">CS</a>
-            <a href="../../../tag/tech.html">tech</a>
-            <a href="../../../tag/git.html">git</a>
-            <a href="../../../tag/svn.html">svn</a>
-        </p>
-    </footer>
-  </article>
-</body>
-</html>
+<p><a href="http://ivanz.com/2009/01/15/selective-import-of-svn-branches-into-a-gitgit-svn-repository/">Selective import of SVN branches into a git/git-svn repository</a></p></div>
+<a class="tag" href="https://yszheda.github.io/blog/tag/linux.html"># Linux</a><a class="tag" href="https://yszheda.github.io/blog/tag/cs.html"># CS</a><a class="tag" href="https://yszheda.github.io/blog/tag/tech.html"># tech</a><a class="tag" href="https://yszheda.github.io/blog/tag/git.html"># git</a><a class="tag" href="https://yszheda.github.io/blog/tag/svn.html"># svn</a><section class="discussion" aria-label="文章评论">
+<h2>评论</h2>
+<button type="button" aria-controls="disqus_thread">加载 Disqus 评论</button>
+<div id="disqus_thread" data-forum="galoisplusplus-blog"
+     data-url="https://yszheda.github.io/blog/2014/07/25/20140725-git-svn-tips.html"
+     data-id="20140725-git-svn-tips">
+<noscript>请启用 JavaScript 后加载评论。</noscript>
+</div>
+<script>
+const thread = document.getElementById('disqus_thread');
+const trigger = thread.previousElementSibling;
+window.disqus_config = function () {
+  this.page.url = thread.dataset.url;
+  this.page.identifier = thread.dataset.id;
+  this.page.title = document.querySelector('.post > h1').textContent;
+};
+trigger.addEventListener('click', () => {
+  trigger.disabled = true;
+  trigger.textContent = '正在加载…';
+  const script = document.createElement('script');
+  script.src = 'https://' + thread.dataset.forum + '.disqus.com/embed.js';
+  script.onload = () => { trigger.hidden = true; };
+  script.onerror = () => {
+    trigger.disabled = false;
+    trigger.textContent = '加载失败，点击重试';
+    script.remove();
+  };
+  document.head.appendChild(script);
+});
+</script>
+</section>
+</article>
+</main>
+<footer><span>© GaloisPlusPlus</span><a href="#top">回到顶部 ↑</a></footer>
+</body></html>

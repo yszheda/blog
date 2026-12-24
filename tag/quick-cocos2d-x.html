@@ -1,115 +1,80 @@
-<!DOCTYPE html>
-<html lang="zh">
+<!doctype html>
+<html lang="zh-CN">
 <head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <title>Galoisplusplus - quick-cocos2d-x tag</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="../theme/css/animate.css">
-    <link rel="stylesheet" href="../theme/css/icomoon.css">
-    <link rel="stylesheet" href="../theme/css/bootstrap.css">
-    <link rel="stylesheet" href="../theme/css/style.css">
-    <link rel="stylesheet" href="../theme/css/custom.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>quick-cocos2d-x · GaloisPlusPlus</title>
+<link rel="icon" type="image/svg+xml" href="https://yszheda.github.io/blog/theme/mark.svg">
+<link rel="stylesheet" href="https://yszheda.github.io/blog/theme/folio.css">
 </head>
 <body>
-    <h2>Articles tagged with quick-cocos2d-x</h2>
-
-
-        <article>
-            <header> <h2><a href="../2016/01/16/20160116-tips-in-cocos2d-x-game.html" rel="bookmark" title="Permalink to quick-cocos2d-x游戏的tips功能">quick-cocos2d-x游戏的tips功能</a></h2> </header>
-            <section><p>这次分享一个简单的小功能，在quick-cocos2d-x游戏中实现tips效果，以此作为<a href="http://galoisplusplus.coding.me/blog/2015/05/01/quickx-tips/">之前一篇博文</a>的后续。tips的行为很简单：点击某个<code>node</code>（我们不妨称它为<code>target_node</code>）触发，当点击区域在<code>target_node …</code></p></section>
-            <footer>
-                <p>Published: <time datetime="2016-01-16T23:23:00+08:00"> Sat 16 January 2016 </time></p>
-                <address>By
-                        <a href="../author/galoisplusplus.html">Galoisplusplus</a>
-                </address>
-            </footer>
-        </article>
-        <article>
-            <header> <h2><a href="../2015/12/19/20151219-spine-memory-leaks.html" rel="bookmark" title="Permalink to 记一次spine内存泄露排查">记一次spine内存泄露排查</a></h2> </header>
-            <section><p>最近用<code>Instruments</code>的<code>Leaks</code>工具排查我们cocos2d-x游戏的一些内存泄露问题，大部分属于之前我们<code>C++</code>代码的bug，还有几个是<code>lua</code>代码中<code>sqlite</code>使用不当造成的内存泄露（例如 …</p></section>
-            <footer>
-                <p>Published: <time datetime="2015-12-19T11:22:00+08:00"> Sat 19 December 2015 </time></p>
-                <address>By
-                        <a href="../author/galoisplusplus.html">Galoisplusplus</a>
-                </address>
-            </footer>
-        </article>
-        <article>
-            <header> <h2><a href="../2015/09/18/20150918-ui-workflow-for-cocos2d-x-project.html" rel="bookmark" title="Permalink to cocos2d-x前端开发UI流程">cocos2d-x前端开发UI流程</a></h2> </header>
-            <section><p>手游前端开发中有一项很基础的流程，就是把美术资源拼成程序能用的UI界面。由于cocos2d-x并没有一套成熟的工具链，我们最开始是由美术大大们出效果图 …</p></section>
-            <footer>
-                <p>Published: <time datetime="2015-09-18T23:22:00+08:00"> Fri 18 September 2015 </time></p>
-                <address>By
-                        <a href="../author/galoisplusplus.html">Galoisplusplus</a>
-                </address>
-            </footer>
-        </article>
-        <article>
-            <header> <h2><a href="../2015/07/20/20150720-profilers-for-cocos2d-x.html" rel="bookmark" title="Permalink to cocos2d-x游戏的性能检测">cocos2d-x游戏的性能检测</a></h2> </header>
-            <section><p>前段时间本渣负责了一些优化我们cocos2d-x游戏性能方面的工作，在这里做一点记录。</p>
-<!-- more -->
-
-<h1 id="opengl">OpenGL指标</h1>
-<p>在debug版的cocos2d-x游戏里，通常会在左下角显示三个指标（当然，是否显示这三个指 …</p></section>
-            <footer>
-                <p>Published: <time datetime="2015-07-20T11:22:00+08:00"> Mon 20 July 2015 </time></p>
-                <address>By
-                        <a href="../author/galoisplusplus.html">Galoisplusplus</a>
-                </address>
-            </footer>
-        </article>
-        <article>
-            <header> <h2><a href="../2015/07/06/20150706-patch-for-quickx-button.html" rel="bookmark" title="Permalink to quick-cocos2d-x按钮补丁">quick-cocos2d-x按钮补丁</a></h2> </header>
-            <section><p>最近在处理一个略奇怪的问题：app在某些情况下点按钮会消失后又重新出现，报bug的童鞋们把现象描述得有些扑朔迷离，因此本渣在排查问题时花了不少时间，在查了一些不相关的问题之后最后终于确 …</p></section>
-            <footer>
-                <p>Published: <time datetime="2015-07-06T20:20:00+08:00"> Mon 06 July 2015 </time></p>
-                <address>By
-                        <a href="../author/galoisplusplus.html">Galoisplusplus</a>
-                </address>
-            </footer>
-        </article>
-        <article>
-            <header> <h2><a href="../2015/02/01/20150201-label-typewriting-effect.html" rel="bookmark" title="Permalink to cocos2d-x实现打字特效">cocos2d-x实现打字特效</a></h2> </header>
-            <section><p>这次分享一个在cocos2d-x中实现打字特效的小功能。</p>
-<p>首先，cocos2d-x中label默认是utf8编码，quickx提供了一个<code>string.utf8len</code>接口，这里再加一个截取子字符串的函数：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span>
-<span class="normal">14</span>
-<span class="normal">15</span>
-<span class="normal">16</span>
-<span class="normal">17</span>
-<span class="normal">18</span>
-<span class="normal">19 …</span></pre></div></td></tr></table></div></section>
-            <footer>
-                <p>Published: <time datetime="2015-02-01T02:36:00+08:00"> Sun 01 February 2015 </time></p>
-                <address>By
-                        <a href="../author/galoisplusplus.html">Galoisplusplus</a>
-                </address>
-            </footer>
-        </article>
-        <article>
-            <header> <h2><a href="../2015/01/04/20150104-quick-cocos2d-x-pitfalls.html" rel="bookmark" title="Permalink to quick-cocos2d-x踩坑记——问题与解决方案">quick-cocos2d-x踩坑记——问题与解决方案</a></h2> </header>
-            <section><p>本渣最近一个月来开始接触quick-cocos2d-x，用lua开发比c++要快些，但也因为quickx目前的一些坑——当然有些其实应该算是2dx引擎本身的坑——让本渣折腾了不少时间。在此做点记录 …</p></section>
-            <footer>
-                <p>Published: <time datetime="2015-01-04T02:00:00+08:00"> Sun 04 January 2015 </time></p>
-                <address>By
-                        <a href="../author/galoisplusplus.html">Galoisplusplus</a>
-                </address>
-            </footer>
-        </article>
-
-
-</body>
-</html>
+<header class="compact">
+<a class="brand" href="https://yszheda.github.io/blog/index.html">
+<img src="https://yszheda.github.io/blog/theme/mark.svg" alt="" width="90" height="104">
+<span>Galois<span>PlusPlus</span></span>
+</a>
+<nav aria-label="主导航">
+<a href="https://yszheda.github.io/blog/index.html" >首页</a>
+<a href="https://yszheda.github.io/blog/category/tech.html" >技术</a>
+<a href="https://yszheda.github.io/blog/category/music.html" >音乐</a>
+<a href="https://yszheda.github.io/blog/category/reading.html" >阅读</a>
+<a href="https://yszheda.github.io/blog/archives.html" >归档</a>
+<a class="github" href="https://github.com/yszheda">GitHub ↗</a>
+</nav>
+</header>
+<main><div class="section"><h1>quick-cocos2d-x</h1><span>7 篇文章</span></div>
+<article class="entry">
+<div class="meta"><time datetime="2016-01-16">2016.01.16</time><a href="https://yszheda.github.io/blog/category/tech.html">技术</a></div>
+<a class="story" href="https://yszheda.github.io/blog/2016/01/16/20160116-tips-in-cocos2d-x-game.html">
+<h2>quick-cocos2d-x游戏的tips功能</h2>
+<p>这次分享一个简单的小功能，在quick-cocos2d-x游戏中实现tips效果，以此作为之前一篇博文的后续。tips的行为很简单：点击某个node（我们不妨称它为target_node）触发，当点击区域在target_node范围时出现tips，否则隐藏tips（有些情况需要指定有效点击范围不在某些node中，我们把这些node称为exclude_n...</p>
+</a>
+</article>
+<article class="entry">
+<div class="meta"><time datetime="2015-12-19">2015.12.19</time><a href="https://yszheda.github.io/blog/category/tech.html">技术</a></div>
+<a class="story" href="https://yszheda.github.io/blog/2015/12/19/20151219-spine-memory-leaks.html">
+<h2>记一次spine内存泄露排查</h2>
+<p>最近用Instruments的Leaks工具排查我们cocos2d-x游戏的一些内存泄露问题，大部分属于之前我们C++代码的bug，还有几个是lua代码中sqlite使用不当造成的内存泄露（例如数据库连接没有close，prepare的stmt没有finalize），总的来说这些都不难改。而且由于我们主要用的是lua，lua有垃圾回收，所以Leaks显...</p>
+</a>
+</article>
+<article class="entry">
+<div class="meta"><time datetime="2015-09-18">2015.09.18</time><a href="https://yszheda.github.io/blog/category/tech.html">技术</a></div>
+<a class="story" href="https://yszheda.github.io/blog/2015/09/18/20150918-ui-workflow-for-cocos2d-x-project.html">
+<h2>cocos2d-x前端开发UI流程</h2>
+<p>手游前端开发中有一项很基础的流程，就是把美术资源拼成程序能用的UI界面。由于cocos2d-x并没有一套成熟的工具链，我们最开始是由美术大大们出效果图和切图资源，然后我们码农根据效果图，在C++代码中写设置位置、大小等界面逻辑。这种原始的人肉写界面代码的方法需要编译、链接、运行后才能看到最终的界面效果，如果效果不满意还需要重新来一遍，无疑大大降低了开发...</p>
+</a>
+</article>
+<article class="entry">
+<div class="meta"><time datetime="2015-07-20">2015.07.20</time><a href="https://yszheda.github.io/blog/category/tech.html">技术</a></div>
+<a class="story" href="https://yszheda.github.io/blog/2015/07/20/20150720-profilers-for-cocos2d-x.html">
+<h2>cocos2d-x游戏的性能检测</h2>
+<p>前段时间本渣负责了一些优化我们cocos2d-x游戏性能方面的工作，在这里做一点记录。</p>
+</a>
+</article>
+<article class="entry">
+<div class="meta"><time datetime="2015-07-06">2015.07.06</time><a href="https://yszheda.github.io/blog/category/tech.html">技术</a></div>
+<a class="story" href="https://yszheda.github.io/blog/2015/07/06/20150706-patch-for-quickx-button.html">
+<h2>quick-cocos2d-x按钮补丁</h2>
+<p>最近在处理一个略奇怪的问题：app在某些情况下点按钮会消失后又重新出现，报bug的童鞋们把现象描述得有些扑朔迷离，因此本渣在排查问题时花了不少时间，在查了一些不相关的问题之后最后终于确定了现象和原因（详情请参见本渣另一篇博文）。本渣也发现了quickx的按钮类UIButton在实现上存在的一些问题，与其不改动其内部实现去做个workaround，还不如...</p>
+</a>
+</article>
+<article class="entry">
+<div class="meta"><time datetime="2015-02-01">2015.02.01</time><a href="https://yszheda.github.io/blog/category/tech.html">技术</a></div>
+<a class="story" href="https://yszheda.github.io/blog/2015/02/01/20150201-label-typewriting-effect.html">
+<h2>cocos2d-x实现打字特效</h2>
+<p>这次分享一个在cocos2d-x中实现打字特效的小功能。</p>
+</a>
+</article>
+<article class="entry">
+<div class="meta"><time datetime="2015-01-04">2015.01.04</time><a href="https://yszheda.github.io/blog/category/tech.html">技术</a></div>
+<a class="story" href="https://yszheda.github.io/blog/2015/01/04/20150104-quick-cocos2d-x-pitfalls.html">
+<h2>quick-cocos2d-x踩坑记——问题与解决方案</h2>
+<p>本渣最近一个月来开始接触quick-cocos2d-x，用lua开发比c++要快些，但也因为quickx目前的一些坑——当然有些其实应该算是2dx引擎本身的坑——让本渣折腾了不少时间。在此做点记录，希望能让别人少走些弯路。本文将不时更新。</p>
+</a>
+</article>
+<div class="pager">
+<span>1 / 1</span>
+</div>
+</main>
+<footer><span>© GaloisPlusPlus</span><a href="#top">回到顶部 ↑</a></footer>
+</body></html>

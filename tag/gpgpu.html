@@ -1,52 +1,52 @@
-<!DOCTYPE html>
-<html lang="zh">
+<!doctype html>
+<html lang="zh-CN">
 <head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <title>Galoisplusplus - GPGPU tag</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="../theme/css/animate.css">
-    <link rel="stylesheet" href="../theme/css/icomoon.css">
-    <link rel="stylesheet" href="../theme/css/bootstrap.css">
-    <link rel="stylesheet" href="../theme/css/style.css">
-    <link rel="stylesheet" href="../theme/css/custom.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPGPU · GaloisPlusPlus</title>
+<link rel="icon" type="image/svg+xml" href="https://yszheda.github.io/blog/theme/mark.svg">
+<link rel="stylesheet" href="https://yszheda.github.io/blog/theme/folio.css">
 </head>
 <body>
-    <h2>Articles tagged with GPGPU</h2>
-
-
-        <article>
-            <header> <h2><a href="../2018/05/22/20180522-cudaErrorCudartUnloading.html" rel="bookmark" title="Permalink to cudaErrorCudartUnloading问题排查及建议方案">cudaErrorCudartUnloading问题排查及建议方案</a></h2> </header>
-            <section><p>最近一段时间一直在负责做我厂神经网络前向框架库的优化，前几天接了一个bug report，报错信息大体是这样的：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">Program</span><span class="w"> </span><span class="n">hit</span><span class="w"> </span><span class="n">cudaErrorCudartUnloading</span><span class="w"> </span><span class="p">(</span><span class="n">error …</span></code></pre></div></td></tr></table></div></section>
-            <footer>
-                <p>Published: <time datetime="2018-05-22T22:00:00+08:00"> Tue 22 May 2018 </time></p>
-                <address>By
-                        <a href="../author/galoisplusplus.html">Galoisplusplus</a>
-                </address>
-            </footer>
-        </article>
-        <article>
-            <header> <h2><a href="../2014/06/23/20140623-optimizing-special-matrix-multiplication-in-cuda.html" rel="bookmark" title="Permalink to 加速CUDA中的一类特殊矩阵乘法">加速CUDA中的一类特殊矩阵乘法</a></h2> </header>
-            <section><p>矩阵乘法是利用GPU加速一般运算的经典范例，在NVIDIA官方的<a href="http://docs.nvidia.com/cuda/cuda-c-programming-guide">CUDA C Programming Guide</a>和<a href="http://docs.nvidia.com/cuda/cuda-c-best-practices-guide">CUDA C Best Practices Guide</a>也都有示范代码来说明如何加速矩阵乘法。本渣这里要介绍的是如何加 …</p></section>
-            <footer>
-                <p>Published: <time datetime="2014-06-23T20:56:00+08:00"> Mon 23 June 2014 </time></p>
-                <address>By
-                        <a href="../author/galoisplusplus.html">Galoisplusplus</a>
-                </address>
-            </footer>
-        </article>
-        <article>
-            <header> <h2><a href="../2014/04/03/20140403-cuda-host-memory-models.html" rel="bookmark" title="Permalink to CUDA Host Memory Models">CUDA Host Memory Models</a></h2> </header>
-            <section><p>之前写CUDA程序时光顾着如何加速跑在device(GPU)端的kernel function了，没太关注host(CPU)端的代码，直到上个月发现了我某个CUDA程序中的坑——host端内存模型使用不当导致在CPU和GPU之间的数据传输消耗了大量时间，这种overhead甚至占到了总时间的70%以上，成为最主要的瓶颈（bottleneck）。在填完这 …</p></section>
-            <footer>
-                <p>Published: <time datetime="2014-04-03T09:11:00+08:00"> Thu 03 April 2014 </time></p>
-                <address>By
-                        <a href="../author/galoisplusplus.html">Galoisplusplus</a>
-                </address>
-            </footer>
-        </article>
-
-
-</body>
-</html>
+<header class="compact">
+<a class="brand" href="https://yszheda.github.io/blog/index.html">
+<img src="https://yszheda.github.io/blog/theme/mark.svg" alt="" width="90" height="104">
+<span>Galois<span>PlusPlus</span></span>
+</a>
+<nav aria-label="主导航">
+<a href="https://yszheda.github.io/blog/index.html" >首页</a>
+<a href="https://yszheda.github.io/blog/category/tech.html" >技术</a>
+<a href="https://yszheda.github.io/blog/category/music.html" >音乐</a>
+<a href="https://yszheda.github.io/blog/category/reading.html" >阅读</a>
+<a href="https://yszheda.github.io/blog/archives.html" >归档</a>
+<a class="github" href="https://github.com/yszheda">GitHub ↗</a>
+</nav>
+</header>
+<main><div class="section"><h1>GPGPU</h1><span>3 篇文章</span></div>
+<article class="entry">
+<div class="meta"><time datetime="2018-05-22">2018.05.22</time><a href="https://yszheda.github.io/blog/category/tech.html">技术</a></div>
+<a class="story" href="https://yszheda.github.io/blog/2018/05/22/20180522-cudaErrorCudartUnloading.html">
+<h2>cudaErrorCudartUnloading问题排查及建议方案</h2>
+<p>最近一段时间一直在负责做我厂神经网络前向框架库的优化，前几天接了一个bug report，报错信息大体是这样的：</p>
+</a>
+</article>
+<article class="entry">
+<div class="meta"><time datetime="2014-06-23">2014.06.23</time><a href="https://yszheda.github.io/blog/category/tech.html">技术</a></div>
+<a class="story" href="https://yszheda.github.io/blog/2014/06/23/20140623-optimizing-special-matrix-multiplication-in-cuda.html">
+<h2>加速CUDA中的一类特殊矩阵乘法</h2>
+<p>矩阵乘法是利用GPU加速一般运算的经典范例，在NVIDIA官方的CUDA C Programming Guide和CUDA C Best Practices Guide也都有示范代码来说明如何加速矩阵乘法。本渣这里要介绍的是如何加速矩阵乘法的一类特殊情况——大小悬殊的两个矩阵的乘法。</p>
+</a>
+</article>
+<article class="entry">
+<div class="meta"><time datetime="2014-04-03">2014.04.03</time><a href="https://yszheda.github.io/blog/category/tech.html">技术</a></div>
+<a class="story" href="https://yszheda.github.io/blog/2014/04/03/20140403-cuda-host-memory-models.html">
+<h2>CUDA Host Memory Models</h2>
+<p>之前写CUDA程序时光顾着如何加速跑在device(GPU)端的kernel function了，没太关注host(CPU)端的代码，直到上个月发现了我某个CUDA程序中的坑——host端内存模型使用不当导致在CPU和GPU之间的数据传输消耗了大量时间，这种overhead甚至占到了总时间的70%以上，成为最主要的瓶颈（bottleneck）。在填完这...</p>
+</a>
+</article>
+<div class="pager">
+<span>1 / 1</span>
+</div>
+</main>
+<footer><span>© GaloisPlusPlus</span><a href="#top">回到顶部 ↑</a></footer>
+</body></html>

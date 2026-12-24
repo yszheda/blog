@@ -1,150 +1,42 @@
-<!DOCTYPE html>
-<html lang="zh">
+<!doctype html>
+<html lang="zh-CN">
 <head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <title>Galoisplusplus - RNN(Recurrent Neural Networks)的有趣实验</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="../../../theme/css/animate.css">
-    <link rel="stylesheet" href="../../../theme/css/icomoon.css">
-    <link rel="stylesheet" href="../../../theme/css/bootstrap.css">
-    <link rel="stylesheet" href="../../../theme/css/style.css">
-    <link rel="stylesheet" href="../../../theme/css/custom.css">
-  
-
-
-    <meta name="description" content="Have Fun With RNN" />
-
-    <meta name="tags" content="CS" />
-    <meta name="tags" content="tech" />
-    <meta name="tags" content="RNN" />
-    <meta name="tags" content="machine learning" />
-    <meta name="tags" content="data mining" />
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RNN(Recurrent Neural Networks)的有趣实验 · GaloisPlusPlus</title>
+<link rel="icon" type="image/svg+xml" href="https://yszheda.github.io/blog/theme/mark.svg">
+<link rel="stylesheet" href="https://yszheda.github.io/blog/theme/folio.css">
+<link rel="stylesheet" href="https://yszheda.github.io/blog/theme/highlight.css">
 </head>
 <body>
-  <article>
-    <header>
-      <h2>
-        <a href="../../../2016/08/17/20160817-have-fun-with-rnn.html" rel="bookmark"
-           title="Permalink to RNN(Recurrent Neural Networks)的有趣实验">RNN(Recurrent Neural Networks)的有趣实验</a></h2>
-      
-    </header>
-    <p>前段时间fracting兄分享了<a href="http://karpathy.github.io/2015/05/21/rnn-effectiveness/">Andrej Karpathy一篇介绍RNN(Recurrent Neural Networks)的文章</a>，我看了之后觉得非常有趣，也用作者Andrej Karpathy写的<a href="https://github.com/karpathy/char-rnn">char-rnn</a>跑了一些实验玩玩。</p>
+<header class="compact">
+<a class="brand" href="https://yszheda.github.io/blog/index.html">
+<img src="https://yszheda.github.io/blog/theme/mark.svg" alt="" width="90" height="104">
+<span>Galois<span>PlusPlus</span></span>
+</a>
+<nav aria-label="主导航">
+<a href="https://yszheda.github.io/blog/index.html" >首页</a>
+<a href="https://yszheda.github.io/blog/category/tech.html" aria-current="page">技术</a>
+<a href="https://yszheda.github.io/blog/category/music.html" >音乐</a>
+<a href="https://yszheda.github.io/blog/category/reading.html" >阅读</a>
+<a href="https://yszheda.github.io/blog/archives.html" >归档</a>
+<a class="github" href="https://github.com/yszheda">GitHub ↗</a>
+</nav>
+</header>
+<main><article class="post">
+<div class="meta"><time>2016.08.17</time><a href="https://yszheda.github.io/blog/category/tech.html">技术</a></div>
+<h1>RNN(Recurrent Neural Networks)的有趣实验</h1>
+<div class="prose"><p>前段时间fracting兄分享了<a href="http://karpathy.github.io/2015/05/21/rnn-effectiveness/">Andrej Karpathy一篇介绍RNN(Recurrent Neural Networks)的文章</a>，我看了之后觉得非常有趣，也用作者Andrej Karpathy写的<a href="https://github.com/karpathy/char-rnn">char-rnn</a>跑了一些实验玩玩。</p>
 <h1 id="_1">代码实验</h1>
 <p>作为码农，我最开始自然地想到用<code>rnn</code>来训练代码啦！</p>
 <h2 id="lua">lua源代码</h2>
 <p>我把lua-5.2.3的代码都写到一个文件里作为训练数据。<code>lua</code>的代码实在是太精炼了，竟然1M不到，只有544K！我没有更改<code>char-rnn</code>的默认参数，跑完了所有的50个<code>epoch</code>。取样时我一下就把<code>temperature</code>设为1（<code>temperature</code>是一个0到1的参数，越大随机性越高，设为1也就是机器原创性最好的条件了），结果还是比我想象中的好很多：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal">  1</span>
-<span class="normal">  2</span>
-<span class="normal">  3</span>
-<span class="normal">  4</span>
-<span class="normal">  5</span>
-<span class="normal">  6</span>
-<span class="normal">  7</span>
-<span class="normal">  8</span>
-<span class="normal">  9</span>
-<span class="normal"> 10</span>
-<span class="normal"> 11</span>
-<span class="normal"> 12</span>
-<span class="normal"> 13</span>
-<span class="normal"> 14</span>
-<span class="normal"> 15</span>
-<span class="normal"> 16</span>
-<span class="normal"> 17</span>
-<span class="normal"> 18</span>
-<span class="normal"> 19</span>
-<span class="normal"> 20</span>
-<span class="normal"> 21</span>
-<span class="normal"> 22</span>
-<span class="normal"> 23</span>
-<span class="normal"> 24</span>
-<span class="normal"> 25</span>
-<span class="normal"> 26</span>
-<span class="normal"> 27</span>
-<span class="normal"> 28</span>
-<span class="normal"> 29</span>
-<span class="normal"> 30</span>
-<span class="normal"> 31</span>
-<span class="normal"> 32</span>
-<span class="normal"> 33</span>
-<span class="normal"> 34</span>
-<span class="normal"> 35</span>
-<span class="normal"> 36</span>
-<span class="normal"> 37</span>
-<span class="normal"> 38</span>
-<span class="normal"> 39</span>
-<span class="normal"> 40</span>
-<span class="normal"> 41</span>
-<span class="normal"> 42</span>
-<span class="normal"> 43</span>
-<span class="normal"> 44</span>
-<span class="normal"> 45</span>
-<span class="normal"> 46</span>
-<span class="normal"> 47</span>
-<span class="normal"> 48</span>
-<span class="normal"> 49</span>
-<span class="normal"> 50</span>
-<span class="normal"> 51</span>
-<span class="normal"> 52</span>
-<span class="normal"> 53</span>
-<span class="normal"> 54</span>
-<span class="normal"> 55</span>
-<span class="normal"> 56</span>
-<span class="normal"> 57</span>
-<span class="normal"> 58</span>
-<span class="normal"> 59</span>
-<span class="normal"> 60</span>
-<span class="normal"> 61</span>
-<span class="normal"> 62</span>
-<span class="normal"> 63</span>
-<span class="normal"> 64</span>
-<span class="normal"> 65</span>
-<span class="normal"> 66</span>
-<span class="normal"> 67</span>
-<span class="normal"> 68</span>
-<span class="normal"> 69</span>
-<span class="normal"> 70</span>
-<span class="normal"> 71</span>
-<span class="normal"> 72</span>
-<span class="normal"> 73</span>
-<span class="normal"> 74</span>
-<span class="normal"> 75</span>
-<span class="normal"> 76</span>
-<span class="normal"> 77</span>
-<span class="normal"> 78</span>
-<span class="normal"> 79</span>
-<span class="normal"> 80</span>
-<span class="normal"> 81</span>
-<span class="normal"> 82</span>
-<span class="normal"> 83</span>
-<span class="normal"> 84</span>
-<span class="normal"> 85</span>
-<span class="normal"> 86</span>
-<span class="normal"> 87</span>
-<span class="normal"> 88</span>
-<span class="normal"> 89</span>
-<span class="normal"> 90</span>
-<span class="normal"> 91</span>
-<span class="normal"> 92</span>
-<span class="normal"> 93</span>
-<span class="normal"> 94</span>
-<span class="normal"> 95</span>
-<span class="normal"> 96</span>
-<span class="normal"> 97</span>
-<span class="normal"> 98</span>
-<span class="normal"> 99</span>
-<span class="normal">100</span>
-<span class="normal">101</span>
-<span class="normal">102</span>
-<span class="normal">103</span>
-<span class="normal">104</span>
-<span class="normal">105</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">LUA_API</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="nb">char</span><span class="w"> </span><span class="o">*</span><span class="n">lua_string</span><span class="p">(</span><span class="n">lua_State</span><span class="w"> </span><span class="o">*</span><span class="n">L</span><span class="p">,</span><span class="w"> </span><span class="nb nb-Type">int</span><span class="w"> </span><span class="n">toidx</span><span class="p">);</span>
+<div class="highlight"><pre><span></span><code><span class="n">LUA_API</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="nb">char</span><span class="w"> </span><span class="o">*</span><span class="n">lua_string</span><span class="p">(</span><span class="n">lua_State</span><span class="w"> </span><span class="o">*</span><span class="n">L</span><span class="p">,</span><span class="w"> </span><span class="nb nb-Type">int</span><span class="w"> </span><span class="n">toidx</span><span class="p">);</span>
 <span class="n">LUAI_FUNC</span><span class="w"> </span><span class="nb nb-Type">void</span><span class="w"> </span><span class="n">luaV_op</span><span class="w"> </span><span class="p">(</span><span class="n">lua_State</span><span class="w"> </span><span class="o">*</span><span class="n">L</span><span class="p">);</span>
 
 <span class="n">LUA_API</span><span class="w"> </span><span class="nb nb-Type">void</span><span class="w">  </span><span class="p">(</span><span class="n">lua_setloge</span><span class="p">)</span><span class="w"> </span><span class="p">(</span><span class="n">lua_State</span><span class="w"> </span><span class="o">*</span><span class="n">L</span><span class="p">,</span><span class="w"> </span><span class="n">lua_Degrawiol</span><span class="p">)</span><span class="w"> </span><span class="n">set</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="nb nb-Type">int</span><span class="w"> </span><span class="n">i</span><span class="p">;</span>
-<span class="w">  </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="s2">&quot;indininple&quot;</span><span class="p">)</span><span class="s2">&quot;;</span>
+<span class="w">  </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="s2">"indininple"</span><span class="p">)</span><span class="s2">";</span>
 <span class="w">  </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">luaL_int</span><span class="p">(</span><span class="k">func</span><span class="p">,</span><span class="w"> </span><span class="n">nup</span><span class="o">+</span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">nup</span><span class="p">),</span><span class="w"> </span><span class="o">&amp;</span><span class="n">winzed</span><span class="p">);</span>
 <span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="n">ts</span><span class="p">;</span>
 <span class="p">}</span>
@@ -161,7 +53,7 @@
 <span class="w">      </span><span class="n">lua_pushvalue</span><span class="p">(</span><span class="n">L</span><span class="p">,</span><span class="w"> </span><span class="n">unsupvalue</span><span class="p">);</span>
 <span class="w">          </span><span class="k">return</span><span class="w"> </span><span class="n">finuserode</span><span class="p">(</span><span class="n">L</span><span class="p">,</span><span class="w"> </span><span class="n">nargs</span><span class="p">,</span><span class="w"> </span><span class="n">ns</span><span class="p">);</span>
 <span class="w">          </span><span class="n">finit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">strchr</span><span class="p">(</span><span class="o">*</span><span class="p">(</span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="n">lewvalues</span><span class="p">));</span>
-<span class="w">        </span><span class="n">lua_pushliteral</span><span class="p">(</span><span class="n">L</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;tobove&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="n">lua_pushliteral</span><span class="p">(</span><span class="n">L</span><span class="p">,</span><span class="w"> </span><span class="s2">"tobove"</span><span class="p">);</span>
 <span class="w">        </span><span class="n">tb</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">uv</span><span class="o">-&gt;</span><span class="n">u</span><span class="o">.</span><span class="n">l</span><span class="o">.</span><span class="n">pastpvarsing</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w">  </span><span class="o">/*</span><span class="w"> </span><span class="n">logits</span><span class="w"> </span><span class="n">avoid</span><span class="w"> </span><span class="n">strings</span><span class="w"> </span><span class="o">*/</span>
 <span class="w">        </span><span class="n">lua_Number</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">luaL_checkint</span><span class="p">(</span><span class="n">L</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="n">lua_isnumber</span><span class="p">(</span><span class="n">L</span><span class="p">,</span><span class="w"> </span><span class="n">idx</span><span class="p">)</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span>
 <span class="w">                            </span><span class="k">const</span><span class="w"> </span><span class="nb">char</span><span class="w"> </span><span class="o">*</span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="n">expdesc</span><span class="w"> </span><span class="n">v</span><span class="p">,</span><span class="w"> </span><span class="nb nb-Type">int</span><span class="w"> </span><span class="n">skiZc</span><span class="p">,</span><span class="w"> </span><span class="n">L</span><span class="o">-&gt;</span><span class="n">clock</span><span class="p">,</span><span class="w"> </span><span class="nb nb-Type">int</span><span class="p">);</span>
@@ -181,11 +73,11 @@
 <span class="n">lua_pushbouceran</span><span class="p">(</span><span class="n">L</span><span class="p">,</span><span class="w"> </span><span class="n">v2</span><span class="p">);</span><span class="w">  </span><span class="o">/*</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="n">stack</span><span class="w"> </span><span class="o">*/</span>
 <span class="w">        </span><span class="n">sav_char_</span><span class="p">(</span><span class="n">luaL_optint</span><span class="p">(</span><span class="n">L</span><span class="p">,</span><span class="w"> </span><span class="n">strfrot</span><span class="p">));</span>
 <span class="w">  </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sig_meth</span><span class="w"> </span><span class="p">(</span><span class="n">level</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">      </span><span class="n">prongc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="o">**</span><span class="n">s</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s1">&#39;-&#39;</span><span class="p">);</span>
+<span class="w">      </span><span class="n">prongc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="o">**</span><span class="n">s</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s1">'-'</span><span class="p">);</span>
 <span class="w">      </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="k">break</span><span class="p">;</span>
 <span class="w">    </span><span class="p">}</span>
-<span class="w">    </span><span class="n">case</span><span class="w"> </span><span class="n">GCSsweep</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mode</span><span class="p">;</span><span class="w">  </span><span class="o">/*</span><span class="w"> </span><span class="n">skip</span><span class="w"> </span><span class="n">liblare</span><span class="w"> </span><span class="err">`</span><span class="n">next</span><span class="s1">&#39; */</span>
+<span class="w">    </span><span class="n">case</span><span class="w"> </span><span class="n">GCSsweep</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mode</span><span class="p">;</span><span class="w">  </span><span class="o">/*</span><span class="w"> </span><span class="n">skip</span><span class="w"> </span><span class="n">liblare</span><span class="w"> </span><span class="err">`</span><span class="n">next</span><span class="s1">' */</span>
 <span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">gnodead</span><span class="p">(</span><span class="n">t</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">))</span><span class="w"> </span><span class="p">{</span><span class="w">  </span><span class="o">/*</span><span class="w"> </span><span class="n">called</span><span class="w"> </span><span class="n">old</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="o">*/</span>
 <span class="w">      </span><span class="n">lua_pushstring</span><span class="p">(</span><span class="n">L</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="p">);</span>
 <span class="w">      </span><span class="n">setnilvalue</span><span class="p">(</span><span class="n">o</span><span class="p">);</span>
@@ -205,7 +97,7 @@
 <span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">l</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="n">luaL_addchar</span><span class="p">(</span><span class="o">&amp;</span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="n">collectar</span><span class="p">(</span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">));</span>
 <span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">lua_isnoneornil</span><span class="p">(</span><span class="n">L</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">))</span><span class="w">  </span><span class="o">/*</span><span class="w"> </span><span class="ow">not</span><span class="w"> </span><span class="n">noting</span><span class="w"> </span><span class="n">thave</span><span class="w"> </span><span class="n">arguments</span><span class="w"> </span><span class="o">*/</span>
-<span class="w">      </span><span class="o">/*</span><span class="w"> </span><span class="n">stat</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">L</span><span class="o">-&gt;</span><span class="n">ci</span><span class="o">-&gt;</span><span class="n">nexps</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="s1">&#39;?&#39;</span><span class="w"> </span><span class="o">*/</span>
+<span class="w">      </span><span class="o">/*</span><span class="w"> </span><span class="n">stat</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">L</span><span class="o">-&gt;</span><span class="n">ci</span><span class="o">-&gt;</span><span class="n">nexps</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="s1">'?'</span><span class="w"> </span><span class="o">*/</span>
 <span class="w">      </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">fermst</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">      </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">luaS_eqstr</span><span class="p">(</span><span class="n">luaL_checknumber</span><span class="p">(</span><span class="n">L</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">)))</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">*</span><span class="p">(</span><span class="n">s</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="mi">2</span><span class="p">]</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">ttisstring</span><span class="p">(</span><span class="n">g</span><span class="o">-&gt;</span><span class="n">GCasbertocaum</span><span class="p">(</span><span class="n">L</span><span class="p">))</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">&amp;&amp;</span>
@@ -214,7 +106,7 @@
 <span class="w">    </span><span class="p">}</span>
 <span class="w">    </span><span class="n">case</span><span class="w"> </span><span class="n">LC_LOADG2</span><span class="p">(</span><span class="n">L</span><span class="p">);</span><span class="w"> </span><span class="n">lua_pushcclosure</span><span class="p">(</span><span class="n">L</span><span class="p">,</span><span class="w"> </span><span class="n">idx12x</span><span class="p">(</span><span class="n">f</span><span class="p">));</span>
 <span class="w">    </span><span class="n">setobj2s</span><span class="p">(</span><span class="n">L</span><span class="p">,</span>
-<span class="w">                 </span><span class="s2">&quot;L_callint &quot;</span><span class="w"> </span><span class="n">function</span><span class="s2">&quot;);</span>
+<span class="w">                 </span><span class="s2">"L_callint "</span><span class="w"> </span><span class="n">function</span><span class="s2">");</span>
 <span class="w">                                               </span><span class="n">singleballstatis</span><span class="p">);</span>
 <span class="w">  </span><span class="n">shrint</span><span class="w"> </span><span class="p">(</span><span class="n">lua_tointeger</span><span class="p">(</span><span class="n">L</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="n">luaT_gettmotableark</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="n">lua__collok</span><span class="p">(</span><span class="n">L</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
 <span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)))</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">l2</span><span class="p">);</span>
@@ -223,8 +115,8 @@
 
 
 <span class="k">static</span><span class="w"> </span><span class="nb nb-Type">int</span><span class="w"> </span><span class="n">db_setret</span><span class="w"> </span><span class="p">(</span><span class="n">lua_State</span><span class="w"> </span><span class="o">*</span><span class="n">L</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">  </span><span class="nb nb-Type">int</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">lua_load</span><span class="p">(</span><span class="n">L</span><span class="p">,</span><span class="w"> </span><span class="n">lua_tointeger</span><span class="p">(</span><span class="n">L</span><span class="p">,</span><span class="w"> </span><span class="n">L</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;cnonal &quot;</span><span class="o">-</span><span class="s2">&quot;) &quot;</span><span class="w"> </span><span class="n">too</span><span class="w"> </span><span class="n">pvarial</span><span class="w"> </span><span class="n">be</span>
-<span class="o">*</span><span class="w"> </span><span class="n">with</span><span class="w"> </span><span class="n">number</span><span class="w"> </span><span class="n">of</span><span class="w"> </span><span class="n">yi</span><span class="o">-</span><span class="n">valid</span><span class="w"> </span><span class="n">function</span><span class="s2">&quot;);</span>
+<span class="w">  </span><span class="nb nb-Type">int</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">lua_load</span><span class="p">(</span><span class="n">L</span><span class="p">,</span><span class="w"> </span><span class="n">lua_tointeger</span><span class="p">(</span><span class="n">L</span><span class="p">,</span><span class="w"> </span><span class="n">L</span><span class="p">,</span><span class="w"> </span><span class="s2">"cnonal "</span><span class="o">-</span><span class="s2">") "</span><span class="w"> </span><span class="n">too</span><span class="w"> </span><span class="n">pvarial</span><span class="w"> </span><span class="n">be</span>
+<span class="o">*</span><span class="w"> </span><span class="n">with</span><span class="w"> </span><span class="n">number</span><span class="w"> </span><span class="n">of</span><span class="w"> </span><span class="n">yi</span><span class="o">-</span><span class="n">valid</span><span class="w"> </span><span class="n">function</span><span class="s2">");</span>
 <span class="w">  </span><span class="p">(</span><span class="k">func</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">LUA_TFUNCTI</span><span class="w"> </span><span class="n">NUM</span><span class="p">:</span><span class="w"> </span><span class="n">baset2</span><span class="p">(</span><span class="n">obj2gco</span><span class="p">(</span><span class="n">k</span><span class="p">));</span>
 <span class="w">  </span><span class="n">checkStaceenstarn</span><span class="p">(</span><span class="n">l</span><span class="p">,</span><span class="w"> </span><span class="n">nvalue</span><span class="p">(</span><span class="n">o</span><span class="p">));</span>
 <span class="w">  </span><span class="n">api_incr_top</span><span class="p">(</span><span class="n">L</span><span class="p">);</span>
@@ -244,8 +136,7 @@
 <span class="w">  </span><span class="n">Labell</span><span class="w"> </span><span class="n">check</span><span class="p">;</span>
 <span class="w">   </span><span class="n">lua_assert</span><span class="p">(</span><span class="n">argv</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">LUA_TTABLE</span><span class="p">);</span><span class="w">  </span><span class="o">/*</span><span class="w"> </span><span class="n">table</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">compert</span><span class="w"> </span><span class="o">*/</span>
 <span class="p">}</span>
-</code></pre></div></td></tr></table></div>
-
+</code></pre></div>
 <p>采样结果比较像的是：</p>
 <ul>
 <li>
@@ -267,89 +158,14 @@
 <h2 id="cocos2d-x">cocos2d-x源代码</h2>
 <p>我用<code>cocos2d-x</code>的源代码做了实验。<code>cocos2d-x</code>的代码就臃肿得多了，合起来有32M。由于数据较大，我训练时就把<code>rnn_size</code>调高，设了700，<code>num_layers</code>设了2。一开始用CPU训练，特别慢，中途我就弃疗了。后来把OpenCL配置好，用集显来训练，比原来大概快了一倍——毕竟是集显没多少核，所以无法达到10倍的加速比，要是能用以前实验室的K20X跑就好了。</p>
 <p>这个实验跑得特别慢，我中间机器还重启过，重跑了<code>train.lua</code>，目前只跑了11.32个<code>epoch</code>。所以采样结果就不太理想了，要么是一大段注释，要么各种语法错误，这应该跟<code>cocos2d-x</code>的代码风格和采用<code>C</code>、<code>C++</code>、<code>lua</code>、<code>Python</code>、<code>Objective-C</code>等多种语言也有关系。我把<code>temperature</code>设为0.5才出来下面东拼西凑得稍微像样的结果：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span>
-<span class="normal">14</span>
-<span class="normal">15</span>
-<span class="normal">16</span>
-<span class="normal">17</span>
-<span class="normal">18</span>
-<span class="normal">19</span>
-<span class="normal">20</span>
-<span class="normal">21</span>
-<span class="normal">22</span>
-<span class="normal">23</span>
-<span class="normal">24</span>
-<span class="normal">25</span>
-<span class="normal">26</span>
-<span class="normal">27</span>
-<span class="normal">28</span>
-<span class="normal">29</span>
-<span class="normal">30</span>
-<span class="normal">31</span>
-<span class="normal">32</span>
-<span class="normal">33</span>
-<span class="normal">34</span>
-<span class="normal">35</span>
-<span class="normal">36</span>
-<span class="normal">37</span>
-<span class="normal">38</span>
-<span class="normal">39</span>
-<span class="normal">40</span>
-<span class="normal">41</span>
-<span class="normal">42</span>
-<span class="normal">43</span>
-<span class="normal">44</span>
-<span class="normal">45</span>
-<span class="normal">46</span>
-<span class="normal">47</span>
-<span class="normal">48</span>
-<span class="normal">49</span>
-<span class="normal">50</span>
-<span class="normal">51</span>
-<span class="normal">52</span>
-<span class="normal">53</span>
-<span class="normal">54</span>
-<span class="normal">55</span>
-<span class="normal">56</span>
-<span class="normal">57</span>
-<span class="normal">58</span>
-<span class="normal">59</span>
-<span class="normal">60</span>
-<span class="normal">61</span>
-<span class="normal">62</span>
-<span class="normal">63</span>
-<span class="normal">64</span>
-<span class="normal">65</span>
-<span class="normal">66</span>
-<span class="normal">67</span>
-<span class="normal">68</span>
-<span class="normal">69</span>
-<span class="normal">70</span>
-<span class="normal">71</span>
-<span class="normal">72</span>
-<span class="normal">73</span>
-<span class="normal">74</span>
-<span class="normal">75</span>
-<span class="normal">76</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="o">/*</span><span class="w"> </span><span class="o">&lt;/</span><span class="n">key</span><span class="o">&gt;</span><span class="w"> </span><span class="n">TE</span><span class="s1">&#39;Casting C++ Transfer SQLite core constraints.</span>
+<div class="highlight"><pre><span></span><code><span class="o">/*</span><span class="w"> </span><span class="o">&lt;/</span><span class="n">key</span><span class="o">&gt;</span><span class="w"> </span><span class="n">TE</span><span class="s1">'Casting C++ Transfer SQLite core constraints.</span>
 
 <span class="w"> </span><span class="o">*/</span>
 
 <span class="n">typedef</span><span class="w"> </span><span class="n">struct</span><span class="w"> </span><span class="n">SPender</span><span class="w"> </span><span class="p">{</span>
 
 <span class="w">    </span><span class="o">/*!</span><span class="w"> </span><span class="n">The</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">code</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">content</span><span class="w"> </span><span class="n">of</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">content</span><span class="w"> </span><span class="n">of</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">control</span>
-<span class="n">object</span><span class="w"> </span><span class="n">may</span><span class="w"> </span><span class="n">be</span><span class="w"> </span><span class="n">passed</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">first</span><span class="w"> </span><span class="n">character</span><span class="o">.</span><span class="w"> </span><span class="s2">&quot;</span>
+<span class="n">object</span><span class="w"> </span><span class="n">may</span><span class="w"> </span><span class="n">be</span><span class="w"> </span><span class="n">passed</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">first</span><span class="w"> </span><span class="n">character</span><span class="o">.</span><span class="w"> </span><span class="s2">"</span>
 
 <span class="w">                                              </span><span class="n">no</span><span class="w"> </span><span class="n">tileset</span><span class="w"> </span><span class="o">--</span><span class="w"> </span><span class="n">called</span>
 <span class="n">requested</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="ow">not</span><span class="w"> </span><span class="n">support</span><span class="w"> </span><span class="n">android</span><span class="w"> </span><span class="n">definitions</span><span class="w"> </span><span class="n">are</span><span class="w"> </span><span class="n">allocated</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">ba</span>
@@ -383,7 +199,7 @@
 
 
 <span class="w">    </span><span class="o">/**</span><span class="w"> </span><span class="n">create</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">new</span><span class="w"> </span><span class="n">function</span><span class="w"> </span><span class="n">with</span><span class="w"> </span><span class="n">an</span><span class="w"> </span><span class="n">automatic</span><span class="w"> </span><span class="n">code</span><span class="w"> </span><span class="n">from</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">loader</span><span class="w"> </span><span class="n">to</span>
-<span class="n">the</span><span class="w"> </span><span class="n">ceater</span><span class="s1">&#39;s container with a dictionary, the format of the first</span>
+<span class="n">the</span><span class="w"> </span><span class="n">ceater</span><span class="s1">'s container with a dictionary, the format of the first</span>
 
 <span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">writer</span><span class="o">.</span><span class="w"> </span><span class="n">The</span><span class="w"> </span><span class="n">tile</span><span class="w"> </span><span class="n">did</span><span class="w"> </span><span class="n">the</span>
 
@@ -402,7 +218,7 @@
 
 <span class="w">    </span><span class="nb nb-Type">void</span><span class="w"> </span><span class="n">setUniformValue</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="n">string</span><span class="w"> </span><span class="o">&amp;</span><span class="n">url</span><span class="p">);</span>
 
-<span class="w">    </span><span class="o">/**</span><span class="w"> </span><span class="err">@</span><span class="n">brief</span><span class="w"> </span><span class="n">Returns</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">number</span><span class="w"> </span><span class="n">of</span><span class="w"> </span><span class="n">tilesets</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">one</span><span class="w"> </span><span class="n">node</span><span class="s1">&#39;s container</span>
+<span class="w">    </span><span class="o">/**</span><span class="w"> </span><span class="err">@</span><span class="n">brief</span><span class="w"> </span><span class="n">Returns</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">number</span><span class="w"> </span><span class="n">of</span><span class="w"> </span><span class="n">tilesets</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">one</span><span class="w"> </span><span class="n">node</span><span class="s1">'s container</span>
 <span class="n">window</span><span class="p">,</span><span class="w"> </span><span class="n">it</span><span class="w"> </span><span class="n">means</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">default</span><span class="w"> </span><span class="n">world</span><span class="w"> </span><span class="n">set</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">standard</span><span class="w"> </span><span class="n">orientati</span>
 
 <span class="n">on</span><span class="p">,</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">director</span><span class="w"> </span><span class="n">will</span><span class="w"> </span><span class="n">be</span><span class="w"> </span><span class="n">returned</span><span class="o">.</span>
@@ -418,74 +234,13 @@
 <span class="w">    </span><span class="n">inline</span><span class="w"> </span><span class="n">Vec2</span><span class="w"> </span><span class="n">_projection</span><span class="p">;</span>
 
 <span class="w">    </span><span class="n">std</span><span class="p">::</span><span class="n">string</span><span class="w"> </span><span class="n">_subStepping</span><span class="p">;</span>
-</code></pre></div></td></tr></table></div>
-
+</code></pre></div>
 <h1 id="_2">自然语言实验</h1>
 <h2 id="_3">英文文章</h2>
 <p>我写了个很简单的爬虫去爬一个<a href="http://www.musicweb-international.com/">英文音乐网站</a>上的乐评文章，完整地爬了1.8G，但后来我发现：这个网站的样式有改版，而我是通过<code>css</code>去筛选乐评的，导致里面有些数据有问题。这个网站上的乐评基本是碟评，我最开始也想到把碟的标题、曲目和乐评都抓出来一起训练，但后来也是因为网页样式不够统一而作罢，只抓了乐评的内容。最后用的数据大概只有两千多篇乐评文章，12M，所有的内容我都过了一遍，删掉了其中有问题的数据——因为当时不知道有问题的数据大概长啥样，只用正则表达式很简单地筛掉了完全没有出现英文字符的数据，所以这两千多条数据我竟然是很蠢地人肉看的orz...</p>
 <p>训练时把<code>rnn_size</code>设到了300，一共训练了50个<code>epoch</code>。采样时我传了一些音乐家的名字作为<code>-primetext</code>参数，不过奇怪的是，产生的文本并不是我所想的“命题作文”，里面包含我所设定的音乐家名字的很少。</p>
 <p>下面是<code>temperature</code>为0.8时产生的一些文本：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span>
-<span class="normal">14</span>
-<span class="normal">15</span>
-<span class="normal">16</span>
-<span class="normal">17</span>
-<span class="normal">18</span>
-<span class="normal">19</span>
-<span class="normal">20</span>
-<span class="normal">21</span>
-<span class="normal">22</span>
-<span class="normal">23</span>
-<span class="normal">24</span>
-<span class="normal">25</span>
-<span class="normal">26</span>
-<span class="normal">27</span>
-<span class="normal">28</span>
-<span class="normal">29</span>
-<span class="normal">30</span>
-<span class="normal">31</span>
-<span class="normal">32</span>
-<span class="normal">33</span>
-<span class="normal">34</span>
-<span class="normal">35</span>
-<span class="normal">36</span>
-<span class="normal">37</span>
-<span class="normal">38</span>
-<span class="normal">39</span>
-<span class="normal">40</span>
-<span class="normal">41</span>
-<span class="normal">42</span>
-<span class="normal">43</span>
-<span class="normal">44</span>
-<span class="normal">45</span>
-<span class="normal">46</span>
-<span class="normal">47</span>
-<span class="normal">48</span>
-<span class="normal">49</span>
-<span class="normal">50</span>
-<span class="normal">51</span>
-<span class="normal">52</span>
-<span class="normal">53</span>
-<span class="normal">54</span>
-<span class="normal">55</span>
-<span class="normal">56</span>
-<span class="normal">57</span>
-<span class="normal">58</span>
-<span class="normal">59</span>
-<span class="normal">60</span>
-<span class="normal">61</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="w">                    </span><span class="nv">John</span><span class="w"> </span><span class="nv">Eliot</span><span class="w"> </span><span class="nv">Gardiners</span><span class="err">&#39; music has been recorded by Machiavey</span>
+<div class="highlight"><pre><span></span><code><span class="w">                    </span><span class="nv">John</span><span class="w"> </span><span class="nv">Eliot</span><span class="w"> </span><span class="nv">Gardiners</span><span class="err">' music has been recorded by Machiavey</span>
 <span class="err">                Brahms and the Telarc hand. Here, though it seems the</span>
 <span class="err">‘death’ with Ian Walton in the soloist</span>
 <span class="err">                        sounds truly resigned as Bartók in . The</span>
@@ -546,36 +301,13 @@
 <span class="err">                        a pastoral player from the following ‘Composer’ (tr.</span>
 <span class="err">                      8) the first slow piece all low delicate and</span>
 <span class="err">intense and stunning and then chosen music.</span>
-</code></pre></div></td></tr></table></div>
-
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span>
-<span class="normal">14</span>
-<span class="normal">15</span>
-<span class="normal">16</span>
-<span class="normal">17</span>
-<span class="normal">18</span>
-<span class="normal">19</span>
-<span class="normal">20</span>
-<span class="normal">21</span>
-<span class="normal">22</span>
-<span class="normal">23</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nv">These</span><span class="w"> </span><span class="nv">are</span><span class="w"> </span><span class="nv">composers</span><span class="w"> </span><span class="nv">that</span><span class="w"> </span><span class="nv">would</span><span class="w"> </span><span class="nv">say</span><span class="w"> </span><span class="nv">that</span><span class="w"> </span><span class="nv">John</span><span class="w"> </span><span class="nv">Williams</span><span class="w"> </span><span class="nv">has</span><span class="w"> </span><span class="nv">said</span><span class="w"> </span><span class="nv">that</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="nv">These</span><span class="w"> </span><span class="nv">are</span><span class="w"> </span><span class="nv">composers</span><span class="w"> </span><span class="nv">that</span><span class="w"> </span><span class="nv">would</span><span class="w"> </span><span class="nv">say</span><span class="w"> </span><span class="nv">that</span><span class="w"> </span><span class="nv">John</span><span class="w"> </span><span class="nv">Williams</span><span class="w"> </span><span class="nv">has</span><span class="w"> </span><span class="nv">said</span><span class="w"> </span><span class="nv">that</span>
 <span class="nv">happily</span><span class="w"> </span><span class="nv">should</span><span class="w"> </span><span class="nv">be</span><span class="w"> </span><span class="nv">struck</span><span class="w"> </span><span class="nv">by</span><span class="w"> </span><span class="nv">the</span><span class="w"> </span><span class="nv">singers</span><span class="w"> </span><span class="nv">of</span><span class="w"> </span><span class="nv">the</span><span class="w"> </span><span class="nv">score</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="nv">a</span><span class="w"> </span><span class="nv">sequel</span>
 <span class="nv">evocative</span><span class="w"> </span><span class="nv">and</span><span class="w"> </span><span class="nv">character</span><span class="w"> </span><span class="nv">of</span><span class="w"> </span><span class="nv">several</span><span class="w"> </span><span class="nv">Scarlatti</span>.
 <span class="w">  </span><span class="nv">The</span><span class="w"> </span><span class="nv">score</span><span class="w"> </span><span class="nv">is</span><span class="w"> </span><span class="nv">also</span><span class="w"> </span><span class="nv">released</span><span class="w"> </span><span class="nv">and</span><span class="w"> </span><span class="nv">with</span><span class="w"> </span><span class="nv">the</span><span class="w"> </span><span class="nv">price</span><span class="w"> </span><span class="nv">of</span><span class="w"> </span><span class="nv">the</span><span class="w"> </span><span class="nv">separately</span>
 <span class="nv">sopranctic</span><span class="w"> </span><span class="nv">piece</span><span class="w"> </span><span class="nv">and</span><span class="w"> </span><span class="nv">making</span><span class="w"> </span><span class="nv">a</span><span class="w"> </span><span class="nv">case</span><span class="w"> </span><span class="nv">of</span><span class="w"> </span><span class="nv">practical</span><span class="w"> </span><span class="nv">distinction</span><span class="w"> </span><span class="nv">with</span><span class="w"> </span><span class="nv">the</span>
-<span class="err">&#39;methoy of information a tragically devout and distant and generally</span>
+<span class="err">'methoy of information a tragically devout and distant and generally</span>
 <span class="err">small exploration).  Strobbe injustice that the sound is subtly but</span>
 <span class="err">distanced over flat illustrate scores by the score by Glennie twistens</span>
 <span class="err">and the preceding musicians who are uncommonly detailed with much of</span>
@@ -593,8 +325,7 @@
 <span class="err">sampled confusion from the cinema setting.</span>
 <span class="err">His admirable period of recognizably derivatives recalling its</span>
 <span class="err">subject. Highly recommended.</span>
-</code></pre></div></td></tr></table></div>
-
+</code></pre></div>
 <p>整篇还是比较前言不搭后语，但是单看句子还是比较通顺的，也用了不少音乐家的名字（Gardiner、Brahms、Scarlatti）、厂牌名（Telarc、DG）和音乐术语（Canzonetta、Sinfonia）。</p>
 <h2 id="_4">中文古诗词</h2>
 <p>我觉得中国古诗词是极好的数据集：</p>
@@ -619,18 +350,13 @@
 </li>
 </ul>
 <p>后来我发现<a href="http://ctext.org/">Chinese Text Project</a>上有一些资源，而且并没有上述问题，所以我也写了一个简单的<a href="https://github.com/yszheda/ctext_crawler">爬虫</a>去爬《全唐诗》。不过该网站禁止使用自动下载软件，我最开始忘了调爬虫的<code>DOWNLOAD_DELAY</code>参数，所以在爬了一些数据后就被封了...后来又用代理继续爬，总共爬了2.7M（4794首诗），每首诗按照如下格式存成了json文件：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span>
-<span class="normal">4</span>
-<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code>   {
-      &quot;title&quot; : &quot;《寄溫飛卿箋紙》&quot;,
-      &quot;content&quot; : &quot;\n三十六鱗充使時，數番猶得裹相思。\n待將袍襖重抄了，盡寫襄陽播掿詞。&quot;,
-      &quot;author&quot; : &quot; 段成式著&quot;
+<div class="highlight"><pre><span></span><code>   {
+      "title" : "《寄溫飛卿箋紙》",
+      "content" : "\n三十六鱗充使時，數番猶得裹相思。\n待將袍襖重抄了，盡寫襄陽播掿詞。",
+      "author" : " 段成式著"
    },
-</code></pre></div></td></tr></table></div>
-
-<p>我用<code>char-rnn</code>训练了50个<code>epoch</code>，诗人<code>rnn</code>在脾气最大（<code>temperature</code>为1）时所作的大作如果集结出版，就叫它<a href="https://coding.net/u/GaloisPlusPlus/p/galoisplusplus/git/raw/source/source/downloads/code/rnn/quantangshi-sample.json">《循神网诗选》</a>（循神网=循环神经网络=Recurrent Neural Networks=RNN）吧XDD</p>
+</code></pre></div>
+<p>我用<code>char-rnn</code>训练了50个<code>epoch</code>，诗人<code>rnn</code>在脾气最大（<code>temperature</code>为1）时所作的大作如果集结出版，就叫它<a href="https://yszheda.github.io/blog/samples/rnn/quantangshi-sample.json">《循神网诗选》</a>（循神网=循环神经网络=Recurrent Neural Networks=RNN）吧XDD</p>
 <p>《循神网诗选》中，标题和署名是模仿得最难以分辨的，能一眼看出是机器胡诌的极少——例如有一则标题很长的诗。但是诗的内容总体就是胡言乱语了。不过还有一些有意思的句子：“萬里曙山牢”，用“萬里”“牢”形容山，很形象啊；“春風寒酒憔悴殺”，用的词“寒”“憔悴”意象很相近啊。不过由于前言不搭后语，整联写得好的比较少，《循选》读下来，似乎就“秋水燕蘭樹，春暉漫柳霧”还有对仗工整之处。不过刚刚学诗的循神网来说也是个奇迹，循神网真是骨骼精奇啊！</p>
 <p>另外要说明一下，<code>char-rnn</code>目前是以byte而非utf8的一个word来处理的，神奇的是我几乎没在采样中发现有不符合utf8编码的情况——191首诗里仅有三四首不能正确解码——看来<code>rnn</code>竟然很好地掌握了utf8编码的规律。<code>json</code>格式就更不在话下啦！</p>
 <p><code>char-rnn</code>上也有一些utf8 word的<a href="https://github.com/karpathy/char-rnn/pull/12">PR</a>，但因为兼容性问题没被接受，我也照着他们改的地方写了个patch，还有点问题，等调好了之后再跑古诗词的实验，应该会有更有趣的结果。</p>
@@ -648,26 +374,39 @@
 <p>即使有了纸卷这种能较精确还原音乐的载体，还有一个关键问题，那就是如何把这种图像转化成文本，而且这种编解码转换应该是可逆的。我发现，就算对于精确度稍逊的乐谱来说，这种要求也很难实现。Andrej Karpathy那篇博文里提到一篇采用rnn训练音乐的<a href="https://highnoongmt.wordpress.com/2015/05/22/lisls-stis-recurrent-neural-networks-for-folk-music-generation/">文章</a>，里面用了一种很简单的<a href="http://abcnotation.com/blog/2010/01/31/how-to-understand-abc-the-basics/">ABC记谱法</a>来把乐谱转成文本，再把<code>rnn</code>生成的文本转成midi。不过这种记谱法实在是太简陋了，连和弦都无法表示，更遑论多声部的旋律了。</p>
 </li>
 </ul>
-<p>说到编解码，我还想到上个月听的巴西生物艺术家<a href="http://ekac.org/">Eduardo Kac</a>的一场讲座。其中他早年的一件作品<a href="http://www.ekac.org/geninfo2.html">Genesis</a>给我的印象很深：Kac从《圣经》里摘了一句话“Let man have dominion over the fish of the sea, and over the fowl of the air, and over every living thing that moves upon the earth.”，把它转成莫尔斯码，又把莫尔斯码转换成ACTG序列。他将这段序列植入细菌中，然后邀请观众对细菌施以紫外光照，让细菌产生变异。在展览结束后，Kac把这段变异后的DNA重新转成莫尔斯码，最后再转成英语（编解码过程和结果可以看<a href="http://www.ekac.org/genseries.html">这个网页</a>的前两张图）。 Kac的这个作品给了我一些启发，我也由此开下脑洞：如果把某段DNA序列拿给rnn做训练，采样得到新的DNA序列，那么后者将合成什么样的蛋白质、表现出怎样的性状？这想法太疯狂啦，还好我不是biohacker XD</p>
-    <footer>
-      <p>Published: <time datetime="2016-08-17T10:12:00+08:00">
-        Wed 17 August 2016
-      </time></p>
-        <address>
-          By             <a href="../../../author/galoisplusplus.html">Galoisplusplus</a>
-        </address>
-        <p>
-          Category: <a href="../../../category/tech.html">tech</a>
-        </p>
-        <p>
-          Tags:
-            <a href="../../../tag/cs.html">CS</a>
-            <a href="../../../tag/tech.html">tech</a>
-            <a href="../../../tag/rnn.html">RNN</a>
-            <a href="../../../tag/machine-learning.html">machine learning</a>
-            <a href="../../../tag/data-mining.html">data mining</a>
-        </p>
-    </footer>
-  </article>
-</body>
-</html>
+<p>说到编解码，我还想到上个月听的巴西生物艺术家<a href="http://ekac.org/">Eduardo Kac</a>的一场讲座。其中他早年的一件作品<a href="http://www.ekac.org/geninfo2.html">Genesis</a>给我的印象很深：Kac从《圣经》里摘了一句话“Let man have dominion over the fish of the sea, and over the fowl of the air, and over every living thing that moves upon the earth.”，把它转成莫尔斯码，又把莫尔斯码转换成ACTG序列。他将这段序列植入细菌中，然后邀请观众对细菌施以紫外光照，让细菌产生变异。在展览结束后，Kac把这段变异后的DNA重新转成莫尔斯码，最后再转成英语（编解码过程和结果可以看<a href="http://www.ekac.org/genseries.html">这个网页</a>的前两张图）。 Kac的这个作品给了我一些启发，我也由此开下脑洞：如果把某段DNA序列拿给rnn做训练，采样得到新的DNA序列，那么后者将合成什么样的蛋白质、表现出怎样的性状？这想法太疯狂啦，还好我不是biohacker XD</p></div>
+<a class="tag" href="https://yszheda.github.io/blog/tag/cs.html"># CS</a><a class="tag" href="https://yszheda.github.io/blog/tag/tech.html"># tech</a><a class="tag" href="https://yszheda.github.io/blog/tag/rnn.html"># RNN</a><a class="tag" href="https://yszheda.github.io/blog/tag/machine-learning.html"># machine learning</a><a class="tag" href="https://yszheda.github.io/blog/tag/data-mining.html"># data mining</a><section class="discussion" aria-label="文章评论">
+<h2>评论</h2>
+<button type="button" aria-controls="disqus_thread">加载 Disqus 评论</button>
+<div id="disqus_thread" data-forum="galoisplusplus-blog"
+     data-url="https://yszheda.github.io/blog/2016/08/17/20160817-have-fun-with-rnn.html"
+     data-id="20160817-have-fun-with-rnn">
+<noscript>请启用 JavaScript 后加载评论。</noscript>
+</div>
+<script>
+const thread = document.getElementById('disqus_thread');
+const trigger = thread.previousElementSibling;
+window.disqus_config = function () {
+  this.page.url = thread.dataset.url;
+  this.page.identifier = thread.dataset.id;
+  this.page.title = document.querySelector('.post > h1').textContent;
+};
+trigger.addEventListener('click', () => {
+  trigger.disabled = true;
+  trigger.textContent = '正在加载…';
+  const script = document.createElement('script');
+  script.src = 'https://' + thread.dataset.forum + '.disqus.com/embed.js';
+  script.onload = () => { trigger.hidden = true; };
+  script.onerror = () => {
+    trigger.disabled = false;
+    trigger.textContent = '加载失败，点击重试';
+    script.remove();
+  };
+  document.head.appendChild(script);
+});
+</script>
+</section>
+</article>
+</main>
+<footer><span>© GaloisPlusPlus</span><a href="#top">回到顶部 ↑</a></footer>
+</body></html>

@@ -1,143 +1,111 @@
-<!DOCTYPE html>
-<html lang="zh">
+<!doctype html>
+<html lang="zh-CN">
 <head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <title>Galoisplusplus</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="./theme/css/animate.css">
-    <link rel="stylesheet" href="./theme/css/icomoon.css">
-    <link rel="stylesheet" href="./theme/css/bootstrap.css">
-    <link rel="stylesheet" href="./theme/css/style.css">
-    <link rel="stylesheet" href="./theme/css/custom.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>最新文章 · GaloisPlusPlus</title>
+<link rel="icon" type="image/svg+xml" href="https://yszheda.github.io/blog/theme/mark.svg">
+<link rel="stylesheet" href="https://yszheda.github.io/blog/theme/folio.css">
 </head>
 <body>
-        <h2>All articles</h2>
-
-
-        <article>
-            <header> <h2><a href="./2014/04/03/20140403-cuda-host-memory-models.html" rel="bookmark" title="Permalink to CUDA Host Memory Models">CUDA Host Memory Models</a></h2> </header>
-            <section><p>之前写CUDA程序时光顾着如何加速跑在device(GPU)端的kernel function了，没太关注host(CPU)端的代码，直到上个月发现了我某个CUDA程序中的坑——host端内存模型使用不当导致在CPU和GPU之间的数据传输消耗了大量时间，这种overhead甚至占到了总时间的70%以上，成为最主要的瓶颈（bottleneck）。在填完这 …</p></section>
-            <footer>
-                <p>Published: <time datetime="2014-04-03T09:11:00+08:00"> Thu 03 April 2014 </time></p>
-                <address>By
-                        <a href="./author/galoisplusplus.html">Galoisplusplus</a>
-                </address>
-            </footer>
-        </article>
-        <article>
-            <header> <h2><a href="./2014/03/15/20140315-the-bfo-concert.html" rel="bookmark" title="Permalink to the BFO Concert">the BFO Concert</a></h2> </header>
-            <section><p>今晚去听布达佩斯节日管弦乐团（Budapest Festival Orchestra）的音乐会。
-BFO成立至今也不过三十年，却早已成为享誉全球的著名乐团，甚至在《留声机》的一次排名中被列 …</p></section>
-            <footer>
-                <p>Published: <time datetime="2014-03-15T20:45:00+08:00"> Sat 15 March 2014 </time></p>
-                <address>By
-                        <a href="./author/galoisplusplus.html">Galoisplusplus</a>
-                </address>
-            </footer>
-        </article>
-        <article>
-            <header> <h2><a href="./2014/03/07/20140307-the-lso-concert.html" rel="bookmark" title="Permalink to the LSO Concert">the LSO Concert</a></h2> </header>
-            <section><p>几个月前我就看到了伦敦交响乐团（London Symphony Orchestra）音乐会的消息，当时就觉得这一场不容错过。
-首先是阵容很强大：LSO是一个跟BPO、VPO并称三巨头的<del>腐国</del>英国 …</p></section>
-            <footer>
-                <p>Published: <time datetime="2014-03-07T20:45:00+08:00"> Fri 07 March 2014 </time></p>
-                <address>By
-                        <a href="./author/galoisplusplus.html">Galoisplusplus</a>
-                </address>
-            </footer>
-        </article>
-        <article>
-            <header> <h2><a href="./2014/03/02/20140302-angela-hewitt-piano-recital.html" rel="bookmark" title="Permalink to Angela Hewitt Piano Recital">Angela Hewitt Piano Recital</a></h2> </header>
-            <section><p>昨晚去听了Angela Hewitt的钢琴独奏会。Hewitt的演出还是挺难得的——她08年曾来帝都弹《平均律》，对观众的表现留下了不好的印象，之后就已经基本不来大陆了。这次的曲目也很有意思，上 …</p></section>
-            <footer>
-                <p>Published: <time datetime="2014-03-02T20:45:00+08:00"> Sun 02 March 2014 </time></p>
-                <address>By
-                        <a href="./author/galoisplusplus.html">Galoisplusplus</a>
-                </address>
-            </footer>
-        </article>
-        <article>
-            <header> <h2><a href="./2014/02/23/20140223-take-tmux-snapshots-automatically.html" rel="bookmark" title="Permalink to Take Tmux Snapshots Automatically">Take Tmux Snapshots Automatically</a></h2> </header>
-            <section><p>前段时间学校的EECS楼发生火灾，最近隔三差五停电检修，打断我在server上跑的实验。
+<header class="mast">
+<a class="brand" href="https://yszheda.github.io/blog/index.html">
+<img src="https://yszheda.github.io/blog/theme/mark.svg" alt="" width="90" height="104">
+<span>Galois<span>PlusPlus</span></span>
+</a>
+<img class="violin" srcset="https://yszheda.github.io/blog/theme/violin-small.webp 340w, https://yszheda.github.io/blog/theme/violin.webp 900w" sizes="(max-width: 620px) 27vw, (max-width: 1170px) 38vw, 440px" src="https://yszheda.github.io/blog/theme/violin.webp" alt="" width="1200" height="400"><nav aria-label="主导航">
+<a href="https://yszheda.github.io/blog/index.html" aria-current="page">首页</a>
+<a href="https://yszheda.github.io/blog/category/tech.html" >技术</a>
+<a href="https://yszheda.github.io/blog/category/music.html" >音乐</a>
+<a href="https://yszheda.github.io/blog/category/reading.html" >阅读</a>
+<a href="https://yszheda.github.io/blog/archives.html" >归档</a>
+<a class="github" href="https://github.com/yszheda">GitHub ↗</a>
+</nav>
+</header>
+<main><div class="section"><h1>最新文章</h1><span>86 篇文章</span></div>
+<article class="entry">
+<div class="meta"><time datetime="2014-04-03">2014.04.03</time><a href="https://yszheda.github.io/blog/category/tech.html">技术</a></div>
+<a class="story" href="https://yszheda.github.io/blog/2014/04/03/20140403-cuda-host-memory-models.html">
+<h2>CUDA Host Memory Models</h2>
+<p>之前写CUDA程序时光顾着如何加速跑在device(GPU)端的kernel function了，没太关注host(CPU)端的代码，直到上个月发现了我某个CUDA程序中的坑——host端内存模型使用不当导致在CPU和GPU之间的数据传输消耗了大量时间，这种overhead甚至占到了总时间的70%以上，成为最主要的瓶颈（bottleneck）。在填完这...</p>
+</a>
+</article>
+<article class="entry">
+<div class="meta"><time datetime="2014-03-15">2014.03.15</time><a href="https://yszheda.github.io/blog/category/music.html">音乐</a></div>
+<a class="story" href="https://yszheda.github.io/blog/2014/03/15/20140315-the-bfo-concert.html">
+<h2>the BFO Concert</h2>
+<p>今晚去听布达佩斯节日管弦乐团（Budapest Festival Orchestra）的音乐会。
+BFO成立至今也不过三十年，却早已成为享誉全球的著名乐团，甚至在《留声机》的一次排名中被列入世界前十名交响乐团之中。
+BFO的音乐总监兼创办人之一的Ivan Fischer是一位出生音乐世家的匈牙利指挥家（他的兄长Adam Fischer也是一位指挥家，师...</p>
+</a>
+</article>
+<article class="entry">
+<div class="meta"><time datetime="2014-03-07">2014.03.07</time><a href="https://yszheda.github.io/blog/category/music.html">音乐</a></div>
+<a class="story" href="https://yszheda.github.io/blog/2014/03/07/20140307-the-lso-concert.html">
+<h2>the LSO Concert</h2>
+<p>几个月前我就看到了伦敦交响乐团（London Symphony Orchestra）音乐会的消息，当时就觉得这一场不容错过。
+首先是阵容很强大：LSO是一个跟BPO、VPO并称三巨头的腐国英国老牌乐团；
+这次指挥是LSO的首席客座指挥Daniel Harding，他当过Abbado和Simon Rattle的助理，并曾是马勒室内乐团（ Mahler C...</p>
+</a>
+</article>
+<article class="entry">
+<div class="meta"><time datetime="2014-03-02">2014.03.02</time><a href="https://yszheda.github.io/blog/category/music.html">音乐</a></div>
+<a class="story" href="https://yszheda.github.io/blog/2014/03/02/20140302-angela-hewitt-piano-recital.html">
+<h2>Angela Hewitt Piano Recital</h2>
+<p>昨晚去听了Angela Hewitt的钢琴独奏会。Hewitt的演出还是挺难得的——她08年曾来帝都弹《平均律》，对观众的表现留下了不好的印象，之后就已经基本不来大陆了。这次的曲目也很有意思，上半场是BWV808和贝多芬第31号钢琴奏鸣曲（op110），下半场是BWV903和李斯特的奏鸣曲。这些曲子曲风迥异，但却都有一段赋格。</p>
+</a>
+</article>
+<article class="entry">
+<div class="meta"><time datetime="2014-02-23">2014.02.23</time><a href="https://yszheda.github.io/blog/category/tech.html">技术</a></div>
+<a class="story" href="https://yszheda.github.io/blog/2014/02/23/20140223-take-tmux-snapshots-automatically.html">
+<h2>Take Tmux Snapshots Automatically</h2>
+<p>前段时间学校的EECS楼发生火灾，最近隔三差五停电检修，打断我在server上跑的实验。
 而且我习惯上用tmux开多个session和window，一遇到停电我的tmux现场就悲剧了。
-复电重开机之后要把tmux现场手动重新建好也很麻烦，于 …</p></section>
-            <footer>
-                <p>Published: <time datetime="2014-02-23T16:12:00+08:00"> Sun 23 February 2014 </time></p>
-                <address>By
-                        <a href="./author/galoisplusplus.html">Galoisplusplus</a>
-                </address>
-            </footer>
-        </article>
-        <article>
-            <header> <h2><a href="./2014/01/21/20140121-r-dot-i-p-claudio-abbado.html" rel="bookmark" title="Permalink to R.I.P. Maestro Claudio Abbado">R.I.P. Maestro Claudio Abbado</a></h2> </header>
-            <section><p>一开始看到阿巴多大师辞世的消息还以为是网上的谣言，等到查了wiki上的链接才确信了这一古典音乐界的噩耗。
-尽管与肺癌斗争了十余年，大师在复出后仍然精力 …</p></section>
-            <footer>
-                <p>Published: <time datetime="2014-01-21T00:25:00+08:00"> Tue 21 January 2014 </time></p>
-                <address>By
-                        <a href="./author/galoisplusplus.html">Galoisplusplus</a>
-                </address>
-            </footer>
-        </article>
-        <article>
-            <header> <h2><a href="./2013/12/21/20131221-the-art-of-loving-reading-notes.html" rel="bookmark" title="Permalink to 弗洛姆《爱的艺术》读书笔记">弗洛姆《爱的艺术》读书笔记</a></h2> </header>
-            <section><p>最近跟舍友小书虫借了一本心理学家弗洛姆的著名作品《爱的艺术》：</p>
-<p>与浩如烟海的扯淡文艺书不同，这本一百来页的小书 …</p></section>
-            <footer>
-                <p>Published: <time datetime="2013-12-21T13:00:00+08:00"> Sat 21 December 2013 </time></p>
-                <address>By
-                        <a href="./author/galoisplusplus.html">Galoisplusplus</a>
-                </address>
-            </footer>
-        </article>
-        <article>
-            <header> <h2><a href="./2013/11/21/20131121-upgrading-compilers-on-centos.html" rel="bookmark" title="Permalink to Upgrading Compilers on CentOS">Upgrading Compilers on CentOS</a></h2> </header>
-            <section><p>这篇日志应该叫「六美分历险记」的，「六美分」顾名思义嘛，自然是指CentOS-6。</p>
-<p>下面扯扯为何对本屌来说是「历险」和为虾米要「历险」：
-偶对 …</p></section>
-            <footer>
-                <p>Published: <time datetime="2013-11-21T00:45:00+08:00"> Thu 21 November 2013 </time></p>
-                <address>By
-                        <a href="./author/galoisplusplus.html">Galoisplusplus</a>
-                </address>
-            </footer>
-        </article>
-        <article>
-            <header> <h2><a href="./2013/11/15/20131115-the-cbso-concert.html" rel="bookmark" title="Permalink to the CBSO Concert">the CBSO Concert</a></h2> </header>
-            <section><p>CBSO (City of Birmingham Symphony Orchestra)的这场音乐会还是偶在台北听的第一场音乐会。</p>
-<p>&lt;剧透&gt;下面容我碎碎念一会~&lt;/剧透&gt;</p>
-<p>&lt;碎碎念&gt;</p>
-<p>说来惭愧，偶去年来 …</p></section>
-            <footer>
-                <p>Published: <time datetime="2013-11-15T11:45:00+08:00"> Fri 15 November 2013 </time></p>
-                <address>By
-                        <a href="./author/galoisplusplus.html">Galoisplusplus</a>
-                </address>
-            </footer>
-        </article>
-        <article>
-            <header> <h2><a href="./2013/09/19/20130919-have-fun-with-vim-wiki.html" rel="bookmark" title="Permalink to have fun with vim wiki">have fun with vim wiki</a></h2> </header>
-            <section><p>写blog确实是一种消化和深入理解知识的方式，但往往要整理一个完整的主题相当的耗时间。
+复电重开机之后要把tmux现场手动重新建好也很麻烦，于是我就挤出一点时间琢磨着写个简单的script去自动保存和重载tmux的副本。</p>
+</a>
+</article>
+<article class="entry">
+<div class="meta"><time datetime="2014-01-21">2014.01.21</time><a href="https://yszheda.github.io/blog/category/music.html">音乐</a></div>
+<a class="story" href="https://yszheda.github.io/blog/2014/01/21/20140121-r-dot-i-p-claudio-abbado.html">
+<h2>R.I.P. Maestro Claudio Abbado</h2>
+<p>一开始看到阿巴多大师辞世的消息还以为是网上的谣言，等到查了wiki上的链接才确信了这一古典音乐界的噩耗。
+尽管与肺癌斗争了十余年，大师在复出后仍然精力旺盛，没想到却这么突然得撒手人寰，让人震惊之余颇为伤怀。</p>
+</a>
+</article>
+<article class="entry">
+<div class="meta"><time datetime="2013-12-21">2013.12.21</time><a href="https://yszheda.github.io/blog/category/reading.html">阅读</a></div>
+<a class="story" href="https://yszheda.github.io/blog/2013/12/21/20131221-the-art-of-loving-reading-notes.html">
+<h2>弗洛姆《爱的艺术》读书笔记</h2>
+<p>最近跟舍友小书虫借了一本心理学家弗洛姆的著名作品《爱的艺术》：</p>
+</a>
+</article>
+<article class="entry">
+<div class="meta"><time datetime="2013-11-21">2013.11.21</time><a href="https://yszheda.github.io/blog/category/tech.html">技术</a></div>
+<a class="story" href="https://yszheda.github.io/blog/2013/11/21/20131121-upgrading-compilers-on-centos.html">
+<h2>Upgrading Compilers on CentOS</h2>
+<p>这篇日志应该叫「六美分历险记」的，「六美分」顾名思义嘛，自然是指CentOS-6。</p>
+</a>
+</article>
+<article class="entry">
+<div class="meta"><time datetime="2013-11-15">2013.11.15</time><a href="https://yszheda.github.io/blog/category/music.html">音乐</a></div>
+<a class="story" href="https://yszheda.github.io/blog/2013/11/15/20131115-the-cbso-concert.html">
+<h2>the CBSO Concert</h2>
+<p>CBSO (City of Birmingham Symphony Orchestra)的这场音乐会还是偶在台北听的第一场音乐会。</p>
+</a>
+</article>
+<article class="entry">
+<div class="meta"><time datetime="2013-09-19">2013.09.19</time><a href="https://yszheda.github.io/blog/category/tech.html">技术</a></div>
+<a class="story" href="https://yszheda.github.io/blog/2013/09/19/20130919-have-fun-with-vim-wiki.html">
+<h2>have fun with vim wiki</h2>
+<p>写blog确实是一种消化和深入理解知识的方式，但往往要整理一个完整的主题相当的耗时间。
 平时我也想记一记一些有用然而散乱的tips，慢慢积累起来。
-作为一位Vim忠实粉 …</p></section>
-            <footer>
-                <p>Published: <time datetime="2013-09-19T15:31:00+08:00"> Thu 19 September 2013 </time></p>
-                <address>By
-                        <a href="./author/galoisplusplus.html">Galoisplusplus</a>
-                </address>
-            </footer>
-        </article>
-
-  <nav>
-    <ul>
-        <li><a href="./index.html">&Lang;</a></li>
-        <li><a href="./index7.html">&lang;</a></li>
-      <li>Page 8 / 9</li>
-        <li><a href="./index9.html">&rang;</a></li>
-        <li><a href="./index9.html">&Rang;</a></li>
-    </ul>
-  </nav>
-
-</body>
-</html>
+作为一位Vim忠实粉，我理所当然找到了大名鼎鼎的Vim插件Vimwiki，
+并开始借此搭建我的个人wiki。</p>
+</a>
+</article>
+<div class="pager">
+<a href="https://yszheda.github.io/blog/index7.html">← 上一页</a><span>8 / 9</span>
+<a href="https://yszheda.github.io/blog/index9.html">下一页 →</a></div>
+</main>
+<footer><span>© GaloisPlusPlus</span><a href="#top">回到顶部 ↑</a></footer>
+</body></html>

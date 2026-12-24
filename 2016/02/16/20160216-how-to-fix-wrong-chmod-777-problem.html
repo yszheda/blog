@@ -1,84 +1,78 @@
-<!DOCTYPE html>
-<html lang="zh">
+<!doctype html>
+<html lang="zh-CN">
 <head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <title>Galoisplusplus - 小记Linux/UNIX下错误权限恢复</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="../../../theme/css/animate.css">
-    <link rel="stylesheet" href="../../../theme/css/icomoon.css">
-    <link rel="stylesheet" href="../../../theme/css/bootstrap.css">
-    <link rel="stylesheet" href="../../../theme/css/style.css">
-    <link rel="stylesheet" href="../../../theme/css/custom.css">
-  
-
-
-    <meta name="description" content="How to Fix Wrong chmod+777 Problem" />
-
-    <meta name="tags" content="Linux" />
-    <meta name="tags" content="CS" />
-    <meta name="tags" content="tech" />
-    <meta name="tags" content="chmod" />
-    <meta name="tags" content="sudo" />
-    <meta name="tags" content="pkexec" />
-    <meta name="tags" content="acl" />
-    <meta name="tags" content="linux" />
-    <meta name="tags" content="UNIX" />
-    <meta name="tags" content="777" />
-    <meta name="tags" content="恢复" />
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小记Linux/UNIX下错误权限恢复 · GaloisPlusPlus</title>
+<link rel="icon" type="image/svg+xml" href="https://yszheda.github.io/blog/theme/mark.svg">
+<link rel="stylesheet" href="https://yszheda.github.io/blog/theme/folio.css">
+<link rel="stylesheet" href="https://yszheda.github.io/blog/theme/highlight.css">
 </head>
 <body>
-  <article>
-    <header>
-      <h2>
-        <a href="../../../2016/02/16/20160216-how-to-fix-wrong-chmod-777-problem.html" rel="bookmark"
-           title="Permalink to 小记Linux/UNIX下错误权限恢复">小记Linux/UNIX下错误权限恢复</a></h2>
-      
-    </header>
-    <p>继我<a href="http://galoisplusplus.coding.me/blog/2016/02/02/how-to-restore-deleted-file-in-linux/">不久前犯二</a>之后，今天一位同事小伙伴也逗逼了，给<code>/etc/sudoers</code>加了777权限...6666结果<code>sudo</code>就悲剧了：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal">1</span>
-<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>sudo: /etc/sudoers is mode 0777, should be 0440
+<header class="compact">
+<a class="brand" href="https://yszheda.github.io/blog/index.html">
+<img src="https://yszheda.github.io/blog/theme/mark.svg" alt="" width="90" height="104">
+<span>Galois<span>PlusPlus</span></span>
+</a>
+<nav aria-label="主导航">
+<a href="https://yszheda.github.io/blog/index.html" >首页</a>
+<a href="https://yszheda.github.io/blog/category/tech.html" aria-current="page">技术</a>
+<a href="https://yszheda.github.io/blog/category/music.html" >音乐</a>
+<a href="https://yszheda.github.io/blog/category/reading.html" >阅读</a>
+<a href="https://yszheda.github.io/blog/archives.html" >归档</a>
+<a class="github" href="https://github.com/yszheda">GitHub ↗</a>
+</nav>
+</header>
+<main><article class="post">
+<div class="meta"><time>2016.02.16</time><a href="https://yszheda.github.io/blog/category/tech.html">技术</a></div>
+<h1>小记Linux/UNIX下错误权限恢复</h1>
+<div class="prose"><p>继我<a href="https://yszheda.github.io/blog/2016/02/02/20160202-how-to-restore-deleted-file-in-linux.html">不久前犯二</a>之后，今天一位同事小伙伴也逗逼了，给<code>/etc/sudoers</code>加了777权限...6666结果<code>sudo</code>就悲剧了：
+<div class="highlight"><pre><span></span><code>sudo: /etc/sudoers is mode 0777, should be 0440
 sudo: no valid sudoers sources found, quitting 
-</code></pre></div></td></tr></table></div>
-
-<p>我一开始还想用<code>pkexec</code>恢复：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>pkexec chmod 0440 /etc/sudoers
-</code></pre></div></td></tr></table></div>
-
-<p>不料机器上木有装<code>PolicyKit</code>...</p>
+</code></pre></div></p>
+<p>我一开始还想用<code>pkexec</code>恢复：
+<div class="highlight"><pre><span></span><code>pkexec chmod 0440 /etc/sudoers
+</code></pre></div>
+不料机器上木有装<code>PolicyKit</code>...</p>
 <p>后来小伙伴找SA要root密码搞定了。不过这倒勾起了我的好奇心：这种悲剧除了<code>pkexec</code>、除了拿到root权限（包括重启系统进恢复模式）执行复原操作，难道只能GG了么？后来查到了<a href="https://gist.github.com/syxc/2822948">《sudo chmod 777 / 惨剧修复简单步骤》</a>这篇文章，发现获取和设置UNIX文件Access Control List (ACL)的命令<code>getacl</code>/<code>setacl</code>还能有这种妙用，这便是我想找的另一套解决方案了。</p>
 <p>不过，以后还是装上<code>PolicyKit</code>，以防不测吧...</p>
 <h1 id="_1">参考资料</h1>
 <p><a href="http://superuser.com/questions/300743/sudo-chmod-r-777">http://superuser.com/questions/300743/sudo-chmod-r-777</a></p>
 <p><a href="http://unix.stackexchange.com/questions/12998/wrongly-set-chmod-777-problems">Wrongly set chmod / 777. Problems?</a></p>
 <p><a href="http://askubuntu.com/questions/50704/sudo-error-is-mode-0777-should-be-0440">sudo error, is mode 0777, should be 0440</a></p>
-<p><a href="http://stackoverflow.com/questions/16682297/getting-message-sudo-must-be-setuid-root-but-sudo-is-already-owned-by-root">Getting message “sudo: must be setuid root”, but sudo IS already owned by root</a></p>
-    <footer>
-      <p>Published: <time datetime="2016-02-16T23:48:00+08:00">
-        Tue 16 February 2016
-      </time></p>
-        <address>
-          By             <a href="../../../author/galoisplusplus.html">Galoisplusplus</a>
-        </address>
-        <p>
-          Category: <a href="../../../category/tech.html">tech</a>
-        </p>
-        <p>
-          Tags:
-            <a href="../../../tag/linux.html">Linux</a>
-            <a href="../../../tag/cs.html">CS</a>
-            <a href="../../../tag/tech.html">tech</a>
-            <a href="../../../tag/chmod.html">chmod</a>
-            <a href="../../../tag/sudo.html">sudo</a>
-            <a href="../../../tag/pkexec.html">pkexec</a>
-            <a href="../../../tag/acl.html">acl</a>
-            <a href="../../../tag/linux.html">linux</a>
-            <a href="../../../tag/unix.html">UNIX</a>
-            <a href="../../../tag/777.html">777</a>
-            <a href="../../../tag/hui-fu.html">恢复</a>
-        </p>
-    </footer>
-  </article>
-</body>
-</html>
+<p><a href="http://stackoverflow.com/questions/16682297/getting-message-sudo-must-be-setuid-root-but-sudo-is-already-owned-by-root">Getting message “sudo: must be setuid root”, but sudo IS already owned by root</a></p></div>
+<a class="tag" href="https://yszheda.github.io/blog/tag/linux.html"># Linux</a><a class="tag" href="https://yszheda.github.io/blog/tag/cs.html"># CS</a><a class="tag" href="https://yszheda.github.io/blog/tag/tech.html"># tech</a><a class="tag" href="https://yszheda.github.io/blog/tag/chmod.html"># chmod</a><a class="tag" href="https://yszheda.github.io/blog/tag/sudo.html"># sudo</a><a class="tag" href="https://yszheda.github.io/blog/tag/pkexec.html"># pkexec</a><a class="tag" href="https://yszheda.github.io/blog/tag/acl.html"># acl</a><a class="tag" href="https://yszheda.github.io/blog/tag/unix.html"># UNIX</a><a class="tag" href="https://yszheda.github.io/blog/tag/777.html"># 777</a><a class="tag" href="https://yszheda.github.io/blog/tag/hui-fu.html"># 恢复</a><section class="discussion" aria-label="文章评论">
+<h2>评论</h2>
+<button type="button" aria-controls="disqus_thread">加载 Disqus 评论</button>
+<div id="disqus_thread" data-forum="galoisplusplus-blog"
+     data-url="https://yszheda.github.io/blog/2016/02/16/20160216-how-to-fix-wrong-chmod-777-problem.html"
+     data-id="20160216-how-to-fix-wrong-chmod-777-problem">
+<noscript>请启用 JavaScript 后加载评论。</noscript>
+</div>
+<script>
+const thread = document.getElementById('disqus_thread');
+const trigger = thread.previousElementSibling;
+window.disqus_config = function () {
+  this.page.url = thread.dataset.url;
+  this.page.identifier = thread.dataset.id;
+  this.page.title = document.querySelector('.post > h1').textContent;
+};
+trigger.addEventListener('click', () => {
+  trigger.disabled = true;
+  trigger.textContent = '正在加载…';
+  const script = document.createElement('script');
+  script.src = 'https://' + thread.dataset.forum + '.disqus.com/embed.js';
+  script.onload = () => { trigger.hidden = true; };
+  script.onerror = () => {
+    trigger.disabled = false;
+    trigger.textContent = '加载失败，点击重试';
+    script.remove();
+  };
+  document.head.appendChild(script);
+});
+</script>
+</section>
+</article>
+</main>
+<footer><span>© GaloisPlusPlus</span><a href="#top">回到顶部 ↑</a></footer>
+</body></html>

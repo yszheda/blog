@@ -1,54 +1,39 @@
-<!DOCTYPE html>
-<html lang="zh">
+<!doctype html>
+<html lang="zh-CN">
 <head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <title>Galoisplusplus - cocos2d-x前端开发UI流程</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="../../../theme/css/animate.css">
-    <link rel="stylesheet" href="../../../theme/css/icomoon.css">
-    <link rel="stylesheet" href="../../../theme/css/bootstrap.css">
-    <link rel="stylesheet" href="../../../theme/css/style.css">
-    <link rel="stylesheet" href="../../../theme/css/custom.css">
-  
-
-
-    <meta name="description" content="UI Workflow for Cocos2d-x Client Development" />
-
-    <meta name="tags" content="cocos2d-x" />
-    <meta name="tags" content="CS" />
-    <meta name="tags" content="tech" />
-    <meta name="tags" content="quick" />
-    <meta name="tags" content="quickx" />
-    <meta name="tags" content="quick-cocos2d-x" />
-    <meta name="tags" content="cocos" />
-    <meta name="tags" content="cocos2d" />
-    <meta name="tags" content="游戏开发" />
-    <meta name="tags" content="手游开发" />
-    <meta name="tags" content="mobile game" />
-    <meta name="tags" content="game devolopment" />
-    <meta name="tags" content="cocostudio" />
-    <meta name="tags" content="TexturePacker" />
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cocos2d-x前端开发UI流程 · GaloisPlusPlus</title>
+<link rel="icon" type="image/svg+xml" href="https://yszheda.github.io/blog/theme/mark.svg">
+<link rel="stylesheet" href="https://yszheda.github.io/blog/theme/folio.css">
+<link rel="stylesheet" href="https://yszheda.github.io/blog/theme/highlight.css">
 </head>
 <body>
-  <article>
-    <header>
-      <h2>
-        <a href="../../../2015/09/18/20150918-ui-workflow-for-cocos2d-x-project.html" rel="bookmark"
-           title="Permalink to cocos2d-x前端开发UI流程">cocos2d-x前端开发UI流程</a></h2>
-      
-    </header>
-    <p>手游前端开发中有一项很基础的流程，就是把美术资源拼成程序能用的UI界面。由于cocos2d-x并没有一套成熟的工具链，我们最开始是由美术大大们出效果图和切图资源，然后我们码农根据效果图，在<code>C++</code>代码中写设置位置、大小等界面逻辑。这种原始的人肉写界面代码的方法需要编译、链接、运行后才能看到最终的界面效果，如果效果不满意还需要重新来一遍，无疑大大降低了开发效率——说起来都是泪啊555......在经过一个多月挣扎之后，我们后来采用了<code>cocostudio</code> v1.0这个编辑器。虽然<code>cocostudio</code>还很不成熟，要让美术大大们上手也有难度，这项工作还是我们码农来做的，但相比之前好多了：<code>cocostudio</code> v1.0可以自动生成一个界面UI的配置json文件及其所需要的多张图集，免去了许多界面代码的编写和调试，而且将多张图片合并成图集可以减少draw calls开销。可是，随着系统越做越多，这一编辑器的弊端就越发明显。除了这个工具本身的bug导致各种所见非所得、给开发带来不便以外，由它自动生成的图集也带来了严重的问题：</p>
+<header class="compact">
+<a class="brand" href="https://yszheda.github.io/blog/index.html">
+<img src="https://yszheda.github.io/blog/theme/mark.svg" alt="" width="90" height="104">
+<span>Galois<span>PlusPlus</span></span>
+</a>
+<nav aria-label="主导航">
+<a href="https://yszheda.github.io/blog/index.html" >首页</a>
+<a href="https://yszheda.github.io/blog/category/tech.html" aria-current="page">技术</a>
+<a href="https://yszheda.github.io/blog/category/music.html" >音乐</a>
+<a href="https://yszheda.github.io/blog/category/reading.html" >阅读</a>
+<a href="https://yszheda.github.io/blog/archives.html" >归档</a>
+<a class="github" href="https://github.com/yszheda">GitHub ↗</a>
+</nav>
+</header>
+<main><article class="post">
+<div class="meta"><time>2015.09.18</time><a href="https://yszheda.github.io/blog/category/tech.html">技术</a></div>
+<h1>cocos2d-x前端开发UI流程</h1>
+<div class="prose"><p>手游前端开发中有一项很基础的流程，就是把美术资源拼成程序能用的UI界面。由于cocos2d-x并没有一套成熟的工具链，我们最开始是由美术大大们出效果图和切图资源，然后我们码农根据效果图，在<code>C++</code>代码中写设置位置、大小等界面逻辑。这种原始的人肉写界面代码的方法需要编译、链接、运行后才能看到最终的界面效果，如果效果不满意还需要重新来一遍，无疑大大降低了开发效率——说起来都是泪啊555......在经过一个多月挣扎之后，我们后来采用了<code>cocostudio</code> v1.0这个编辑器。虽然<code>cocostudio</code>还很不成熟，要让美术大大们上手也有难度，这项工作还是我们码农来做的，但相比之前好多了：<code>cocostudio</code> v1.0可以自动生成一个界面UI的配置json文件及其所需要的多张图集，免去了许多界面代码的编写和调试，而且将多张图片合并成图集可以减少draw calls开销。可是，随着系统越做越多，这一编辑器的弊端就越发明显。除了这个工具本身的bug导致各种所见非所得、给开发带来不便以外，由它自动生成的图集也带来了严重的问题：</p>
 <p>一是我们无法指定图集里有哪些图片。这又引发了不同系统共用的图片被加到不同图集里的问题，因为我们无法把共用图片管理起来，去指定UI编辑器使用共用的资源、不要把共用图片和每个系统各自的图片放到同一张图集里。后来我们开始做多语言版本，无法管理图集里的图片资源这一问题就更为严重了。</p>
 <!--
 ：因为同一张图片多语言版本的，图片大小一变，由`cocostudio`切分的多张图集。
 -->
-
 <p>二是该UI编辑器生成的图集对图片的packing算法并不理想，导致图集尺寸和文件大小偏大，而图片尺寸和大小一直是cocos2d-x游戏内存和存储空间占用的大头。</p>
 <p>本渣虽然早就有心想针对这些问题去革新这套UI流程，无奈大家的开发工作一直繁重。最近正好运营市场的大大们不知怎么就拍脑袋要给我们游戏换皮，把目前所有的UI界面全部换掉。趁着这么个<del>劳民伤财的</del>机会，本渣研究出一套更好的UI流程，因此也被组里暂时<del>甩给这个烫手山芋</del>委以前端开发负责人的重任，带领大家在有限的时间内按照新流程去完成换皮......</p>
 <!-- more -->
-
 <h1 id="goal">目标(Goal)</h1>
 <ul>
 <li>
@@ -109,8 +94,8 @@
 </li>
 </ul>
 <p>3.在<code>TexturePacker</code>中将第一级目录（例如<code>tp_proj/${lang}/common1</code>）拖进右边的Sprites栏，导出的plist和png指定到项目的目标资源目录下。plist和png的命名还是按规范来（例如上例就是<code>common1.png</code>和<code>common1.plist</code>）。这时候点击Publish按钮就可以生成图集了。</p>
-<p><img alt="image" src="/images/ui-workflow/1_1_tp.png"></p>
-<p><img alt="image" src="/images/ui-workflow/1_2_tp.png"></p>
+<p><img alt="image" decoding="async" height="802" loading="lazy" src="https://yszheda.github.io/blog/images/ui-workflow/1_1_tp.png" width="1077"/></p>
+<p><img alt="image" decoding="async" height="599" loading="lazy" src="https://yszheda.github.io/blog/images/ui-workflow/1_2_tp.png" width="396"/></p>
 <ul>
 <li>
 <p><strong>注意：在<code>TexturePacker</code>的"Size constraints"选项里选Any Size，不要选择默认的POT！</strong></p>
@@ -126,35 +111,35 @@
 </li>
 </ul>
 <p>4.新建<code>cocostudio</code>项目，导入资源时选择之前放图片的二级目录（例如<code>tp_proj/${lang}/common1/common1</code>）：</p>
-<p><img alt="image" src="/images/ui-workflow/2_1_import.png"></p>
-<p><img alt="image" src="/images/ui-workflow/2_2_import.png"></p>
-<p><img alt="image" src="/images/ui-workflow/2_3_import.png"></p>
+<p><img alt="image" decoding="async" height="190" loading="lazy" src="https://yszheda.github.io/blog/images/ui-workflow/2_1_import.png" width="260"/></p>
+<p><img alt="image" decoding="async" height="527" loading="lazy" src="https://yszheda.github.io/blog/images/ui-workflow/2_2_import.png" width="723"/></p>
+<p><img alt="image" decoding="async" height="144" loading="lazy" src="https://yszheda.github.io/blog/images/ui-workflow/2_3_import.png" width="263"/></p>
 <p>5.新建合图(Sprite Sheet)文件，注意文件名必须是之前<code>TexturePacker</code>所导出的图集名字：</p>
-<p><img alt="image" src="/images/ui-workflow/3_1_csi.png"></p>
-<p><img alt="image" src="/images/ui-workflow/3_2_csi.png"></p>
-<p><img alt="image" src="/images/ui-workflow/3_3_csi.png"></p>
+<p><img alt="image" decoding="async" height="193" loading="lazy" src="https://yszheda.github.io/blog/images/ui-workflow/3_1_csi.png" width="260"/></p>
+<p><img alt="image" decoding="async" height="333" loading="lazy" src="https://yszheda.github.io/blog/images/ui-workflow/3_2_csi.png" width="466"/></p>
+<p><img alt="image" decoding="async" height="157" loading="lazy" src="https://yszheda.github.io/blog/images/ui-workflow/3_3_csi.png" width="262"/></p>
 <p>6.在合图文件中把相应的导入资源拖进去：</p>
-<p><img alt="image" src="/images/ui-workflow/4_1_csi.png"></p>
+<p><img alt="image" decoding="async" height="170" loading="lazy" src="https://yszheda.github.io/blog/images/ui-workflow/4_1_csi.png" width="365"/></p>
 <p>这时资源左上角会有记号：</p>
-<p><img alt="image" src="/images/ui-workflow/4_3_csi.png"></p>
+<p><img alt="image" decoding="async" height="162" loading="lazy" src="https://yszheda.github.io/blog/images/ui-workflow/4_3_csi.png" width="263"/></p>
 <ul>
 <li><em>注意：右侧的设置（如“最大尺寸”）要与<code>TexturePacker</code>的设置一致。</em></li>
 </ul>
-<p><img alt="image" src="/images/ui-workflow/4_2_csi.png"></p>
+<p><img alt="image" decoding="async" height="321" loading="lazy" src="https://yszheda.github.io/blog/images/ui-workflow/4_2_csi.png" width="352"/></p>
 <ul>
 <li><em>注意：如果你之前的plist和png文件的实际资源目录和cocos资源搜索路径不同（比方说实际资源目录是资源搜索路径下的atlases目录），做好合图文件后需要在<code>cocostudio</code>新建一个atlases文件夹，把所有合图文件移到atlases下。只是因为目前项目搜索路径不包括atlases，需要把这一相对路径写入对应的csb里，否则<code>cocos2d-x</code>的<code>SpriteFrameCache</code>将无法正确找到图集。</em></li>
 </ul>
 <p>7.现在可以新建Node/Layer/Scene来做具体某个系统的界面了，资源都是直接用导入的图片，接下来都是平常做UI的流程了。不过最好别引入<code>cocostudio</code>默认的UI资源，例如按钮默认的图片，把按钮三种状态的图都填了：</p>
-<p><img alt="这是cocostudio默认的按钮三种状态的图" src="/images/ui-workflow/5_1_button.png"></p>
-<p><img alt="[不推荐的方式]没有指定按钮disabled状态的图片" src="/images/ui-workflow/5_2_button.png"></p>
-<p><img alt="[推荐的方式]指定按钮三种状态的图片" src="/images/ui-workflow/5_3_button.png"></p>
+<p><img alt="这是cocostudio默认的按钮三种状态的图" decoding="async" height="99" loading="lazy" src="https://yszheda.github.io/blog/images/ui-workflow/5_1_button.png" width="340"/><span class="caption">这是cocostudio默认的按钮三种状态的图</span></p>
+<p><img alt="[不推荐的方式]没有指定按钮disabled状态的图片" decoding="async" height="97" loading="lazy" src="https://yszheda.github.io/blog/images/ui-workflow/5_2_button.png" width="344"/><span class="caption">[不推荐的方式]没有指定按钮disabled状态的图片</span></p>
+<p><img alt="[推荐的方式]指定按钮三种状态的图片" decoding="async" height="103" loading="lazy" src="https://yszheda.github.io/blog/images/ui-workflow/5_3_button.png" width="343"/><span class="caption">[推荐的方式]指定按钮三种状态的图片</span></p>
 <ul>
 <li>关于<code>cocostudio</code> v2.1beta使用注意事项，之后会继续谈。</li>
 </ul>
 <p>8.点击Publish，这时候我们只需要把<code>cocostudio</code>项目目录中res下的csb文件拷到资源目录下面就可以啦！</p>
-<p><img alt="image" src="/images/ui-workflow/6_2_publish.png"></p>
+<p><img alt="image" decoding="async" height="58" loading="lazy" src="https://yszheda.github.io/blog/images/ui-workflow/6_2_publish.png" width="139"/></p>
 <p>当然，别忘了把<code>cocostudio</code>项目相关的图片、ccs、csd、csi等文件都加到版本控制里。</p>
-<p><img alt="image" src="/images/ui-workflow/6_1_proj.png"></p>
+<p><img alt="image" decoding="async" height="703" loading="lazy" src="https://yszheda.github.io/blog/images/ui-workflow/6_1_proj.png" width="1002"/></p>
 <p>9.对于多语言版本，一般很少需要做编辑UI界面的改动，只需要更新对应<code>tp_proj/${lang}</code>下的图片资源，生成相应的图集即可。</p>
 <h1 id="qa">Q&amp;A</h1>
 <ul>
@@ -200,7 +185,137 @@
 图片同名自然好找的啦，那样你就不用问了。如果不同名呢？嘿嘿，本渣早就想到了，写好了<a href="https://gist.github.com/yszheda/05382886bdbd3abd279a">脚本</a>，支持搜索与指定的文件内容相同的文件、以及搜索所有与指定目录里文件内容相同的文件：</p>
 </li>
 </ul>
-<p>[Code: find_texture.py]</p>
+<p><a href="https://yszheda.github.io/blog/samples/find_texture.py"><code>find_texture.py</code></a></p>
+<div class="highlight"><pre><span></span><code><span class="ch">#!/usr/bin/env python</span>
+<span class="c1"># coding:utf-8</span>
+<span class="c1"># find duplicate png in tp projects</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">getopt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">hashlib</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">filecmp</span>
+
+
+<span class="n">TEXTURE_ROOT</span> <span class="o">=</span> <span class="s1">'tp_proj'</span>
+<span class="n">HASH_FUNC</span> <span class="o">=</span> <span class="n">hashlib</span><span class="o">.</span><span class="n">sha512</span>
+<span class="n">DEFAULT_LANG</span> <span class="o">=</span> <span class="s1">'en'</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">get_pwd</span><span class="p">():</span>
+    <span class="k">return</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="vm">__file__</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">chunk_reader</span><span class="p">(</span><span class="n">fobj</span><span class="p">,</span> <span class="n">chunk_size</span><span class="o">=</span><span class="mi">1024</span><span class="p">):</span>
+    <span class="c1"># Reference:</span>
+    <span class="c1"># http://stackoverflow.com/questions/748675/finding-duplicate-files-and-removing-them</span>
+<span class="w">    </span><span class="sd">"""Generator that reads a file in chunks of bytes"""</span>
+    <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+        <span class="n">chunk</span> <span class="o">=</span> <span class="n">fobj</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">chunk_size</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">chunk</span><span class="p">:</span>
+            <span class="k">return</span>
+        <span class="k">yield</span> <span class="n">chunk</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">gen_hash_obj</span><span class="p">(</span><span class="n">file_name</span><span class="p">):</span>
+    <span class="n">hashobj</span> <span class="o">=</span> <span class="n">HASH_FUNC</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">chunk</span> <span class="ow">in</span> <span class="n">chunk_reader</span><span class="p">(</span><span class="nb">open</span><span class="p">(</span><span class="n">file_name</span><span class="p">,</span> <span class="s1">'rb'</span><span class="p">)):</span>
+        <span class="n">hashobj</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">chunk</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">hashobj</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">update_dir_hashmap</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">hashmap_list</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">root</span><span class="p">,</span> <span class="n">dirs</span><span class="p">,</span> <span class="n">files</span> <span class="ow">in</span> <span class="n">os</span><span class="o">.</span><span class="n">walk</span><span class="p">(</span><span class="n">path</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">file_name</span> <span class="ow">in</span> <span class="n">files</span><span class="p">:</span>
+            <span class="n">full_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">root</span><span class="p">,</span> <span class="n">file_name</span><span class="p">))</span>
+            <span class="n">hashobj</span> <span class="o">=</span> <span class="n">gen_hash_obj</span><span class="p">(</span><span class="n">full_path</span><span class="p">)</span>
+            <span class="n">file_id</span> <span class="o">=</span> <span class="n">hashobj</span><span class="o">.</span><span class="n">hexdigest</span><span class="p">()</span>
+            <span class="k">for</span> <span class="n">hashmap</span> <span class="ow">in</span> <span class="n">hashmap_list</span><span class="p">:</span>
+                <span class="n">duplicate_info</span> <span class="o">=</span> <span class="n">hashmap</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">file_id</span><span class="p">)</span>
+
+                <span class="k">if</span> <span class="n">duplicate_info</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="n">duplicate_info</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+
+                <span class="n">duplicate_info</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">full_path</span><span class="p">)</span>
+                <span class="n">hashmap</span><span class="p">[</span><span class="n">file_id</span><span class="p">]</span> <span class="o">=</span> <span class="n">duplicate_info</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">find_duplicates</span><span class="p">(</span><span class="n">input_dir</span><span class="p">,</span> <span class="n">lang</span><span class="p">):</span>
+    <span class="n">pwd</span> <span class="o">=</span> <span class="n">get_pwd</span><span class="p">()</span>
+    <span class="n">search_path</span> <span class="o">=</span> <span class="n">pwd</span> <span class="o">+</span> <span class="n">TEXTURE_ROOT</span> <span class="o">+</span> <span class="n">lang</span>
+    <span class="nb">print</span> <span class="s2">"Comparing </span><span class="si">%s</span><span class="s2"> and </span><span class="si">%s</span><span class="s2">"</span> <span class="o">%</span> <span class="p">(</span><span class="n">input_dir</span><span class="p">,</span> <span class="n">search_path</span><span class="p">)</span>
+
+    <span class="n">total_hashmap</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="n">input_dir_hashmap</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="n">update_dir_hashmap</span><span class="p">(</span><span class="n">search_path</span><span class="p">,</span> <span class="p">[</span><span class="n">total_hashmap</span><span class="p">])</span>
+    <span class="n">update_dir_hashmap</span><span class="p">(</span><span class="n">input_dir</span><span class="p">,</span> <span class="p">[</span><span class="n">total_hashmap</span><span class="p">,</span> <span class="n">input_dir_hashmap</span><span class="p">])</span>
+
+    <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">input_dir_hashmap</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="n">duplicate_info</span> <span class="o">=</span> <span class="n">total_hashmap</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">k</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">duplicate_info</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="nb">print</span> <span class="s2">"========================================"</span>
+            <span class="nb">print</span> <span class="s2">"The following </span><span class="si">%s</span><span class="s2"> files are duplicated:"</span> <span class="o">%</span> <span class="nb">len</span><span class="p">(</span><span class="n">duplicate_info</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">file_path</span> <span class="ow">in</span> <span class="n">duplicate_info</span><span class="p">:</span>
+                <span class="nb">print</span> <span class="n">file_path</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">find_file</span><span class="p">(</span><span class="n">input_file</span><span class="p">,</span> <span class="n">lang</span><span class="p">):</span>
+    <span class="n">pwd</span> <span class="o">=</span> <span class="n">get_pwd</span><span class="p">()</span>
+    <span class="n">search_path</span> <span class="o">=</span> <span class="n">pwd</span> <span class="o">+</span> <span class="n">TEXTURE_ROOT</span> <span class="o">+</span> <span class="n">lang</span>
+    <span class="nb">print</span> <span class="s2">"Searching </span><span class="si">%s</span><span class="s2"> in </span><span class="si">%s</span><span class="s2">"</span> <span class="o">%</span> <span class="p">(</span><span class="n">input_file</span><span class="p">,</span> <span class="n">search_path</span><span class="p">)</span>
+
+    <span class="n">isFound</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">for</span> <span class="n">root</span><span class="p">,</span> <span class="n">dirs</span><span class="p">,</span> <span class="n">files</span> <span class="ow">in</span> <span class="n">os</span><span class="o">.</span><span class="n">walk</span><span class="p">(</span><span class="n">search_path</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">file_name</span> <span class="ow">in</span> <span class="n">files</span><span class="p">:</span>
+            <span class="n">full_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">root</span><span class="p">,</span> <span class="n">file_name</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">filecmp</span><span class="o">.</span><span class="n">cmp</span><span class="p">(</span><span class="n">input_file</span><span class="p">,</span> <span class="n">full_path</span><span class="p">):</span>
+                <span class="nb">print</span> <span class="s2">"The texture is already added as: </span><span class="si">%s</span><span class="s2">."</span> <span class="o">%</span> <span class="n">full_path</span>
+                <span class="n">isFound</span> <span class="o">=</span> <span class="kc">True</span>
+                <span class="k">if</span> <span class="ow">not</span> <span class="n">isFound</span><span class="p">:</span>
+                    <span class="nb">print</span> <span class="s2">"The texture has not been added: </span><span class="si">%s</span><span class="s2">."</span> <span class="o">%</span> <span class="n">input_file</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">usage</span><span class="p">():</span>
+    <span class="nb">print</span> <span class="s1">'Usage: '</span> <span class="o">+</span> <span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="s1">' -f &lt;texture file&gt; -d &lt;dir&gt; [-l &lt;lang&gt;]'</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">argv</span><span class="p">):</span>
+    <span class="n">lang</span> <span class="o">=</span> <span class="n">DEFAULT_LANG</span>
+    <span class="n">input_dir</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">input_file</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">opts</span><span class="p">,</span> <span class="n">args</span> <span class="o">=</span> <span class="n">getopt</span><span class="o">.</span><span class="n">getopt</span><span class="p">(</span><span class="n">argv</span><span class="p">,</span> <span class="s2">"hf:d:l:"</span><span class="p">,</span> <span class="p">[</span><span class="s1">'help'</span><span class="p">,</span>
+                                                     <span class="s1">'file='</span><span class="p">,</span>
+                                                     <span class="s1">'dir='</span><span class="p">,</span>
+                                                     <span class="s1">'lang='</span><span class="p">])</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">opts</span><span class="p">:</span>
+            <span class="nb">print</span> <span class="s1">'No options supplied'</span>
+            <span class="n">usage</span><span class="p">()</span>
+    <span class="k">except</span> <span class="n">getopt</span><span class="o">.</span><span class="n">GetoptError</span> <span class="k">as</span> <span class="n">err</span><span class="p">:</span>
+        <span class="n">sys</span><span class="o">.</span><span class="n">stderr</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">err</span><span class="p">))</span>
+        <span class="n">sys</span><span class="o">.</span><span class="n">exit</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+
+    <span class="k">for</span> <span class="n">opt</span><span class="p">,</span> <span class="n">arg</span> <span class="ow">in</span> <span class="n">opts</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">opt</span> <span class="ow">in</span> <span class="p">(</span><span class="s1">'-f'</span><span class="p">,</span> <span class="s1">'--file'</span><span class="p">):</span>
+            <span class="n">input_file</span> <span class="o">=</span> <span class="n">arg</span>
+        <span class="k">elif</span> <span class="n">opt</span> <span class="ow">in</span> <span class="p">(</span><span class="s1">'-d'</span><span class="p">,</span> <span class="s1">'--dir'</span><span class="p">):</span>
+            <span class="n">input_dir</span> <span class="o">=</span> <span class="n">arg</span>
+        <span class="k">elif</span> <span class="n">opt</span> <span class="ow">in</span> <span class="p">(</span><span class="s1">'-l'</span><span class="p">,</span> <span class="s1">'--lang'</span><span class="p">):</span>
+            <span class="n">lang</span> <span class="o">=</span> <span class="n">arg</span>
+        <span class="k">elif</span> <span class="n">opt</span> <span class="ow">in</span> <span class="p">(</span><span class="s1">'-h'</span><span class="p">,</span> <span class="s1">'--help'</span><span class="p">):</span>
+            <span class="n">usage</span><span class="p">()</span>
+            <span class="n">sys</span><span class="o">.</span><span class="n">exit</span><span class="p">()</span>
+
+    <span class="k">if</span> <span class="n">input_dir</span><span class="p">:</span>
+        <span class="n">find_duplicates</span><span class="p">(</span><span class="n">input_dir</span><span class="p">,</span> <span class="n">lang</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">input_file</span><span class="p">:</span>
+        <span class="n">find_file</span><span class="p">(</span><span class="n">input_file</span><span class="p">,</span> <span class="n">lang</span><span class="p">)</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">main</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">[</span><span class="mi">1</span><span class="p">:])</span>
+</code></pre></div>
 <ul>
 <li>
 <p><strong>Q. 我想把一些图片资源从一张图集里移到另一张图集里，或者把某些图片删掉，会影响到用到这些资源的<code>cocostudio</code>项目，该怎么办？</strong></p>
@@ -212,10 +327,223 @@
 你只需要把<code>cocostudio</code>下的资源整理好（例如移动或删除）——相信聪明的你已经想到：只需要把<code>TexturePacker</code>项目所管理的图片资源整理好，运行下前面提到的同步脚本就可以，不用再在<code>cocostudio</code>项目里再整理一遍——运行下<code>refresh_cocostudio_proj.sh</code>就可以了：</p>
 </li>
 </ul>
-<p>[Code: cocostudio/bash/refresh_csi.sh]</p>
-<p>[Code: cocostudio/bash/refresh_csd.sh]</p>
-<p>[Code: cocostudio/bash/refresh_ccs.sh]</p>
-<p>[Code: cocostudio/bash/refresh_cocostudio_proj.sh]</p>
+<p><a href="https://yszheda.github.io/blog/samples/cocostudio/bash/refresh_csi.sh"><code>cocostudio/bash/refresh_csi.sh</code></a></p>
+<div class="highlight"><pre><span></span><code><span class="ch">#!/bin/bash</span>
+<span class="c1"># Refresh cocostudio SpriteFrameSheet *.csi</span>
+
+<span class="nv">CSI_FILE</span><span class="o">=</span><span class="nv">$1</span>
+
+<span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span>!<span class="w"> </span>-f<span class="w"> </span><span class="si">${</span><span class="nv">CSI_FILE</span><span class="si">}</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">CSI_FILE</span><span class="si">}</span><span class="s2"> is not existed!"</span>
+<span class="w">    </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span>
+<span class="k">fi</span>
+
+<span class="c1"># echo ${CSI_FILE}</span>
+<span class="nv">ATLAS_NAME</span><span class="o">=</span><span class="sb">`</span><span class="nb">echo</span><span class="w"> </span><span class="si">${</span><span class="nv">CSI_FILE</span><span class="si">}</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>awk<span class="w"> </span>-F<span class="s2">"/"</span><span class="w"> </span><span class="s1">'{print $NF}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sed<span class="w"> </span><span class="s1">'s/.csi//'</span><span class="sb">`</span>
+<span class="c1"># echo "${ATLAS_NAME}"</span>
+<span class="nv">RES_PATH</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>dirname<span class="w"> </span><span class="si">${</span><span class="nv">CSI_FILE</span><span class="si">}</span><span class="k">)</span><span class="s2">/../"</span>
+<span class="c1"># echo "${RES_PATH}"</span>
+<span class="nv">ATLAS_RES_PATH</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">RES_PATH</span><span class="si">}</span><span class="s2">/</span><span class="si">${</span><span class="nv">ATLAS_NAME</span><span class="si">}</span><span class="s2">"</span>
+<span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span>-d<span class="w"> </span><span class="si">${</span><span class="nv">ATLAS_RES_PATH</span><span class="si">}</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="c1">#    echo "${ATLAS_RES_PATH} exist!"</span>
+<span class="w">    </span>sed<span class="w"> </span>-i.bak<span class="w"> </span><span class="s1">'/FilePathData/d'</span><span class="w"> </span><span class="si">${</span><span class="nv">CSI_FILE</span><span class="si">}</span>
+<span class="w">    </span><span class="nv">line</span><span class="o">=</span><span class="sb">`</span>cat<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">CSI_FILE</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-n<span class="w"> </span><span class="s2">"&lt;ImageFiles&gt;"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>awk<span class="w"> </span>-F<span class="s2">":"</span><span class="w"> </span><span class="s1">'{print $1}'</span><span class="sb">`</span>
+<span class="w">    </span><span class="nv">line</span><span class="o">=</span><span class="sb">`</span>expr<span class="w"> </span><span class="si">${</span><span class="nv">line</span><span class="si">}</span><span class="w"> </span>+<span class="w"> </span><span class="m">1</span><span class="sb">`</span>
+<span class="c1">#    echo $line</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span>PNG_FILE<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="sb">`</span>ls<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">ATLAS_RES_PATH</span><span class="si">}</span><span class="s2">/"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span><span class="s2">".png</span>$<span class="s2">"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>awk<span class="w"> </span>-F<span class="s2">"/"</span><span class="w"> </span><span class="s1">'{print $NF}'</span><span class="sb">`</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="c1">#        echo ${PNG_FILE}</span>
+<span class="w">        </span><span class="c1"># Note: on mac, sed is different (e.g. command i expects \ followed by text)</span>
+<span class="w">        </span><span class="c1"># Please use gsed instead, or set `alias sed=gsed`</span>
+<span class="w">        </span>gsed<span class="w"> </span>-i.bak<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">line</span><span class="si">}</span><span class="s2">i\ \ \ \ \ \ &lt;FilePathData Path=\"</span><span class="si">${</span><span class="nv">ATLAS_NAME</span><span class="si">}</span><span class="s2">/</span><span class="si">${</span><span class="nv">PNG_FILE</span><span class="si">}</span><span class="s2">\" /&gt;"</span><span class="w"> </span><span class="si">${</span><span class="nv">CSI_FILE</span><span class="si">}</span>
+<span class="w">    </span><span class="k">done</span>
+<span class="w">    </span>rm<span class="w"> </span><span class="si">${</span><span class="nv">CSI_FILE</span><span class="si">}</span>.bak
+<span class="k">fi</span>
+</code></pre></div>
+<p><a href="https://yszheda.github.io/blog/samples/cocostudio/bash/refresh_csd.sh"><code>cocostudio/bash/refresh_csd.sh</code></a></p>
+<div class="highlight"><pre><span></span><code><span class="ch">#!/bin/bash</span>
+<span class="c1"># Refresh cocostudio csd</span>
+
+<span class="nv">CSD_FILE</span><span class="o">=</span><span class="nv">$1</span>
+
+<span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span>!<span class="w"> </span>-f<span class="w"> </span><span class="si">${</span><span class="nv">CSD_FILE</span><span class="si">}</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">CSD_FILE</span><span class="si">}</span><span class="s2"> is not existed!"</span>
+<span class="w">    </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span>
+<span class="k">fi</span>
+
+<span class="c1"># cp ${CSD_FILE}{,-bak}</span>
+<span class="c1"># echo "Backup original ${CSD_FILE} to ${CSD_FILE}-bak"</span>
+
+<span class="nv">RES_PATH</span><span class="o">=</span><span class="sb">`</span>dirname<span class="w"> </span><span class="si">${</span><span class="nv">CSD_FILE</span><span class="si">}</span><span class="sb">`</span>
+<span class="k">for</span><span class="w"> </span>PNG<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="sb">`</span>cat<span class="w"> </span><span class="si">${</span><span class="nv">CSD_FILE</span><span class="si">}</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>Plist<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-o<span class="w"> </span><span class="s1">'Path="[^"]*'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sed<span class="w"> </span><span class="s1">'s/Path=\"//'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>png<span class="w"> </span><span class="p">|</span><span class="w"> </span>sort<span class="w"> </span><span class="p">|</span><span class="w"> </span>uniq<span class="sb">`</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="c1">#    echo ${PNG}</span>
+<span class="w">    </span><span class="nv">PNG_NAME</span><span class="o">=</span><span class="sb">`</span><span class="nb">echo</span><span class="w"> </span><span class="si">${</span><span class="nv">PNG</span><span class="si">}</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>awk<span class="w"> </span>-F<span class="s2">"/"</span><span class="w"> </span><span class="s1">'{print $NF}'</span><span class="sb">`</span>
+<span class="w">    </span><span class="nv">OLD_NAMESPACE</span><span class="o">=</span><span class="sb">`</span><span class="nb">echo</span><span class="w"> </span><span class="si">${</span><span class="nv">PNG</span><span class="si">}</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>awk<span class="w"> </span>-F<span class="s2">"/"</span><span class="w"> </span><span class="s1">'{print $(NF-1)}'</span><span class="sb">`</span>
+<span class="c1">#    echo ${PNG_NAME}</span>
+<span class="w">    </span><span class="nv">PNG_REAL_PATHS</span><span class="o">=</span><span class="sb">`</span>find<span class="w"> </span><span class="si">${</span><span class="nv">RES_PATH</span><span class="si">}</span><span class="w"> </span>-name<span class="w"> </span><span class="si">${</span><span class="nv">PNG_NAME</span><span class="si">}</span><span class="sb">`</span>
+<span class="w">    </span><span class="nv">IS_NAMESPACE_CHANGED</span><span class="o">=</span><span class="nb">false</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span>PNG_REAL_PATH<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="si">${</span><span class="nv">PNG_REAL_PATHS</span><span class="p">[@]</span><span class="si">}</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="w">        </span><span class="nv">REAL_NAMESPACE</span><span class="o">=</span><span class="sb">`</span><span class="nb">echo</span><span class="w"> </span><span class="si">${</span><span class="nv">PNG_REAL_PATH</span><span class="si">}</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>awk<span class="w"> </span>-F<span class="w"> </span><span class="s2">"/"</span><span class="w"> </span><span class="s1">'{print $(NF-1)}'</span><span class="sb">`</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">OLD_NAMESPACE</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">REAL_NAMESPACE</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">            </span><span class="nv">IS_NAMESPACE_CHANGED</span><span class="o">=</span><span class="nb">true</span>
+<span class="w">            </span><span class="k">break</span>
+<span class="w">        </span><span class="k">fi</span>
+<span class="w">    </span><span class="k">done</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="si">${</span><span class="nv">IS_NAMESPACE_CHANGED</span><span class="si">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">false</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="c1">#        echo "old namespace: ${OLD_NAMESPACE}"</span>
+<span class="c1">#        echo "real namespace: ${REAL_NAMESPACE}"</span>
+<span class="c1">#        cat ${CSD_FILE} | grep ${PNG_NAME} | grep Path | grep Plist | sed 's/${OLD_NAMESPACE}/${REAL_NAMESPACE}/g'</span>
+<span class="w">        </span><span class="nv">REPLACE_LINES</span><span class="o">=</span><span class="sb">`</span>cat<span class="w"> </span><span class="si">${</span><span class="nv">CSD_FILE</span><span class="si">}</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-n<span class="w"> </span><span class="si">${</span><span class="nv">PNG_NAME</span><span class="si">}</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>Path<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>Plist<span class="w"> </span><span class="p">|</span><span class="w"> </span>awk<span class="w"> </span>-F<span class="s2">":"</span><span class="w"> </span><span class="s1">'{print $1}'</span><span class="sb">`</span>
+<span class="w">        </span><span class="nb">declare</span><span class="w"> </span>-a<span class="w"> </span><span class="nv">lines</span><span class="o">=(</span><span class="w"> </span><span class="nv">$REPLACE_LINES</span><span class="w"> </span><span class="o">)</span>
+<span class="c1">#        echo ${lines}</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span>line<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">lines</span><span class="p">[@]</span><span class="si">}</span><span class="s2">"</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="c1">#            echo "Replace ${line}"</span>
+<span class="w">            </span>sed<span class="w"> </span>-i.bak<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">line</span><span class="si">}</span><span class="s2">s/</span><span class="si">${</span><span class="nv">OLD_NAMESPACE</span><span class="si">}</span><span class="s2">/</span><span class="si">${</span><span class="nv">REAL_NAMESPACE</span><span class="si">}</span><span class="s2">/g"</span><span class="w"> </span><span class="si">${</span><span class="nv">CSD_FILE</span><span class="si">}</span>
+<span class="w">        </span><span class="k">done</span>
+<span class="w">        </span>rm<span class="w"> </span><span class="si">${</span><span class="nv">CSD_FILE</span><span class="si">}</span>.bak
+<span class="w">    </span><span class="k">fi</span>
+<span class="k">done</span>
+</code></pre></div>
+<p><a href="https://yszheda.github.io/blog/samples/cocostudio/bash/refresh_ccs.sh"><code>cocostudio/bash/refresh_ccs.sh</code></a></p>
+<div class="highlight"><pre><span></span><code><span class="ch">#!/bin/bash</span>
+<span class="c1"># Refresh cocostudio ccs</span>
+
+<span class="nv">CCS_FILE</span><span class="o">=</span><span class="nv">$1</span>
+
+<span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span>!<span class="w"> </span>-f<span class="w"> </span><span class="si">${</span><span class="nv">CCS_FILE</span><span class="si">}</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">CCS_FILE</span><span class="si">}</span><span class="s2"> is not existed!"</span>
+<span class="w">    </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span>
+<span class="k">fi</span>
+
+<span class="nv">ATLAS_NAME</span><span class="o">=</span><span class="sb">`</span><span class="nb">echo</span><span class="w"> </span><span class="si">${</span><span class="nv">CCS_FILE</span><span class="si">}</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>awk<span class="w"> </span>-F<span class="s2">"/"</span><span class="w"> </span><span class="s1">'{print $NF}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sed<span class="w"> </span><span class="s1">'s/.ccs//'</span><span class="sb">`</span>
+
+<span class="nv">HEADER</span><span class="o">=</span><span class="s2">"&lt;Solution&gt;</span>
+<span class="s2">  &lt;PropertyGroup Name=\"</span><span class="si">${</span><span class="nv">ATLAS_NAME</span><span class="si">}</span><span class="s2">\" Version=\"2.0.8.0\" Type=\"CocosStudio\" /&gt;</span>
+<span class="s2">  &lt;SolutionFolder&gt;</span>
+<span class="s2">    &lt;Group ctype=\"ResourceGroup\"&gt;</span>
+<span class="s2">      &lt;RootFolder Name=\".\"&gt;</span>
+<span class="s2">"</span>
+
+<span class="nv">FOOTER</span><span class="o">=</span><span class="s2">"</span>
+<span class="s2">      &lt;/RootFolder&gt;</span>
+<span class="s2">    &lt;/Group&gt;</span>
+<span class="s2">  &lt;/SolutionFolder&gt;</span>
+<span class="s2">&lt;/Solution&gt;</span>
+<span class="s2">"</span>
+
+<span class="nv">INITIAL_XML_DEPTH</span><span class="o">=</span><span class="m">4</span>
+
+<span class="nv">CSD_FMT</span><span class="o">=</span><span class="s2">"&lt;Project Name=\"%s\" /&gt;"</span>
+<span class="nv">CSI_FMT</span><span class="o">=</span><span class="s2">"&lt;PlistInfo Name=\"%s\" /&gt;"</span>
+<span class="nv">PNG_FMT</span><span class="o">=</span><span class="s2">"&lt;Image Name=\"%s\" /&gt;"</span>
+<span class="nv">FILE_FMT</span><span class="o">=</span><span class="s2">"&lt;File Name=\"%s\" /&gt;"</span>
+
+<span class="nv">CSD_EXT</span><span class="o">=</span><span class="s2">"csd"</span>
+<span class="nv">CSI_EXT</span><span class="o">=</span><span class="s2">"csi"</span>
+<span class="nv">PNG_EXT</span><span class="o">=</span><span class="s2">"png"</span>
+
+<span class="k">function</span><span class="w"> </span>file_xml<span class="w"> </span><span class="o">{</span>
+<span class="w">    </span><span class="nb">local</span><span class="w"> </span><span class="nv">FILE</span><span class="o">=</span><span class="s2">"</span><span class="nv">$1</span><span class="s2">"</span>
+<span class="w">    </span><span class="nb">local</span><span class="w"> </span><span class="nv">DEPTH</span><span class="o">=</span><span class="s2">"</span><span class="nv">$2</span><span class="s2">"</span>
+<span class="c1">#    DEPTH=`expr ${DEPTH} + ${INITIAL_XML_DEPTH}`</span>
+
+<span class="w">    </span><span class="nb">local</span><span class="w"> </span><span class="nv">FILE_NAME</span><span class="o">=</span><span class="sb">`</span><span class="nb">echo</span><span class="w"> </span><span class="si">${</span><span class="nv">FILE</span><span class="si">}</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>awk<span class="w"> </span>-F<span class="s2">"/"</span><span class="w"> </span><span class="s1">'{print $NF}'</span><span class="sb">`</span>
+<span class="w">    </span><span class="nb">local</span><span class="w"> </span><span class="nv">EXTENTION</span><span class="o">=</span><span class="sb">`</span><span class="nb">echo</span><span class="w"> </span><span class="si">${</span><span class="nv">FILE_NAME</span><span class="si">}</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>awk<span class="w"> </span>-F<span class="s2">"."</span><span class="w"> </span><span class="s1">'{print $NF}'</span><span class="sb">`</span>
+<span class="w">    </span><span class="nb">local</span><span class="w"> </span><span class="nv">XML</span><span class="o">=</span><span class="s2">""</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">EXTENTION</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">CSD_EXT</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">        </span><span class="nv">XML</span><span class="o">=</span><span class="sb">`</span><span class="nb">printf</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">CSD_FMT</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">FILE_NAME</span><span class="si">}</span><span class="s2">"</span><span class="sb">`</span>
+<span class="w">    </span><span class="k">elif</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">EXTENTION</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">CSI_EXT</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">        </span><span class="nv">XML</span><span class="o">=</span><span class="sb">`</span><span class="nb">printf</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">CSI_FMT</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">FILE_NAME</span><span class="si">}</span><span class="s2">"</span><span class="sb">`</span>
+<span class="w">    </span><span class="k">elif</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">EXTENTION</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">PNG_EXT</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">        </span><span class="nv">XML</span><span class="o">=</span><span class="sb">`</span><span class="nb">printf</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">PNG_FMT</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">FILE_NAME</span><span class="si">}</span><span class="s2">"</span><span class="sb">`</span>
+<span class="w">    </span><span class="k">else</span>
+<span class="w">        </span><span class="nv">XML</span><span class="o">=</span><span class="sb">`</span><span class="nb">printf</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">FILE_FMT</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">FILE_NAME</span><span class="si">}</span><span class="s2">"</span><span class="sb">`</span>
+<span class="w">    </span><span class="k">fi</span>
+
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="o">((</span><span class="nv">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span><span class="p">;</span><span class="w"> </span>i<span class="w"> </span>&lt;<span class="w"> </span><span class="si">${</span><span class="nv">DEPTH</span><span class="si">}</span><span class="p">;</span><span class="w"> </span>i++<span class="o">))</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="w">        </span><span class="nv">XML</span><span class="o">=</span><span class="s2">"  </span><span class="si">${</span><span class="nv">XML</span><span class="si">}</span><span class="s2">"</span>
+<span class="w">    </span><span class="k">done</span>
+
+<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">XML</span><span class="si">}</span><span class="s2">"</span>
+<span class="o">}</span>
+
+<span class="k">function</span><span class="w"> </span>folder_xml<span class="w"> </span><span class="o">{</span>
+<span class="w">    </span><span class="nb">local</span><span class="w"> </span><span class="nv">FOLDER</span><span class="o">=</span><span class="s2">"</span><span class="nv">$1</span><span class="s2">"</span>
+<span class="w">    </span><span class="nb">local</span><span class="w"> </span><span class="nv">DEPTH</span><span class="o">=</span><span class="s2">"</span><span class="nv">$2</span><span class="s2">"</span>
+<span class="c1">#    DEPTH=`expr ${DEPTH} + ${INITIAL_XML_DEPTH}`</span>
+
+<span class="c1">#    echo ${FOLDER}</span>
+<span class="w">    </span><span class="nb">local</span><span class="w"> </span><span class="nv">FOLDER_NAME</span><span class="o">=</span><span class="sb">`</span>basename<span class="w"> </span><span class="si">${</span><span class="nv">FOLDER</span><span class="si">}</span><span class="sb">`</span>
+<span class="c1">#    echo ${FOLDER_NAME}</span>
+<span class="w">    </span><span class="nb">local</span><span class="w"> </span><span class="nv">HEADER</span><span class="o">=</span><span class="sb">`</span><span class="nb">printf</span><span class="w"> </span><span class="s2">"&lt;Folder Name=\"%s\"&gt;"</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">FOLDER_NAME</span><span class="si">}</span><span class="s2">"</span><span class="sb">`</span>
+<span class="w">    </span><span class="nb">local</span><span class="w"> </span><span class="nv">FOOTER</span><span class="o">=</span><span class="s2">"&lt;/Folder&gt;"</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="o">((</span><span class="nv">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span><span class="p">;</span><span class="w"> </span>i<span class="w"> </span>&lt;<span class="w"> </span><span class="si">${</span><span class="nv">DEPTH</span><span class="si">}</span><span class="p">;</span><span class="w"> </span>i++<span class="o">))</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="w">        </span><span class="nv">HEADER</span><span class="o">=</span><span class="s2">"  </span><span class="si">${</span><span class="nv">HEADER</span><span class="si">}</span><span class="s2">"</span>
+<span class="w">        </span><span class="nv">FOOTER</span><span class="o">=</span><span class="s2">"  </span><span class="si">${</span><span class="nv">FOOTER</span><span class="si">}</span><span class="s2">"</span>
+<span class="w">    </span><span class="k">done</span>
+
+<span class="w">    </span><span class="nb">local</span><span class="w"> </span><span class="nv">XML</span><span class="o">=</span><span class="sb">`</span><span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">HEADER</span><span class="si">}</span><span class="s2">"</span><span class="sb">`</span>
+
+<span class="w">    </span><span class="nb">local</span><span class="w"> </span><span class="nv">CONTENT</span><span class="o">=</span><span class="s2">""</span>
+<span class="w">    </span><span class="nb">local</span><span class="w"> </span><span class="nv">ITEM_DEPTH</span><span class="o">=</span><span class="sb">`</span>expr<span class="w"> </span><span class="si">${</span><span class="nv">DEPTH</span><span class="si">}</span><span class="w"> </span>+<span class="w"> </span><span class="m">1</span><span class="sb">`</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span>ITEM<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="sb">`</span>ls<span class="w"> </span><span class="si">${</span><span class="nv">FOLDER</span><span class="si">}</span><span class="sb">`</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="w">        </span><span class="nb">local</span><span class="w"> </span><span class="nv">ITEM_PATH</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">FOLDER</span><span class="si">}</span><span class="s2">/</span><span class="si">${</span><span class="nv">ITEM</span><span class="si">}</span><span class="s2">"</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span>-f<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">ITEM_PATH</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">            </span><span class="nv">CONTENT</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">CONTENT</span><span class="si">}</span><span class="s2">\n`file_xml </span><span class="si">${</span><span class="nv">ITEM_PATH</span><span class="si">}</span><span class="s2"> </span><span class="si">${</span><span class="nv">ITEM_DEPTH</span><span class="si">}</span><span class="s2">`"</span>
+<span class="w">        </span><span class="k">elif</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span>-d<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">ITEM_PATH</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">            </span><span class="nv">CONTENT</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">CONTENT</span><span class="si">}</span><span class="s2">\n`folder_xml </span><span class="si">${</span><span class="nv">ITEM_PATH</span><span class="si">}</span><span class="s2"> </span><span class="si">${</span><span class="nv">ITEM_DEPTH</span><span class="si">}</span><span class="s2">`"</span>
+<span class="w">        </span><span class="k">fi</span>
+<span class="w">    </span><span class="k">done</span>
+
+<span class="w">    </span><span class="nv">XML</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">XML</span><span class="si">}</span><span class="s2">`echo "</span><span class="si">${</span><span class="nv">CONTENT</span><span class="si">}</span><span class="s2">"`"</span>
+<span class="w">    </span><span class="nv">XML</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">XML</span><span class="si">}</span><span class="s2">\n`echo "</span><span class="si">${</span><span class="nv">FOOTER</span><span class="si">}</span><span class="s2">"`"</span>
+
+<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">XML</span><span class="si">}</span><span class="s2">"</span>
+<span class="o">}</span>
+
+<span class="nv">RES_PATH</span><span class="o">=</span><span class="s2">"`dirname </span><span class="si">${</span><span class="nv">CCS_FILE</span><span class="si">}</span><span class="s2">`/cocosstudio/"</span>
+<span class="c1"># CONTENT=`folder_xml ${RES_PATH} ${INITIAL_XML_DEPTH}`</span>
+<span class="nv">CONTENT</span><span class="o">=</span><span class="s2">""</span>
+<span class="k">for</span><span class="w"> </span>ITEM<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="sb">`</span>ls<span class="w"> </span><span class="si">${</span><span class="nv">RES_PATH</span><span class="si">}</span><span class="sb">`</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="w">    </span><span class="nv">ITEM_PATH</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">RES_PATH</span><span class="si">}</span><span class="s2">/</span><span class="si">${</span><span class="nv">ITEM</span><span class="si">}</span><span class="s2">"</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span>-f<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">ITEM_PATH</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">        </span><span class="nv">CONTENT</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">CONTENT</span><span class="si">}</span><span class="s2">\n`file_xml </span><span class="si">${</span><span class="nv">ITEM_PATH</span><span class="si">}</span><span class="s2"> </span><span class="si">${</span><span class="nv">INITIAL_XML_DEPTH</span><span class="si">}</span><span class="s2">`"</span>
+<span class="w">    </span><span class="k">elif</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span>-d<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">ITEM_PATH</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">        </span><span class="nv">CONTENT</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">CONTENT</span><span class="si">}</span><span class="s2">\n`folder_xml </span><span class="si">${</span><span class="nv">ITEM_PATH</span><span class="si">}</span><span class="s2"> </span><span class="si">${</span><span class="nv">INITIAL_XML_DEPTH</span><span class="si">}</span><span class="s2">`"</span>
+<span class="w">    </span><span class="k">fi</span>
+<span class="k">done</span>
+
+<span class="nb">printf</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">HEADER</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span>&gt;<span class="w"> </span><span class="si">${</span><span class="nv">CCS_FILE</span><span class="si">}</span>
+<span class="nb">printf</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">CONTENT</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span>&gt;&gt;<span class="w"> </span><span class="si">${</span><span class="nv">CCS_FILE</span><span class="si">}</span>
+<span class="nb">printf</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">FOOTER</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span>&gt;&gt;<span class="w"> </span><span class="si">${</span><span class="nv">CCS_FILE</span><span class="si">}</span>
+</code></pre></div>
+<p><a href="https://yszheda.github.io/blog/samples/cocostudio/bash/refresh_cocostudio_proj.sh"><code>cocostudio/bash/refresh_cocostudio_proj.sh</code></a></p>
+<div class="highlight"><pre><span></span><code><span class="ch">#!/bin/bash</span>
+<span class="c1"># Refresh the following files of the given cocostudio project:</span>
+<span class="c1"># *.ccs</span>
+<span class="c1"># *.csi: cocostudio SpriteFrameSheet</span>
+
+<span class="nv">UI_PROJECT_PATH</span><span class="o">=</span><span class="nv">$1</span>
+
+<span class="nv">PWD</span><span class="o">=</span><span class="sb">`</span>dirname<span class="w"> </span><span class="nv">$0</span><span class="sb">`</span>
+
+<span class="k">for</span><span class="w"> </span>RES_PATH<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="sb">`</span>find<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">UI_PROJECT_PATH</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span>-name<span class="w"> </span><span class="s2">"cocosstudio"</span><span class="sb">`</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="c1">#    echo ${RES_PATH}</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span>CSI_FILE<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="sb">`</span>find<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">RES_PATH</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span>-name<span class="w"> </span><span class="s2">"*.csi"</span><span class="sb">`</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="w">        </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Refresh CSI: </span><span class="si">${</span><span class="nv">CSI_FILE</span><span class="si">}</span><span class="s2">"</span>
+<span class="w">        </span><span class="si">${</span><span class="nv">PWD</span><span class="si">}</span>/refresh_csi.sh<span class="w"> </span><span class="si">${</span><span class="nv">CSI_FILE</span><span class="si">}</span>
+<span class="w">    </span><span class="k">done</span>
+<span class="k">done</span>
+
+<span class="k">for</span><span class="w"> </span>CSD_FILE<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="sb">`</span>find<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">UI_PROJECT_PATH</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span>-name<span class="w"> </span><span class="s2">"*.csd"</span><span class="sb">`</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Refresh CSD: </span><span class="si">${</span><span class="nv">CSD_FILE</span><span class="si">}</span><span class="s2">"</span>
+<span class="w">    </span><span class="si">${</span><span class="nv">PWD</span><span class="si">}</span>/refresh_csd.sh<span class="w"> </span><span class="si">${</span><span class="nv">CSD_FILE</span><span class="si">}</span>
+<span class="k">done</span>
+
+<span class="k">for</span><span class="w"> </span>CCS_FILE<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="sb">`</span>find<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">UI_PROJECT_PATH</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span>-name<span class="w"> </span><span class="s2">"*.ccs"</span><span class="sb">`</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Refresh CCS: </span><span class="si">${</span><span class="nv">CCS_FILE</span><span class="si">}</span><span class="s2">"</span>
+<span class="w">    </span><span class="si">${</span><span class="nv">PWD</span><span class="si">}</span>/refresh_ccs.sh<span class="w"> </span><span class="si">${</span><span class="nv">CCS_FILE</span><span class="si">}</span>
+<span class="k">done</span>
+</code></pre></div>
 <p>肿么又是shell？用渣win的筒子们，本渣没有放弃你们，有<code>Python</code>版！还好，这些写起来可没有之前找<code>rsync</code>的<code>Python</code>库那么麻烦......
 这些脚本都放到了<a href="https://github.com/yszheda/cocostudio_scripts">这里</a></p>
 <p>对了，你们最后还是需要打开<code>cocostudio</code>发布一下csb的，因为<code>cocostudio</code>代码没公开，本渣不造它是肿么生成二进制文件的，否则早就想放脚本里了......</p>
@@ -232,37 +560,191 @@
 </li>
 </ul>
 <p>唉，本渣造你们和我一样懒啦，早就写了批量更新<code>TexturePacker</code>的tps项目文件的<a href="https://gist.github.com/yszheda/655d565e832b38beeb098ccfca68b684">脚本</a>。另外，本渣还发现，tps里记录的是文件的相对路径，由于一些人放的相对路径与项目版本控制主线里的相对路径不一致产生了问题，有的甚至还带有中文路径，脚本里也做了相应的检查和处理。</p>
-<p>[Code: refresh_tps.py]</p>
+<p><a href="https://yszheda.github.io/blog/samples/refresh_tps.py"><code>refresh_tps.py</code></a></p>
+<div class="highlight"><pre><span></span><code><span class="ch">#!/usr/bin/env python</span>
+<span class="c1"># coding:utf-8</span>
+<span class="c1"># Refresh TexturePacker *.tps</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">xml.sax</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">cStringIO</span>
+<span class="c1"># import string</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">shutil</span>
+
+<span class="n">CJK_REGEX</span> <span class="o">=</span> <span class="n">ur</span><span class="s1">'[</span><span class="se">\u4e00</span><span class="s1">-</span><span class="se">\u9fff</span><span class="s1">]+'</span>
+<span class="c1"># Configure your resource path here</span>
+<span class="c1"># e.g. 'resources/${lang}/images', you should put 'resources/{1}/images'</span>
+<span class="n">DEFAULT_RES_PATH_FORMAT</span> <span class="o">=</span> <span class="s1">'XXX/</span><span class="si">{1}</span><span class="s1">'</span>
+<span class="n">TP_PROJ_ROOT</span> <span class="o">=</span> <span class="s1">'tp_proj'</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">TPSHandler</span><span class="p">(</span><span class="n">xml</span><span class="o">.</span><span class="n">sax</span><span class="o">.</span><span class="n">ContentHandler</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">output</span><span class="p">,</span> <span class="n">lang</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">output</span> <span class="o">=</span> <span class="n">output</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">lang</span> <span class="o">=</span> <span class="n">lang</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">tag</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">key</span> <span class="o">=</span> <span class="kc">None</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">startElement</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">tag</span><span class="p">,</span> <span class="n">attributes</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">output</span><span class="o">.</span><span class="n">startElement</span><span class="p">(</span><span class="n">tag</span><span class="p">,</span> <span class="n">attributes</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">tag</span> <span class="o">=</span> <span class="n">tag</span>
+        <span class="c1"># print self.tag, self.key</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">endElement</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">tag</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">output</span><span class="o">.</span><span class="n">endElement</span><span class="p">(</span><span class="n">tag</span><span class="p">)</span>
+
+    <span class="c1"># A simple way to check CJK characters</span>
+    <span class="c1"># http://stackoverflow.com/questions/2718196/find-all-chinese-text-in-a-string-using-python-and-regex</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">containsCJK</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">string</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="n">CJK_REGEX</span><span class="p">,</span> <span class="n">string</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">CJKAlert</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">content</span><span class="p">):</span>
+        <span class="nb">print</span> <span class="sa">u</span><span class="s2">"</span><span class="si">%s</span><span class="s2"> 含有中文字符: </span><span class="si">%s</span><span class="s2">"</span> <span class="o">%</span> <span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="n">content</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">defaultResPath</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">DEFAULT_RES_PATH_FORMAT</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">lang</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">resetPath</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">content</span><span class="p">):</span>
+        <span class="k">return</span> <span class="s2">"</span><span class="si">%s</span><span class="s2">/</span><span class="si">%s</span><span class="s2">"</span> <span class="o">%</span> <span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">defaultResPath</span><span class="p">(),</span>
+            <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">basename</span><span class="p">(</span><span class="n">content</span><span class="p">),</span>
+        <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">characters</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">content</span><span class="p">):</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">content</span><span class="o">.</span><span class="n">isspace</span><span class="p">():</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">tag</span> <span class="o">==</span> <span class="s1">'key'</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">key</span> <span class="o">=</span> <span class="n">content</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">key</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">key</span> <span class="o">==</span> <span class="s1">'dataFormat'</span><span class="p">:</span>
+                        <span class="n">content</span> <span class="o">=</span> <span class="s1">'cocos2d'</span>
+                    <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">key</span> <span class="o">==</span> <span class="s1">'sizeConstraints'</span><span class="p">:</span>
+                        <span class="n">content</span> <span class="o">=</span> <span class="s1">'AnySize'</span>
+                    <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">key</span> <span class="o">==</span> <span class="s1">'textureFileName'</span><span class="p">:</span>
+                        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">containsCJK</span><span class="p">(</span><span class="n">content</span><span class="p">):</span>
+                            <span class="bp">self</span><span class="o">.</span><span class="n">CJKAlert</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">key</span><span class="p">,</span> <span class="n">content</span><span class="p">)</span>
+                            <span class="n">content</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">resetPath</span><span class="p">(</span><span class="n">content</span><span class="p">)</span>
+                    <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">key</span> <span class="o">==</span> <span class="s1">'dataFileName'</span><span class="p">:</span>
+                        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">containsCJK</span><span class="p">(</span><span class="n">content</span><span class="p">):</span>
+                            <span class="bp">self</span><span class="o">.</span><span class="n">CJKAlert</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">key</span><span class="p">,</span> <span class="n">content</span><span class="p">)</span>
+                            <span class="n">content</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">resetPath</span><span class="p">(</span><span class="n">content</span><span class="p">)</span>
+                    <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">key</span> <span class="o">==</span> <span class="s1">'javaFileName'</span><span class="p">:</span>
+                        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">containsCJK</span><span class="p">(</span><span class="n">content</span><span class="p">):</span>
+                            <span class="bp">self</span><span class="o">.</span><span class="n">CJKAlert</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">key</span><span class="p">,</span> <span class="n">content</span><span class="p">)</span>
+                            <span class="n">content</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">resetPath</span><span class="p">(</span><span class="n">content</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">output</span><span class="o">.</span><span class="n">characters</span><span class="p">(</span><span class="n">content</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">get_new_content</span><span class="p">(</span><span class="n">tps_file</span><span class="p">,</span> <span class="n">lang</span><span class="p">):</span>
+    <span class="n">parser</span> <span class="o">=</span> <span class="n">xml</span><span class="o">.</span><span class="n">sax</span><span class="o">.</span><span class="n">make_parser</span><span class="p">()</span>
+
+    <span class="n">xml_content_buf</span> <span class="o">=</span> <span class="n">cStringIO</span><span class="o">.</span><span class="n">StringIO</span><span class="p">()</span>
+    <span class="n">xml_generator</span> <span class="o">=</span> <span class="n">xml</span><span class="o">.</span><span class="n">sax</span><span class="o">.</span><span class="n">saxutils</span><span class="o">.</span><span class="n">XMLGenerator</span><span class="p">(</span><span class="n">xml_content_buf</span><span class="p">,</span> <span class="s1">'UTF-8'</span><span class="p">)</span>
+
+    <span class="n">xml_generator</span><span class="o">.</span><span class="n">startDocument</span><span class="p">()</span>
+
+    <span class="n">parser</span><span class="o">.</span><span class="n">setContentHandler</span><span class="p">(</span><span class="n">TPSHandler</span><span class="p">(</span><span class="n">xml_generator</span><span class="p">,</span> <span class="n">lang</span><span class="p">))</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="nb">open</span><span class="p">(</span><span class="n">tps_file</span><span class="p">,</span> <span class="s1">'r'</span><span class="p">))</span>
+
+    <span class="n">xml_generator</span><span class="o">.</span><span class="n">endDocument</span><span class="p">()</span>
+
+    <span class="c1"># print xml_content_buf.getvalue()</span>
+    <span class="k">return</span> <span class="n">xml_content_buf</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">write_tps_file</span><span class="p">(</span><span class="n">tps_file</span><span class="p">,</span> <span class="n">buf</span><span class="p">):</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">tps_file</span><span class="p">,</span> <span class="s1">'w'</span><span class="p">)</span> <span class="k">as</span> <span class="n">fd</span><span class="p">:</span>
+        <span class="n">buf</span><span class="o">.</span><span class="n">seek</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+        <span class="n">shutil</span><span class="o">.</span><span class="n">copyfileobj</span><span class="p">(</span><span class="n">buf</span><span class="p">,</span> <span class="n">fd</span><span class="p">)</span>
+
+
+<span class="c1"># From Python Cookbook</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">splitall</span><span class="p">(</span><span class="n">path</span><span class="p">):</span>
+    <span class="n">allparts</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">while</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="n">parts</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">parts</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="n">path</span><span class="p">:</span>  <span class="c1"># sentinel for absolute paths</span>
+            <span class="n">allparts</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">parts</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+            <span class="k">break</span>
+        <span class="k">elif</span> <span class="n">parts</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="n">path</span><span class="p">:</span>  <span class="c1"># sentinel for relative paths</span>
+            <span class="n">allparts</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">parts</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+            <span class="k">break</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">path</span> <span class="o">=</span> <span class="n">parts</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+            <span class="n">allparts</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">parts</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+    <span class="k">return</span> <span class="n">allparts</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">get_lang</span><span class="p">(</span><span class="n">tps_file</span><span class="p">):</span>
+    <span class="n">full_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">tps_file</span><span class="p">)</span>
+    <span class="c1"># Find last occurrence of TP_PROJ_ROOT in the full path</span>
+    <span class="n">path_regex</span> <span class="o">=</span> <span class="n">TP_PROJ_ROOT</span> <span class="o">+</span> <span class="s1">'(.*)'</span>
+    <span class="n">postfix</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="n">path_regex</span><span class="p">,</span> <span class="n">full_path</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+    <span class="c1"># NOTE: the first element of postfix is '/' or '\'</span>
+    <span class="k">return</span> <span class="n">splitall</span><span class="p">(</span><span class="n">postfix</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">refresh_tps_file</span><span class="p">(</span><span class="n">tps_file</span><span class="p">):</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">tps_file</span><span class="p">):</span>
+        <span class="n">err_msg</span> <span class="o">=</span> <span class="s2">"</span><span class="si">%s</span><span class="s2"> is not existed!"</span> <span class="o">%</span> <span class="n">tps_file</span>
+        <span class="n">sys</span><span class="o">.</span><span class="n">stderr</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">err_msg</span><span class="p">)</span>
+        <span class="n">sys</span><span class="o">.</span><span class="n">exit</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+
+    <span class="n">lang</span> <span class="o">=</span> <span class="n">get_lang</span><span class="p">(</span><span class="n">tps_file</span><span class="p">)</span>
+    <span class="n">new_content</span> <span class="o">=</span> <span class="n">get_new_content</span><span class="p">(</span><span class="n">tps_file</span><span class="p">,</span> <span class="n">lang</span><span class="p">)</span>
+    <span class="n">write_tps_file</span><span class="p">(</span><span class="n">tps_file</span><span class="p">,</span> <span class="n">new_content</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">argv</span><span class="p">):</span>
+    <span class="n">tps_file</span> <span class="o">=</span> <span class="n">argv</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">tps_file</span><span class="p">):</span>
+        <span class="n">refresh_tps_file</span><span class="p">(</span><span class="n">tps_file</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">err_msg</span> <span class="o">=</span> <span class="s2">"</span><span class="si">%s</span><span class="s2"> is not existed!"</span> <span class="o">%</span> <span class="n">tps_file</span>
+        <span class="n">sys</span><span class="o">.</span><span class="n">stderr</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">err_msg</span><span class="p">)</span>
+        <span class="n">sys</span><span class="o">.</span><span class="n">exit</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">main</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">[</span><span class="mi">1</span><span class="p">:])</span>
+</code></pre></div>
 <h1 id="future-works">Future Works</h1>
-<p>本渣看到sunjiahua大神写了把<code>Photoshop</code>的psd文件转化成<code>cocostudio</code>的csd文件的<a href="https://github.com/sunjianhua/PhotoshopLayerToCocosStudioCSD">工具</a>，如果针对上述流程也有一套psd2csd的工具，那么将会进一步简化流程，提升工作效率。不过大神的工具暂时无法直接拿来用，psd脚本竟然是用混乱邪恶的<code>js</code>，还是等本渣有空以后再继续折腾吧......</p>
-    <footer>
-      <p>Published: <time datetime="2015-09-18T23:22:00+08:00">
-        Fri 18 September 2015
-      </time></p>
-        <address>
-          By             <a href="../../../author/galoisplusplus.html">Galoisplusplus</a>
-        </address>
-        <p>
-          Category: <a href="../../../category/tech.html">tech</a>
-        </p>
-        <p>
-          Tags:
-            <a href="../../../tag/cocos2d-x.html">cocos2d-x</a>
-            <a href="../../../tag/cs.html">CS</a>
-            <a href="../../../tag/tech.html">tech</a>
-            <a href="../../../tag/quick.html">quick</a>
-            <a href="../../../tag/quickx.html">quickx</a>
-            <a href="../../../tag/quick-cocos2d-x.html">quick-cocos2d-x</a>
-            <a href="../../../tag/cocos.html">cocos</a>
-            <a href="../../../tag/cocos2d.html">cocos2d</a>
-            <a href="../../../tag/you-xi-kai-fa.html">游戏开发</a>
-            <a href="../../../tag/shou-you-kai-fa.html">手游开发</a>
-            <a href="../../../tag/mobile-game.html">mobile game</a>
-            <a href="../../../tag/game-devolopment.html">game devolopment</a>
-            <a href="../../../tag/cocostudio.html">cocostudio</a>
-            <a href="../../../tag/texturepacker.html">TexturePacker</a>
-        </p>
-    </footer>
-  </article>
-</body>
-</html>
+<p>本渣看到sunjiahua大神写了把<code>Photoshop</code>的psd文件转化成<code>cocostudio</code>的csd文件的<a href="https://github.com/sunjianhua/PhotoshopLayerToCocosStudioCSD">工具</a>，如果针对上述流程也有一套psd2csd的工具，那么将会进一步简化流程，提升工作效率。不过大神的工具暂时无法直接拿来用，psd脚本竟然是用混乱邪恶的<code>js</code>，还是等本渣有空以后再继续折腾吧......</p></div>
+<a class="tag" href="https://yszheda.github.io/blog/tag/cocos2d-x.html"># cocos2d-x</a><a class="tag" href="https://yszheda.github.io/blog/tag/cs.html"># CS</a><a class="tag" href="https://yszheda.github.io/blog/tag/tech.html"># tech</a><a class="tag" href="https://yszheda.github.io/blog/tag/quick.html"># quick</a><a class="tag" href="https://yszheda.github.io/blog/tag/quickx.html"># quickx</a><a class="tag" href="https://yszheda.github.io/blog/tag/quick-cocos2d-x.html"># quick-cocos2d-x</a><a class="tag" href="https://yszheda.github.io/blog/tag/cocos.html"># cocos</a><a class="tag" href="https://yszheda.github.io/blog/tag/cocos2d.html"># cocos2d</a><a class="tag" href="https://yszheda.github.io/blog/tag/you-xi-kai-fa.html"># 游戏开发</a><a class="tag" href="https://yszheda.github.io/blog/tag/shou-you-kai-fa.html"># 手游开发</a><a class="tag" href="https://yszheda.github.io/blog/tag/mobile-game.html"># mobile game</a><a class="tag" href="https://yszheda.github.io/blog/tag/game-devolopment.html"># game devolopment</a><a class="tag" href="https://yszheda.github.io/blog/tag/cocostudio.html"># cocostudio</a><a class="tag" href="https://yszheda.github.io/blog/tag/texturepacker.html"># TexturePacker</a><section class="discussion" aria-label="文章评论">
+<h2>评论</h2>
+<button type="button" aria-controls="disqus_thread">加载 Disqus 评论</button>
+<div id="disqus_thread" data-forum="galoisplusplus-blog"
+     data-url="https://yszheda.github.io/blog/2015/09/18/20150918-ui-workflow-for-cocos2d-x-project.html"
+     data-id="20150918-ui-workflow-for-cocos2d-x-project">
+<noscript>请启用 JavaScript 后加载评论。</noscript>
+</div>
+<script>
+const thread = document.getElementById('disqus_thread');
+const trigger = thread.previousElementSibling;
+window.disqus_config = function () {
+  this.page.url = thread.dataset.url;
+  this.page.identifier = thread.dataset.id;
+  this.page.title = document.querySelector('.post > h1').textContent;
+};
+trigger.addEventListener('click', () => {
+  trigger.disabled = true;
+  trigger.textContent = '正在加载…';
+  const script = document.createElement('script');
+  script.src = 'https://' + thread.dataset.forum + '.disqus.com/embed.js';
+  script.onload = () => { trigger.hidden = true; };
+  script.onerror = () => {
+    trigger.disabled = false;
+    trigger.textContent = '加载失败，点击重试';
+    script.remove();
+  };
+  document.head.appendChild(script);
+});
+</script>
+</section>
+</article>
+</main>
+<footer><span>© GaloisPlusPlus</span><a href="#top">回到顶部 ↑</a></footer>
+</body></html>

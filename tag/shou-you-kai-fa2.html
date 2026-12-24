@@ -1,160 +1,104 @@
-<!DOCTYPE html>
-<html lang="zh">
+<!doctype html>
+<html lang="zh-CN">
 <head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <title>Galoisplusplus - 手游开发 tag</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="../theme/css/animate.css">
-    <link rel="stylesheet" href="../theme/css/icomoon.css">
-    <link rel="stylesheet" href="../theme/css/bootstrap.css">
-    <link rel="stylesheet" href="../theme/css/style.css">
-    <link rel="stylesheet" href="../theme/css/custom.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>手游开发 · GaloisPlusPlus</title>
+<link rel="icon" type="image/svg+xml" href="https://yszheda.github.io/blog/theme/mark.svg">
+<link rel="stylesheet" href="https://yszheda.github.io/blog/theme/folio.css">
 </head>
 <body>
-    <h2>Articles tagged with 手游开发</h2>
-
-
-        <article>
-            <header> <h2><a href="../2015/07/06/20150706-patch-for-quickx-button.html" rel="bookmark" title="Permalink to quick-cocos2d-x按钮补丁">quick-cocos2d-x按钮补丁</a></h2> </header>
-            <section><p>最近在处理一个略奇怪的问题：app在某些情况下点按钮会消失后又重新出现，报bug的童鞋们把现象描述得有些扑朔迷离，因此本渣在排查问题时花了不少时间，在查了一些不相关的问题之后最后终于确 …</p></section>
-            <footer>
-                <p>Published: <time datetime="2015-07-06T20:20:00+08:00"> Mon 06 July 2015 </time></p>
-                <address>By
-                        <a href="../author/galoisplusplus.html">Galoisplusplus</a>
-                </address>
-            </footer>
-        </article>
-        <article>
-            <header> <h2><a href="../2015/06/08/20150608-auto-batch-in-cocos2d-x.html" rel="bookmark" title="Permalink to cocos2d-x中的auto-batching">cocos2d-x中的auto-batching</a></h2> </header>
-            <section><p>本渣比较懒，就直接从工作邮件挑一部分放上来哈～</p>
-<p>1.神马是GL calls？</p>
-<p>GL calls也称batch，可以单纯理解成绘制次数，一般来说CPU向GPU发送batch会造成瓶颈，这个指标越 …</p></section>
-            <footer>
-                <p>Published: <time datetime="2015-06-08T02:00:00+08:00"> Mon 08 June 2015 </time></p>
-                <address>By
-                        <a href="../author/galoisplusplus.html">Galoisplusplus</a>
-                </address>
-            </footer>
-        </article>
-        <article>
-            <header> <h2><a href="../2015/02/01/20150201-label-typewriting-effect.html" rel="bookmark" title="Permalink to cocos2d-x实现打字特效">cocos2d-x实现打字特效</a></h2> </header>
-            <section><p>这次分享一个在cocos2d-x中实现打字特效的小功能。</p>
-<p>首先，cocos2d-x中label默认是utf8编码，quickx提供了一个<code>string.utf8len</code>接口，这里再加一个截取子字符串的函数：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span>
-<span class="normal">14</span>
-<span class="normal">15</span>
-<span class="normal">16</span>
-<span class="normal">17</span>
-<span class="normal">18</span>
-<span class="normal">19 …</span></pre></div></td></tr></table></div></section>
-            <footer>
-                <p>Published: <time datetime="2015-02-01T02:36:00+08:00"> Sun 01 February 2015 </time></p>
-                <address>By
-                        <a href="../author/galoisplusplus.html">Galoisplusplus</a>
-                </address>
-            </footer>
-        </article>
-        <article>
-            <header> <h2><a href="../2015/01/25/20150125-irregular-button-in-cocos2d-x-v3-2.html" rel="bookmark" title="Permalink to cocos2d-x V3.x不规则按钮-续篇">cocos2d-x V3.x不规则按钮-续篇</a></h2> </header>
-            <section><p>之前曾经在<a href="http://galoisplusplus.coding.me/blog/2014/10/31/irregular-button-in-cocos2d-x-v3/">cocos2d-x V3.x不规则按钮</a>探讨过在cocos2d-x 3.x版本实现不规则按钮的方法，后来本渣又琢磨了下仿照RenderTexture类调用OpenGL ES API来获取图片像素信息的方式。这种方式由于按钮图片的Texture已在内存中，且不需要解析图片文 …</p></section>
-            <footer>
-                <p>Published: <time datetime="2015-01-25T01:33:00+08:00"> Sun 25 January 2015 </time></p>
-                <address>By
-                        <a href="../author/galoisplusplus.html">Galoisplusplus</a>
-                </address>
-            </footer>
-        </article>
-        <article>
-            <header> <h2><a href="../2015/01/04/20150104-quick-cocos2d-x-pitfalls.html" rel="bookmark" title="Permalink to quick-cocos2d-x踩坑记——问题与解决方案">quick-cocos2d-x踩坑记——问题与解决方案</a></h2> </header>
-            <section><p>本渣最近一个月来开始接触quick-cocos2d-x，用lua开发比c++要快些，但也因为quickx目前的一些坑——当然有些其实应该算是2dx引擎本身的坑——让本渣折腾了不少时间。在此做点记录 …</p></section>
-            <footer>
-                <p>Published: <time datetime="2015-01-04T02:00:00+08:00"> Sun 04 January 2015 </time></p>
-                <address>By
-                        <a href="../author/galoisplusplus.html">Galoisplusplus</a>
-                </address>
-            </footer>
-        </article>
-        <article>
-            <header> <h2><a href="../2014/10/31/20141031-irregular-button-in-cocos2d-x-v3.html" rel="bookmark" title="Permalink to cocos2d-x V3.x不规则按钮">cocos2d-x V3.x不规则按钮</a></h2> </header>
-            <section><p>cocos2d-x的按钮默认是以长方形作为点击区域的，实际使用时这确实很蛋疼。之前有大牛研究了如何获取图片的透明度实现不规则点击区域的方法，例如：</p>
-<ul>
-<li>
-<p><a href="http://www.cnblogs.com/Androider123/p/3795050.html">cocos2d-x开发笔记：获取Sprite上某一个点的透明度，制作 …</a></p></li></ul></section>
-            <footer>
-                <p>Published: <time datetime="2014-10-31T23:23:00+08:00"> Fri 31 October 2014 </time></p>
-                <address>By
-                        <a href="../author/galoisplusplus.html">Galoisplusplus</a>
-                </address>
-            </footer>
-        </article>
-        <article>
-            <header> <h2><a href="../2014/09/20/20140920-gridview-in-cocos2d-x.html" rel="bookmark" title="Permalink to cocos2d-x二维TableView/GridView的实现">cocos2d-x二维TableView/GridView的实现</a></h2> </header>
-            <section><p>对于刚开始接触cocos2d-x的<code>TableView</code>的人来说，这个UI类看上去并非顾名思义的是个Table，而仅仅是个一维的List。
-因为项目需要，我封装了一个<code>TableView</code>的子类来实现二维的功能。效 …</p></section>
-            <footer>
-                <p>Published: <time datetime="2014-09-20T23:23:00+08:00"> Sat 20 September 2014 </time></p>
-                <address>By
-                        <a href="../author/galoisplusplus.html">Galoisplusplus</a>
-                </address>
-            </footer>
-        </article>
-        <article>
-            <header> <h2><a href="../2014/09/02/20140902-bmfont-generator.html" rel="bookmark" title="Permalink to BMFont字体生成脚本">BMFont字体生成脚本</a></h2> </header>
-            <section><p>最近我们游戏需要用到<code>BMFont</code>字体，但又没有好的免费工具给美术大大们生成字体所需要的图集和<code>fnt</code>文件。
-好在本渣在网上 …</p></section>
-            <footer>
-                <p>Published: <time datetime="2014-09-02T01:22:00+08:00"> Tue 02 September 2014 </time></p>
-                <address>By
-                        <a href="../author/galoisplusplus.html">Galoisplusplus</a>
-                </address>
-            </footer>
-        </article>
-        <article>
-            <header> <h2><a href="../2014/08/31/20140831-optimize-local-src-files-and-local-c-includes-in-android-dot-mk.html" rel="bookmark" title="Permalink to 如何自动设好Android.mk的LOCAL_SRC_FILES和LOCAL_C_INCLUDES">如何自动设好Android.mk的LOCAL_SRC_FILES和LOCAL_C_INCLUDES</a></h2> </header>
-            <section><p>用cocos2d-x开发Android游戏时，需要在Android.mk文件中，为LOCAL_SRC_FILES变量指定要编译的源代码，以及为LOCAL_C_INCLUDES变量指定头文件。当项目文件越来越多时，这种手动修改很浪费时间。好在Android.mk其实就是一个makefile，我们可以借助makefile语法来自动完成这部分工作。</p>
-<!-- more -->
-
-<h1 id="_1">使用外部命 …</h1></section>
-            <footer>
-                <p>Published: <time datetime="2014-08-31T15:30:00+08:00"> Sun 31 August 2014 </time></p>
-                <address>By
-                        <a href="../author/galoisplusplus.html">Galoisplusplus</a>
-                </address>
-            </footer>
-        </article>
-        <article>
-            <header> <h2><a href="../2014/08/03/20140803-customize-dev-environment-for-cocos2d-x.html" rel="bookmark" title="Permalink to Customize Development Environment for cocos2d-x">Customize Development Environment for cocos2d-x</a></h2> </header>
-            <section><p>本渣不久前答完辩毕了业，很快就入职开始新的搬砖历程——在一个只有四名码农的团队里做cocos2d-x的前端开发——说起来我们还是公司第一 …</p></section>
-            <footer>
-                <p>Published: <time datetime="2014-08-03T02:13:00+08:00"> Sun 03 August 2014 </time></p>
-                <address>By
-                        <a href="../author/galoisplusplus.html">Galoisplusplus</a>
-                </address>
-            </footer>
-        </article>
-
-  <nav>
-    <ul>
-        <li><a href="../tag/shou-you-kai-fa.html">&Lang;</a></li>
-        <li><a href="../tag/shou-you-kai-fa.html">&lang;</a></li>
-      <li>Page 2 / 3</li>
-        <li><a href="../tag/shou-you-kai-fa3.html">&rang;</a></li>
-        <li><a href="../tag/shou-you-kai-fa3.html">&Rang;</a></li>
-    </ul>
-  </nav>
-
-</body>
-</html>
+<header class="compact">
+<a class="brand" href="https://yszheda.github.io/blog/index.html">
+<img src="https://yszheda.github.io/blog/theme/mark.svg" alt="" width="90" height="104">
+<span>Galois<span>PlusPlus</span></span>
+</a>
+<nav aria-label="主导航">
+<a href="https://yszheda.github.io/blog/index.html" >首页</a>
+<a href="https://yszheda.github.io/blog/category/tech.html" >技术</a>
+<a href="https://yszheda.github.io/blog/category/music.html" >音乐</a>
+<a href="https://yszheda.github.io/blog/category/reading.html" >阅读</a>
+<a href="https://yszheda.github.io/blog/archives.html" >归档</a>
+<a class="github" href="https://github.com/yszheda">GitHub ↗</a>
+</nav>
+</header>
+<main><div class="section"><h1>手游开发</h1><span>21 篇文章</span></div>
+<article class="entry">
+<div class="meta"><time datetime="2015-07-06">2015.07.06</time><a href="https://yszheda.github.io/blog/category/tech.html">技术</a></div>
+<a class="story" href="https://yszheda.github.io/blog/2015/07/06/20150706-patch-for-quickx-button.html">
+<h2>quick-cocos2d-x按钮补丁</h2>
+<p>最近在处理一个略奇怪的问题：app在某些情况下点按钮会消失后又重新出现，报bug的童鞋们把现象描述得有些扑朔迷离，因此本渣在排查问题时花了不少时间，在查了一些不相关的问题之后最后终于确定了现象和原因（详情请参见本渣另一篇博文）。本渣也发现了quickx的按钮类UIButton在实现上存在的一些问题，与其不改动其内部实现去做个workaround，还不如...</p>
+</a>
+</article>
+<article class="entry">
+<div class="meta"><time datetime="2015-06-08">2015.06.08</time><a href="https://yszheda.github.io/blog/category/tech.html">技术</a></div>
+<a class="story" href="https://yszheda.github.io/blog/2015/06/08/20150608-auto-batch-in-cocos2d-x.html">
+<h2>cocos2d-x中的auto-batching</h2>
+<p>本渣比较懒，就直接从工作邮件挑一部分放上来哈～</p>
+</a>
+</article>
+<article class="entry">
+<div class="meta"><time datetime="2015-02-01">2015.02.01</time><a href="https://yszheda.github.io/blog/category/tech.html">技术</a></div>
+<a class="story" href="https://yszheda.github.io/blog/2015/02/01/20150201-label-typewriting-effect.html">
+<h2>cocos2d-x实现打字特效</h2>
+<p>这次分享一个在cocos2d-x中实现打字特效的小功能。</p>
+</a>
+</article>
+<article class="entry">
+<div class="meta"><time datetime="2015-01-25">2015.01.25</time><a href="https://yszheda.github.io/blog/category/tech.html">技术</a></div>
+<a class="story" href="https://yszheda.github.io/blog/2015/01/25/20150125-irregular-button-in-cocos2d-x-v3-2.html">
+<h2>cocos2d-x V3.x不规则按钮-续篇</h2>
+<p>之前曾经在cocos2d-x V3.x不规则按钮探讨过在cocos2d-x 3.x版本实现不规则按钮的方法，后来本渣又琢磨了下仿照RenderTexture类调用OpenGL ES API来获取图片像素信息的方式。这种方式由于按钮图片的Texture已在内存中，且不需要解析图片文件格式，因此相比之前用Image::initWithImageFile还是要快一些的。</p>
+</a>
+</article>
+<article class="entry">
+<div class="meta"><time datetime="2015-01-04">2015.01.04</time><a href="https://yszheda.github.io/blog/category/tech.html">技术</a></div>
+<a class="story" href="https://yszheda.github.io/blog/2015/01/04/20150104-quick-cocos2d-x-pitfalls.html">
+<h2>quick-cocos2d-x踩坑记——问题与解决方案</h2>
+<p>本渣最近一个月来开始接触quick-cocos2d-x，用lua开发比c++要快些，但也因为quickx目前的一些坑——当然有些其实应该算是2dx引擎本身的坑——让本渣折腾了不少时间。在此做点记录，希望能让别人少走些弯路。本文将不时更新。</p>
+</a>
+</article>
+<article class="entry">
+<div class="meta"><time datetime="2014-10-31">2014.10.31</time><a href="https://yszheda.github.io/blog/category/tech.html">技术</a></div>
+<a class="story" href="https://yszheda.github.io/blog/2014/10/31/20141031-irregular-button-in-cocos2d-x-v3.html">
+<h2>cocos2d-x V3.x不规则按钮</h2>
+<p>cocos2d-x的按钮默认是以长方形作为点击区域的，实际使用时这确实很蛋疼。之前有大牛研究了如何获取图片的透明度实现不规则点击区域的方法，例如：</p>
+</a>
+</article>
+<article class="entry">
+<div class="meta"><time datetime="2014-09-20">2014.09.20</time><a href="https://yszheda.github.io/blog/category/tech.html">技术</a></div>
+<a class="story" href="https://yszheda.github.io/blog/2014/09/20/20140920-gridview-in-cocos2d-x.html">
+<h2>cocos2d-x二维TableView/GridView的实现</h2>
+<p>对于刚开始接触cocos2d-x的TableView的人来说，这个UI类看上去并非顾名思义的是个Table，而仅仅是个一维的List。
+因为项目需要，我封装了一个TableView的子类来实现二维的功能。效果如下：</p>
+</a>
+</article>
+<article class="entry">
+<div class="meta"><time datetime="2014-09-02">2014.09.02</time><a href="https://yszheda.github.io/blog/category/tech.html">技术</a></div>
+<a class="story" href="https://yszheda.github.io/blog/2014/09/02/20140902-bmfont-generator.html">
+<h2>BMFont字体生成脚本</h2>
+<p>最近我们游戏需要用到BMFont字体，但又没有好的免费工具给美术大大们生成字体所需要的图集和fnt文件。
+好在本渣在网上找到了一份详尽的fnt格式说明文档，我们三位前端开发者都是用Mac，所以本渣就用自己熟悉的bash写了一个生成BMFont的脚本。
+我们只需要让美术大大们出好字体里每个字符的图片png，将图片命名成字符的名字（例如数字0的图片需要命名...</p>
+</a>
+</article>
+<article class="entry">
+<div class="meta"><time datetime="2014-08-31">2014.08.31</time><a href="https://yszheda.github.io/blog/category/tech.html">技术</a></div>
+<a class="story" href="https://yszheda.github.io/blog/2014/08/31/20140831-optimize-local-src-files-and-local-c-includes-in-android-dot-mk.html">
+<h2>如何自动设好Android.mk的LOCAL_SRC_FILES和LOCAL_C_INCLUDES</h2>
+<p>用cocos2d-x开发Android游戏时，需要在Android.mk文件中，为LOCAL_SRC_FILES变量指定要编译的源代码，以及为LOCAL_C_INCLUDES变量指定头文件。当项目文件越来越多时，这种手动修改很浪费时间。好在Android.mk其实就是一个makefile，我们可以借助makefile语法来自动完成这部分工作。</p>
+</a>
+</article>
+<article class="entry">
+<div class="meta"><time datetime="2014-08-03">2014.08.03</time><a href="https://yszheda.github.io/blog/category/tech.html">技术</a></div>
+<a class="story" href="https://yszheda.github.io/blog/2014/08/03/20140803-customize-dev-environment-for-cocos2d-x.html">
+<h2>Customize Development Environment for cocos2d-x</h2>
+<p>本渣不久前答完辩毕了业，很快就入职开始新的搬砖历程——在一个只有四名码农的团队里做cocos2d-x的前端开发——说起来我们还是公司第一个做大型手游和cocos2d-x手游的团队呢！搬砖的第一步自然是配置相关环境啦，这里就来记录一下自己近来在这方面的学习和折腾吧。</p>
+</a>
+</article>
+<div class="pager">
+<a href="https://yszheda.github.io/blog/tag/shou-you-kai-fa.html">← 上一页</a><span>2 / 3</span>
+<a href="https://yszheda.github.io/blog/tag/shou-you-kai-fa3.html">下一页 →</a></div>
+</main>
+<footer><span>© GaloisPlusPlus</span><a href="#top">回到顶部 ↑</a></footer>
+</body></html>

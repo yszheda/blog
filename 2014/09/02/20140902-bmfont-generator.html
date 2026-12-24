@@ -1,254 +1,49 @@
-<!DOCTYPE html>
-<html lang="zh">
+<!doctype html>
+<html lang="zh-CN">
 <head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <title>Galoisplusplus - BMFont字体生成脚本</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="../../../theme/css/animate.css">
-    <link rel="stylesheet" href="../../../theme/css/icomoon.css">
-    <link rel="stylesheet" href="../../../theme/css/bootstrap.css">
-    <link rel="stylesheet" href="../../../theme/css/style.css">
-    <link rel="stylesheet" href="../../../theme/css/custom.css">
-  
-
-
-    <meta name="description" content="BMFont Generator" />
-
-    <meta name="tags" content="cocos2d-x" />
-    <meta name="tags" content="CS" />
-    <meta name="tags" content="tech" />
-    <meta name="tags" content="cocos" />
-    <meta name="tags" content="cocos2d" />
-    <meta name="tags" content="游戏开发" />
-    <meta name="tags" content="手游开发" />
-    <meta name="tags" content="mobile game" />
-    <meta name="tags" content="game devolopment" />
-    <meta name="tags" content="BMFont" />
-    <meta name="tags" content="FNT" />
-    <meta name="tags" content="字体" />
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BMFont字体生成脚本 · GaloisPlusPlus</title>
+<link rel="icon" type="image/svg+xml" href="https://yszheda.github.io/blog/theme/mark.svg">
+<link rel="stylesheet" href="https://yszheda.github.io/blog/theme/folio.css">
+<link rel="stylesheet" href="https://yszheda.github.io/blog/theme/highlight.css">
 </head>
 <body>
-  <article>
-    <header>
-      <h2>
-        <a href="../../../2014/09/02/20140902-bmfont-generator.html" rel="bookmark"
-           title="Permalink to BMFont字体生成脚本">BMFont字体生成脚本</a></h2>
-      
-    </header>
-    <p>最近我们游戏需要用到<code>BMFont</code>字体，但又没有好的免费工具给美术大大们生成字体所需要的图集和<code>fnt</code>文件。
+<header class="compact">
+<a class="brand" href="https://yszheda.github.io/blog/index.html">
+<img src="https://yszheda.github.io/blog/theme/mark.svg" alt="" width="90" height="104">
+<span>Galois<span>PlusPlus</span></span>
+</a>
+<nav aria-label="主导航">
+<a href="https://yszheda.github.io/blog/index.html" >首页</a>
+<a href="https://yszheda.github.io/blog/category/tech.html" aria-current="page">技术</a>
+<a href="https://yszheda.github.io/blog/category/music.html" >音乐</a>
+<a href="https://yszheda.github.io/blog/category/reading.html" >阅读</a>
+<a href="https://yszheda.github.io/blog/archives.html" >归档</a>
+<a class="github" href="https://github.com/yszheda">GitHub ↗</a>
+</nav>
+</header>
+<main><article class="post">
+<div class="meta"><time>2014.09.02</time><a href="https://yszheda.github.io/blog/category/tech.html">技术</a></div>
+<h1>BMFont字体生成脚本</h1>
+<div class="prose"><p>最近我们游戏需要用到<code>BMFont</code>字体，但又没有好的免费工具给美术大大们生成字体所需要的图集和<code>fnt</code>文件。
 好在本渣在网上找到了一份详尽的<code>fnt</code>格式<a href="http://www.angelcode.com/products/bmfont/doc/file_format.html">说明文档</a>，我们三位前端开发者都是用Mac，所以本渣就用自己熟悉的bash写了一个生成<code>BMFont</code>的脚本。
 我们只需要让美术大大们出好字体里每个字符的图片png，将图片命名成字符的名字（例如数字0的图片需要命名成“0.png”），放到某个目录下，执行脚本，指定图片目录（也就是脚本里的<code>&lt;inputPath&gt;</code>）和<code>BMFont</code>字体的名字（也就是脚本里的<code>&lt;prefix&gt;</code>）就可以了。最后这个脚本会在图片目录下创建一个叫做<code>output</code>的目录，里面就有图集<code>&lt;prefix&gt;.png</code>和配置文件<code>&lt;prefix&gt;.fnt</code>。</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal">  1</span>
-<span class="normal">  2</span>
-<span class="normal">  3</span>
-<span class="normal">  4</span>
-<span class="normal">  5</span>
-<span class="normal">  6</span>
-<span class="normal">  7</span>
-<span class="normal">  8</span>
-<span class="normal">  9</span>
-<span class="normal"> 10</span>
-<span class="normal"> 11</span>
-<span class="normal"> 12</span>
-<span class="normal"> 13</span>
-<span class="normal"> 14</span>
-<span class="normal"> 15</span>
-<span class="normal"> 16</span>
-<span class="normal"> 17</span>
-<span class="normal"> 18</span>
-<span class="normal"> 19</span>
-<span class="normal"> 20</span>
-<span class="normal"> 21</span>
-<span class="normal"> 22</span>
-<span class="normal"> 23</span>
-<span class="normal"> 24</span>
-<span class="normal"> 25</span>
-<span class="normal"> 26</span>
-<span class="normal"> 27</span>
-<span class="normal"> 28</span>
-<span class="normal"> 29</span>
-<span class="normal"> 30</span>
-<span class="normal"> 31</span>
-<span class="normal"> 32</span>
-<span class="normal"> 33</span>
-<span class="normal"> 34</span>
-<span class="normal"> 35</span>
-<span class="normal"> 36</span>
-<span class="normal"> 37</span>
-<span class="normal"> 38</span>
-<span class="normal"> 39</span>
-<span class="normal"> 40</span>
-<span class="normal"> 41</span>
-<span class="normal"> 42</span>
-<span class="normal"> 43</span>
-<span class="normal"> 44</span>
-<span class="normal"> 45</span>
-<span class="normal"> 46</span>
-<span class="normal"> 47</span>
-<span class="normal"> 48</span>
-<span class="normal"> 49</span>
-<span class="normal"> 50</span>
-<span class="normal"> 51</span>
-<span class="normal"> 52</span>
-<span class="normal"> 53</span>
-<span class="normal"> 54</span>
-<span class="normal"> 55</span>
-<span class="normal"> 56</span>
-<span class="normal"> 57</span>
-<span class="normal"> 58</span>
-<span class="normal"> 59</span>
-<span class="normal"> 60</span>
-<span class="normal"> 61</span>
-<span class="normal"> 62</span>
-<span class="normal"> 63</span>
-<span class="normal"> 64</span>
-<span class="normal"> 65</span>
-<span class="normal"> 66</span>
-<span class="normal"> 67</span>
-<span class="normal"> 68</span>
-<span class="normal"> 69</span>
-<span class="normal"> 70</span>
-<span class="normal"> 71</span>
-<span class="normal"> 72</span>
-<span class="normal"> 73</span>
-<span class="normal"> 74</span>
-<span class="normal"> 75</span>
-<span class="normal"> 76</span>
-<span class="normal"> 77</span>
-<span class="normal"> 78</span>
-<span class="normal"> 79</span>
-<span class="normal"> 80</span>
-<span class="normal"> 81</span>
-<span class="normal"> 82</span>
-<span class="normal"> 83</span>
-<span class="normal"> 84</span>
-<span class="normal"> 85</span>
-<span class="normal"> 86</span>
-<span class="normal"> 87</span>
-<span class="normal"> 88</span>
-<span class="normal"> 89</span>
-<span class="normal"> 90</span>
-<span class="normal"> 91</span>
-<span class="normal"> 92</span>
-<span class="normal"> 93</span>
-<span class="normal"> 94</span>
-<span class="normal"> 95</span>
-<span class="normal"> 96</span>
-<span class="normal"> 97</span>
-<span class="normal"> 98</span>
-<span class="normal"> 99</span>
-<span class="normal">100</span>
-<span class="normal">101</span>
-<span class="normal">102</span>
-<span class="normal">103</span>
-<span class="normal">104</span>
-<span class="normal">105</span>
-<span class="normal">106</span>
-<span class="normal">107</span>
-<span class="normal">108</span>
-<span class="normal">109</span>
-<span class="normal">110</span>
-<span class="normal">111</span>
-<span class="normal">112</span>
-<span class="normal">113</span>
-<span class="normal">114</span>
-<span class="normal">115</span>
-<span class="normal">116</span>
-<span class="normal">117</span>
-<span class="normal">118</span>
-<span class="normal">119</span>
-<span class="normal">120</span>
-<span class="normal">121</span>
-<span class="normal">122</span>
-<span class="normal">123</span>
-<span class="normal">124</span>
-<span class="normal">125</span>
-<span class="normal">126</span>
-<span class="normal">127</span>
-<span class="normal">128</span>
-<span class="normal">129</span>
-<span class="normal">130</span>
-<span class="normal">131</span>
-<span class="normal">132</span>
-<span class="normal">133</span>
-<span class="normal">134</span>
-<span class="normal">135</span>
-<span class="normal">136</span>
-<span class="normal">137</span>
-<span class="normal">138</span>
-<span class="normal">139</span>
-<span class="normal">140</span>
-<span class="normal">141</span>
-<span class="normal">142</span>
-<span class="normal">143</span>
-<span class="normal">144</span>
-<span class="normal">145</span>
-<span class="normal">146</span>
-<span class="normal">147</span>
-<span class="normal">148</span>
-<span class="normal">149</span>
-<span class="normal">150</span>
-<span class="normal">151</span>
-<span class="normal">152</span>
-<span class="normal">153</span>
-<span class="normal">154</span>
-<span class="normal">155</span>
-<span class="normal">156</span>
-<span class="normal">157</span>
-<span class="normal">158</span>
-<span class="normal">159</span>
-<span class="normal">160</span>
-<span class="normal">161</span>
-<span class="normal">162</span>
-<span class="normal">163</span>
-<span class="normal">164</span>
-<span class="normal">165</span>
-<span class="normal">166</span>
-<span class="normal">167</span>
-<span class="normal">168</span>
-<span class="normal">169</span>
-<span class="normal">170</span>
-<span class="normal">171</span>
-<span class="normal">172</span>
-<span class="normal">173</span>
-<span class="normal">174</span>
-<span class="normal">175</span>
-<span class="normal">176</span>
-<span class="normal">177</span>
-<span class="normal">178</span>
-<span class="normal">179</span>
-<span class="normal">180</span>
-<span class="normal">181</span>
-<span class="normal">182</span>
-<span class="normal">183</span>
-<span class="normal">184</span>
-<span class="normal">185</span>
-<span class="normal">186</span>
-<span class="normal">187</span>
-<span class="normal">188</span>
-<span class="normal">189</span>
-<span class="normal">190</span>
-<span class="normal">191</span>
-<span class="normal">192</span>
-<span class="normal">193</span>
-<span class="normal">194</span>
-<span class="normal">195</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="ch">#!/bin/bash</span>
+<div class="highlight"><pre><span></span><code><span class="ch">#!/bin/bash</span>
 <span class="c1"># Generate BMFont fnt and atlas from the image files of each character.</span>
 
-<span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span><span class="nv">$1</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">&quot;-h&quot;</span><span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
-<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;Usage: &quot;</span>
-<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;</span><span class="k">$(</span>basename<span class="w"> </span><span class="nv">$0</span><span class="k">)</span><span class="s2"> &lt;inputPath&gt; &lt;prefix&gt;&quot;</span>
-<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;generate png and fnt under &lt;inputPath&gt;/output&quot;</span>
-<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;&lt;inputPath&gt;: path containing images&quot;</span>
-<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;&lt;prefix&gt;: prefix of output file names&quot;</span>
+<span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span><span class="nv">$1</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">"-h"</span><span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Usage: "</span>
+<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="k">$(</span>basename<span class="w"> </span><span class="nv">$0</span><span class="k">)</span><span class="s2"> &lt;inputPath&gt; &lt;prefix&gt;"</span>
+<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"generate png and fnt under &lt;inputPath&gt;/output"</span>
+<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"&lt;inputPath&gt;: path containing images"</span>
+<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"&lt;prefix&gt;: prefix of output file names"</span>
 <span class="w">    </span><span class="nb">exit</span><span class="w"> </span><span class="m">0</span>
 <span class="k">fi</span>
 
 <span class="nv">inputPath</span><span class="o">=</span><span class="nv">$1</span>
 <span class="nv">prefix</span><span class="o">=</span><span class="nv">$2</span>
-<span class="nv">outputPath</span><span class="o">=</span><span class="s2">&quot;./output&quot;</span>
+<span class="nv">outputPath</span><span class="o">=</span><span class="s2">"./output"</span>
 <span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="nv">$3</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
 <span class="w">    </span><span class="nv">outputPath</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">$3</span>
 <span class="k">fi</span>
@@ -258,10 +53,10 @@
 <span class="nv">fntFile</span><span class="o">=</span><span class="si">${</span><span class="nv">outputPath</span><span class="si">}</span>/<span class="si">${</span><span class="nv">prefix</span><span class="si">}</span>.fnt
 <span class="nv">pngFileList</span><span class="o">=(</span><span class="k">$(</span>ls<span class="w"> </span><span class="si">${</span><span class="nv">inputPath</span><span class="si">}</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>png<span class="w"> </span><span class="p">|</span><span class="w"> </span>sort<span class="k">)</span><span class="o">)</span>
 
-<span class="nv">charWidth</span><span class="o">=</span><span class="k">$(</span>ls<span class="w"> </span><span class="si">${</span><span class="nv">inputPath</span><span class="si">}</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>png<span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-1<span class="w"> </span><span class="p">|</span><span class="w"> </span>xargs<span class="w"> </span>file<span class="w"> </span><span class="p">|</span><span class="w"> </span>awk<span class="w"> </span>-F<span class="s1">&#39;,&#39;</span><span class="w"> </span><span class="s1">&#39;{print $2}&#39;</span><span class="p">|</span><span class="w"> </span>awk<span class="w"> </span><span class="s1">&#39;/x/{print $1}&#39;</span><span class="k">)</span>
-<span class="nv">charHeight</span><span class="o">=</span><span class="k">$(</span>ls<span class="w"> </span><span class="si">${</span><span class="nv">inputPath</span><span class="si">}</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>png<span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-1<span class="w"> </span><span class="p">|</span><span class="w"> </span>xargs<span class="w"> </span>file<span class="w"> </span><span class="p">|</span><span class="w"> </span>awk<span class="w"> </span>-F<span class="s1">&#39;,&#39;</span><span class="w"> </span><span class="s1">&#39;{print $2}&#39;</span><span class="p">|</span><span class="w"> </span>awk<span class="w"> </span><span class="s1">&#39;/x/{print $3}&#39;</span><span class="k">)</span>
+<span class="nv">charWidth</span><span class="o">=</span><span class="k">$(</span>ls<span class="w"> </span><span class="si">${</span><span class="nv">inputPath</span><span class="si">}</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>png<span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-1<span class="w"> </span><span class="p">|</span><span class="w"> </span>xargs<span class="w"> </span>file<span class="w"> </span><span class="p">|</span><span class="w"> </span>awk<span class="w"> </span>-F<span class="s1">','</span><span class="w"> </span><span class="s1">'{print $2}'</span><span class="p">|</span><span class="w"> </span>awk<span class="w"> </span><span class="s1">'/x/{print $1}'</span><span class="k">)</span>
+<span class="nv">charHeight</span><span class="o">=</span><span class="k">$(</span>ls<span class="w"> </span><span class="si">${</span><span class="nv">inputPath</span><span class="si">}</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>png<span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-1<span class="w"> </span><span class="p">|</span><span class="w"> </span>xargs<span class="w"> </span>file<span class="w"> </span><span class="p">|</span><span class="w"> </span>awk<span class="w"> </span>-F<span class="s1">','</span><span class="w"> </span><span class="s1">'{print $2}'</span><span class="p">|</span><span class="w"> </span>awk<span class="w"> </span><span class="s1">'/x/{print $3}'</span><span class="k">)</span>
 
-<span class="nv">imageNum</span><span class="o">=</span><span class="k">$(</span>find<span class="w"> </span><span class="si">${</span><span class="nv">inputPath</span><span class="si">}</span><span class="w"> </span>-d<span class="w"> </span><span class="m">1</span><span class="w"> </span>-name<span class="w"> </span><span class="s2">&quot;*.png&quot;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>wc<span class="w"> </span>-l<span class="k">)</span>
+<span class="nv">imageNum</span><span class="o">=</span><span class="k">$(</span>find<span class="w"> </span><span class="si">${</span><span class="nv">inputPath</span><span class="si">}</span><span class="w"> </span>-d<span class="w"> </span><span class="m">1</span><span class="w"> </span>-name<span class="w"> </span><span class="s2">"*.png"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>wc<span class="w"> </span>-l<span class="k">)</span>
 <span class="c1"># remove leading whitespace</span>
 <span class="nb">shopt</span><span class="w"> </span>-s<span class="w"> </span>extglob
 <span class="nv">imageNum</span><span class="o">=</span><span class="si">${</span><span class="nv">imageNum</span><span class="p">##*( )</span><span class="si">}</span>
@@ -281,12 +76,12 @@ clean<span class="w"> </span><span class="o">()</span>
 mergePngs<span class="w"> </span><span class="o">()</span>
 <span class="o">{</span>
 <span class="w">    </span><span class="k">if</span><span class="w"> </span>!<span class="w"> </span><span class="nb">type</span><span class="w"> </span>convert<span class="w"> </span>&gt;<span class="w"> </span>/dev/null<span class="p">;</span><span class="w"> </span><span class="k">then</span>
-<span class="w">        </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;You need to install [ImageMagic](http://www.imagemagick.org/).&quot;</span>
+<span class="w">        </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"You need to install [ImageMagic](http://www.imagemagick.org/)."</span>
 <span class="w">    </span><span class="k">else</span>
 <span class="w">        </span><span class="c1"># ATTENTION: if you are using BSD/Mac, use the following command:</span>
-<span class="w">        </span>find<span class="w"> </span><span class="si">${</span><span class="nv">inputPath</span><span class="si">}</span><span class="w"> </span>-d<span class="w"> </span><span class="m">1</span><span class="w"> </span>-name<span class="w"> </span><span class="s2">&quot;*.png&quot;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sort<span class="w"> </span><span class="p">|</span><span class="w"> </span>tr<span class="w"> </span><span class="s1">&#39;\n&#39;</span><span class="w"> </span><span class="s1">&#39; &#39;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>xargs<span class="w"> </span>-J<span class="w"> </span>%<span class="w"> </span>convert<span class="w"> </span>%<span class="w"> </span>+append<span class="w"> </span><span class="si">${</span><span class="nv">pngFile</span><span class="si">}</span>
+<span class="w">        </span>find<span class="w"> </span><span class="si">${</span><span class="nv">inputPath</span><span class="si">}</span><span class="w"> </span>-d<span class="w"> </span><span class="m">1</span><span class="w"> </span>-name<span class="w"> </span><span class="s2">"*.png"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sort<span class="w"> </span><span class="p">|</span><span class="w"> </span>tr<span class="w"> </span><span class="s1">'\n'</span><span class="w"> </span><span class="s1">' '</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>xargs<span class="w"> </span>-J<span class="w"> </span>%<span class="w"> </span>convert<span class="w"> </span>%<span class="w"> </span>+append<span class="w"> </span><span class="si">${</span><span class="nv">pngFile</span><span class="si">}</span>
 <span class="w">        </span><span class="c1"># ATTENTION: if you are using UNIX/GNU Linux, use the following command instead:</span>
-<span class="w">        </span><span class="c1"># find ${inputPath} -d 1 -name &quot;*.png&quot; | sort | tr &#39;\n&#39; &#39; &#39; | xargs -I % convert % +append ${pngFile}</span>
+<span class="w">        </span><span class="c1"># find ${inputPath} -d 1 -name "*.png" | sort | tr '\n' ' ' | xargs -I % convert % +append ${pngFile}</span>
 <span class="w">    </span><span class="k">fi</span>
 <span class="o">}</span>
 
@@ -297,7 +92,7 @@ mergePngs<span class="w"> </span><span class="o">()</span>
 <span class="c1"># info: This tag holds information on how the font was generated.</span>
 <span class="c1">##################################################</span>
 <span class="c1"># face    This is the name of the true type font.</span>
-<span class="nv">face</span><span class="o">=</span><span class="s2">&quot;Arial&quot;</span>
+<span class="nv">face</span><span class="o">=</span><span class="s2">"Arial"</span>
 <span class="c1"># size    The size of the true type font.</span>
 <span class="nv">size</span><span class="o">=</span><span class="m">32</span>
 <span class="c1"># bold    The font is bold.</span>
@@ -305,7 +100,7 @@ mergePngs<span class="w"> </span><span class="o">()</span>
 <span class="c1"># italic  The font is italic.</span>
 <span class="nv">italic</span><span class="o">=</span><span class="m">0</span>
 <span class="c1"># charset The name of the OEM charset used (when not unicode).</span>
-<span class="nv">charset</span><span class="o">=</span><span class="s2">&quot;&quot;</span>
+<span class="nv">charset</span><span class="o">=</span><span class="s2">""</span>
 <span class="c1"># unicode Set to 1 if it is the unicode charset.</span>
 <span class="nv">unicode</span><span class="o">=</span><span class="m">0</span>
 <span class="c1"># stretchH    The font height stretch in percentage. 100% means no stretch.</span>
@@ -386,38 +181,38 @@ mergePngs<span class="w"> </span><span class="o">()</span>
 
 writeInfo<span class="w"> </span><span class="o">()</span>
 <span class="o">{</span>
-<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;info face=\&quot;</span><span class="si">${</span><span class="nv">face</span><span class="si">}</span><span class="s2">\&quot; size=</span><span class="si">${</span><span class="nv">size</span><span class="si">}</span><span class="s2"> bold=</span><span class="si">${</span><span class="nv">bold</span><span class="si">}</span><span class="s2"> italic=</span><span class="si">${</span><span class="nv">italic</span><span class="si">}</span><span class="s2"> charset=\&quot;</span><span class="si">${</span><span class="nv">charset</span><span class="si">}</span><span class="s2">\&quot; unicode=</span><span class="si">${</span><span class="nv">unicode</span><span class="si">}</span><span class="s2"> stretchH=</span><span class="si">${</span><span class="nv">stretchH</span><span class="si">}</span><span class="s2"> smooth=</span><span class="si">${</span><span class="nv">smooth</span><span class="si">}</span><span class="s2"> aa=</span><span class="si">${</span><span class="nv">aa</span><span class="si">}</span><span class="s2"> padding=</span><span class="si">${</span><span class="nv">paddingUp</span><span class="si">}</span><span class="s2">,</span><span class="si">${</span><span class="nv">paddingRight</span><span class="si">}</span><span class="s2">,</span><span class="si">${</span><span class="nv">paddingDown</span><span class="si">}</span><span class="s2">,</span><span class="si">${</span><span class="nv">paddingLeft</span><span class="si">}</span><span class="s2"> spacing=</span><span class="si">${</span><span class="nv">spacingH</span><span class="si">}</span><span class="s2">,</span><span class="si">${</span><span class="nv">spacingV</span><span class="si">}</span><span class="s2"> outline=</span><span class="si">${</span><span class="nv">outline</span><span class="si">}</span><span class="s2">&quot;</span>
-<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;info face=\&quot;</span><span class="si">${</span><span class="nv">face</span><span class="si">}</span><span class="s2">\&quot; size=</span><span class="si">${</span><span class="nv">size</span><span class="si">}</span><span class="s2"> bold=</span><span class="si">${</span><span class="nv">bold</span><span class="si">}</span><span class="s2"> italic=</span><span class="si">${</span><span class="nv">italic</span><span class="si">}</span><span class="s2"> charset=\&quot;</span><span class="si">${</span><span class="nv">charset</span><span class="si">}</span><span class="s2">\&quot; unicode=</span><span class="si">${</span><span class="nv">unicode</span><span class="si">}</span><span class="s2"> stretchH=</span><span class="si">${</span><span class="nv">stretchH</span><span class="si">}</span><span class="s2"> smooth=</span><span class="si">${</span><span class="nv">smooth</span><span class="si">}</span><span class="s2"> aa=</span><span class="si">${</span><span class="nv">aa</span><span class="si">}</span><span class="s2"> padding=</span><span class="si">${</span><span class="nv">paddingUp</span><span class="si">}</span><span class="s2">,</span><span class="si">${</span><span class="nv">paddingRight</span><span class="si">}</span><span class="s2">,</span><span class="si">${</span><span class="nv">paddingDown</span><span class="si">}</span><span class="s2">,</span><span class="si">${</span><span class="nv">paddingLeft</span><span class="si">}</span><span class="s2"> spacing=</span><span class="si">${</span><span class="nv">spacingH</span><span class="si">}</span><span class="s2">,</span><span class="si">${</span><span class="nv">spacingV</span><span class="si">}</span><span class="s2"> outline=</span><span class="si">${</span><span class="nv">outline</span><span class="si">}</span><span class="s2">&quot;</span><span class="w"> </span>&gt;&gt;<span class="w"> </span><span class="si">${</span><span class="nv">fntFile</span><span class="si">}</span>
+<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"info face=\"</span><span class="si">${</span><span class="nv">face</span><span class="si">}</span><span class="s2">\" size=</span><span class="si">${</span><span class="nv">size</span><span class="si">}</span><span class="s2"> bold=</span><span class="si">${</span><span class="nv">bold</span><span class="si">}</span><span class="s2"> italic=</span><span class="si">${</span><span class="nv">italic</span><span class="si">}</span><span class="s2"> charset=\"</span><span class="si">${</span><span class="nv">charset</span><span class="si">}</span><span class="s2">\" unicode=</span><span class="si">${</span><span class="nv">unicode</span><span class="si">}</span><span class="s2"> stretchH=</span><span class="si">${</span><span class="nv">stretchH</span><span class="si">}</span><span class="s2"> smooth=</span><span class="si">${</span><span class="nv">smooth</span><span class="si">}</span><span class="s2"> aa=</span><span class="si">${</span><span class="nv">aa</span><span class="si">}</span><span class="s2"> padding=</span><span class="si">${</span><span class="nv">paddingUp</span><span class="si">}</span><span class="s2">,</span><span class="si">${</span><span class="nv">paddingRight</span><span class="si">}</span><span class="s2">,</span><span class="si">${</span><span class="nv">paddingDown</span><span class="si">}</span><span class="s2">,</span><span class="si">${</span><span class="nv">paddingLeft</span><span class="si">}</span><span class="s2"> spacing=</span><span class="si">${</span><span class="nv">spacingH</span><span class="si">}</span><span class="s2">,</span><span class="si">${</span><span class="nv">spacingV</span><span class="si">}</span><span class="s2"> outline=</span><span class="si">${</span><span class="nv">outline</span><span class="si">}</span><span class="s2">"</span>
+<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"info face=\"</span><span class="si">${</span><span class="nv">face</span><span class="si">}</span><span class="s2">\" size=</span><span class="si">${</span><span class="nv">size</span><span class="si">}</span><span class="s2"> bold=</span><span class="si">${</span><span class="nv">bold</span><span class="si">}</span><span class="s2"> italic=</span><span class="si">${</span><span class="nv">italic</span><span class="si">}</span><span class="s2"> charset=\"</span><span class="si">${</span><span class="nv">charset</span><span class="si">}</span><span class="s2">\" unicode=</span><span class="si">${</span><span class="nv">unicode</span><span class="si">}</span><span class="s2"> stretchH=</span><span class="si">${</span><span class="nv">stretchH</span><span class="si">}</span><span class="s2"> smooth=</span><span class="si">${</span><span class="nv">smooth</span><span class="si">}</span><span class="s2"> aa=</span><span class="si">${</span><span class="nv">aa</span><span class="si">}</span><span class="s2"> padding=</span><span class="si">${</span><span class="nv">paddingUp</span><span class="si">}</span><span class="s2">,</span><span class="si">${</span><span class="nv">paddingRight</span><span class="si">}</span><span class="s2">,</span><span class="si">${</span><span class="nv">paddingDown</span><span class="si">}</span><span class="s2">,</span><span class="si">${</span><span class="nv">paddingLeft</span><span class="si">}</span><span class="s2"> spacing=</span><span class="si">${</span><span class="nv">spacingH</span><span class="si">}</span><span class="s2">,</span><span class="si">${</span><span class="nv">spacingV</span><span class="si">}</span><span class="s2"> outline=</span><span class="si">${</span><span class="nv">outline</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span>&gt;&gt;<span class="w"> </span><span class="si">${</span><span class="nv">fntFile</span><span class="si">}</span>
 <span class="o">}</span>
 
 
 writeCommon<span class="w"> </span><span class="o">()</span>
 <span class="o">{</span>
-<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;common lineHeight=</span><span class="si">${</span><span class="nv">lineHeight</span><span class="si">}</span><span class="s2"> base=</span><span class="si">${</span><span class="nv">base</span><span class="si">}</span><span class="s2"> scaleW=</span><span class="si">${</span><span class="nv">scaleW</span><span class="si">}</span><span class="s2"> scaleH=</span><span class="si">${</span><span class="nv">scaleH</span><span class="si">}</span><span class="s2"> pages=</span><span class="si">${</span><span class="nv">pages</span><span class="si">}</span><span class="s2"> packed=</span><span class="si">${</span><span class="nv">packed</span><span class="si">}</span><span class="s2"> alphaChnl=</span><span class="si">${</span><span class="nv">alphaChnl</span><span class="si">}</span><span class="s2"> redChnl=</span><span class="si">${</span><span class="nv">redChnl</span><span class="si">}</span><span class="s2"> greenChnl=</span><span class="si">${</span><span class="nv">greenChnl</span><span class="si">}</span><span class="s2"> blueChnl=</span><span class="si">${</span><span class="nv">blueChnl</span><span class="si">}</span><span class="s2">&quot;</span>
-<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;common lineHeight=</span><span class="si">${</span><span class="nv">lineHeight</span><span class="si">}</span><span class="s2"> base=</span><span class="si">${</span><span class="nv">base</span><span class="si">}</span><span class="s2"> scaleW=</span><span class="si">${</span><span class="nv">scaleW</span><span class="si">}</span><span class="s2"> scaleH=</span><span class="si">${</span><span class="nv">scaleH</span><span class="si">}</span><span class="s2"> pages=</span><span class="si">${</span><span class="nv">pages</span><span class="si">}</span><span class="s2"> packed=</span><span class="si">${</span><span class="nv">packed</span><span class="si">}</span><span class="s2"> alphaChnl=</span><span class="si">${</span><span class="nv">alphaChnl</span><span class="si">}</span><span class="s2"> redChnl=</span><span class="si">${</span><span class="nv">redChnl</span><span class="si">}</span><span class="s2"> greenChnl=</span><span class="si">${</span><span class="nv">greenChnl</span><span class="si">}</span><span class="s2"> blueChnl=</span><span class="si">${</span><span class="nv">blueChnl</span><span class="si">}</span><span class="s2">&quot;</span><span class="w"> </span>&gt;&gt;<span class="w"> </span><span class="si">${</span><span class="nv">fntFile</span><span class="si">}</span>
+<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"common lineHeight=</span><span class="si">${</span><span class="nv">lineHeight</span><span class="si">}</span><span class="s2"> base=</span><span class="si">${</span><span class="nv">base</span><span class="si">}</span><span class="s2"> scaleW=</span><span class="si">${</span><span class="nv">scaleW</span><span class="si">}</span><span class="s2"> scaleH=</span><span class="si">${</span><span class="nv">scaleH</span><span class="si">}</span><span class="s2"> pages=</span><span class="si">${</span><span class="nv">pages</span><span class="si">}</span><span class="s2"> packed=</span><span class="si">${</span><span class="nv">packed</span><span class="si">}</span><span class="s2"> alphaChnl=</span><span class="si">${</span><span class="nv">alphaChnl</span><span class="si">}</span><span class="s2"> redChnl=</span><span class="si">${</span><span class="nv">redChnl</span><span class="si">}</span><span class="s2"> greenChnl=</span><span class="si">${</span><span class="nv">greenChnl</span><span class="si">}</span><span class="s2"> blueChnl=</span><span class="si">${</span><span class="nv">blueChnl</span><span class="si">}</span><span class="s2">"</span>
+<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"common lineHeight=</span><span class="si">${</span><span class="nv">lineHeight</span><span class="si">}</span><span class="s2"> base=</span><span class="si">${</span><span class="nv">base</span><span class="si">}</span><span class="s2"> scaleW=</span><span class="si">${</span><span class="nv">scaleW</span><span class="si">}</span><span class="s2"> scaleH=</span><span class="si">${</span><span class="nv">scaleH</span><span class="si">}</span><span class="s2"> pages=</span><span class="si">${</span><span class="nv">pages</span><span class="si">}</span><span class="s2"> packed=</span><span class="si">${</span><span class="nv">packed</span><span class="si">}</span><span class="s2"> alphaChnl=</span><span class="si">${</span><span class="nv">alphaChnl</span><span class="si">}</span><span class="s2"> redChnl=</span><span class="si">${</span><span class="nv">redChnl</span><span class="si">}</span><span class="s2"> greenChnl=</span><span class="si">${</span><span class="nv">greenChnl</span><span class="si">}</span><span class="s2"> blueChnl=</span><span class="si">${</span><span class="nv">blueChnl</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span>&gt;&gt;<span class="w"> </span><span class="si">${</span><span class="nv">fntFile</span><span class="si">}</span>
 <span class="o">}</span>
 
 
 writePage<span class="w"> </span><span class="o">()</span>
 <span class="o">{</span>
-<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;page id=</span><span class="si">${</span><span class="nv">id</span><span class="si">}</span><span class="s2"> file=\&quot;</span><span class="si">${</span><span class="nv">file</span><span class="si">}</span><span class="s2">\&quot;&quot;</span>
-<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;page id=</span><span class="si">${</span><span class="nv">id</span><span class="si">}</span><span class="s2"> file=\&quot;</span><span class="si">${</span><span class="nv">file</span><span class="si">}</span><span class="s2">\&quot;&quot;</span><span class="w"> </span>&gt;&gt;<span class="w"> </span><span class="si">${</span><span class="nv">fntFile</span><span class="si">}</span>
+<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"page id=</span><span class="si">${</span><span class="nv">id</span><span class="si">}</span><span class="s2"> file=\"</span><span class="si">${</span><span class="nv">file</span><span class="si">}</span><span class="s2">\""</span>
+<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"page id=</span><span class="si">${</span><span class="nv">id</span><span class="si">}</span><span class="s2"> file=\"</span><span class="si">${</span><span class="nv">file</span><span class="si">}</span><span class="s2">\""</span><span class="w"> </span>&gt;&gt;<span class="w"> </span><span class="si">${</span><span class="nv">fntFile</span><span class="si">}</span>
 <span class="o">}</span>
 
 
 writeChars<span class="w"> </span><span class="o">()</span>
 <span class="o">{</span>
-<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;chars count=</span><span class="si">${</span><span class="nv">imageNum</span><span class="si">}</span><span class="s2">&quot;</span>
-<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;chars count=</span><span class="si">${</span><span class="nv">imageNum</span><span class="si">}</span><span class="s2">&quot;</span><span class="w"> </span>&gt;&gt;<span class="w"> </span><span class="si">${</span><span class="nv">fntFile</span><span class="si">}</span>
+<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"chars count=</span><span class="si">${</span><span class="nv">imageNum</span><span class="si">}</span><span class="s2">"</span>
+<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"chars count=</span><span class="si">${</span><span class="nv">imageNum</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span>&gt;&gt;<span class="w"> </span><span class="si">${</span><span class="nv">fntFile</span><span class="si">}</span>
 <span class="w">    </span><span class="nb">declare</span><span class="w"> </span>-i<span class="w"> </span><span class="nv">i</span><span class="o">=</span><span class="m">0</span>
-<span class="w">    </span><span class="k">for</span><span class="w"> </span>file<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">pngFileList</span><span class="p">[@]</span><span class="si">}</span><span class="s2">&quot;</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span>file<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">pngFileList</span><span class="p">[@]</span><span class="si">}</span><span class="s2">"</span>
 <span class="w">    </span><span class="k">do</span>
-<span class="w">        </span><span class="nv">letter</span><span class="o">=</span><span class="k">$(</span><span class="nb">echo</span><span class="w"> </span><span class="si">${</span><span class="nv">file</span><span class="si">}</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>cut<span class="w"> </span>-d<span class="s1">&#39;.&#39;</span><span class="w"> </span>-f<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>tail<span class="w"> </span>-c<span class="w"> </span><span class="m">2</span><span class="k">)</span>
-<span class="w">        </span><span class="nv">id</span><span class="o">=</span><span class="k">$(</span><span class="nb">printf</span><span class="w"> </span><span class="s1">&#39;%d&#39;</span><span class="w"> </span><span class="s2">&quot;&#39;</span><span class="si">${</span><span class="nv">letter</span><span class="si">}</span><span class="s2">&quot;</span><span class="k">)</span>
-<span class="w">        </span><span class="nb">let</span><span class="w"> </span><span class="s2">&quot;x = charWidth * i&quot;</span>
-<span class="w">        </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;char id=</span><span class="si">${</span><span class="nv">id</span><span class="si">}</span><span class="s2"> x=</span><span class="si">${</span><span class="nv">x</span><span class="si">}</span><span class="s2"> y=</span><span class="si">${</span><span class="nv">y</span><span class="si">}</span><span class="s2"> width=</span><span class="si">${</span><span class="nv">width</span><span class="si">}</span><span class="s2"> height=</span><span class="si">${</span><span class="nv">height</span><span class="si">}</span><span class="s2"> xoffset=</span><span class="si">${</span><span class="nv">xoffset</span><span class="si">}</span><span class="s2"> yoffset=</span><span class="si">${</span><span class="nv">yoffset</span><span class="si">}</span><span class="s2"> xadvance=</span><span class="si">${</span><span class="nv">xadvance</span><span class="si">}</span><span class="s2"> page=</span><span class="si">${</span><span class="nv">page</span><span class="si">}</span><span class="s2"> chnl=</span><span class="si">${</span><span class="nv">chnl</span><span class="si">}</span><span class="s2">&quot;</span>
-<span class="w">        </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;char id=</span><span class="si">${</span><span class="nv">id</span><span class="si">}</span><span class="s2"> x=</span><span class="si">${</span><span class="nv">x</span><span class="si">}</span><span class="s2"> y=</span><span class="si">${</span><span class="nv">y</span><span class="si">}</span><span class="s2"> width=</span><span class="si">${</span><span class="nv">width</span><span class="si">}</span><span class="s2"> height=</span><span class="si">${</span><span class="nv">height</span><span class="si">}</span><span class="s2"> xoffset=</span><span class="si">${</span><span class="nv">xoffset</span><span class="si">}</span><span class="s2"> yoffset=</span><span class="si">${</span><span class="nv">yoffset</span><span class="si">}</span><span class="s2"> xadvance=</span><span class="si">${</span><span class="nv">xadvance</span><span class="si">}</span><span class="s2"> page=</span><span class="si">${</span><span class="nv">page</span><span class="si">}</span><span class="s2"> chnl=</span><span class="si">${</span><span class="nv">chnl</span><span class="si">}</span><span class="s2">&quot;</span><span class="w"> </span>&gt;&gt;<span class="w"> </span><span class="si">${</span><span class="nv">fntFile</span><span class="si">}</span>
-<span class="w">        </span><span class="nb">let</span><span class="w"> </span><span class="s2">&quot;i += 1&quot;</span>
+<span class="w">        </span><span class="nv">letter</span><span class="o">=</span><span class="k">$(</span><span class="nb">echo</span><span class="w"> </span><span class="si">${</span><span class="nv">file</span><span class="si">}</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>cut<span class="w"> </span>-d<span class="s1">'.'</span><span class="w"> </span>-f<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>tail<span class="w"> </span>-c<span class="w"> </span><span class="m">2</span><span class="k">)</span>
+<span class="w">        </span><span class="nv">id</span><span class="o">=</span><span class="k">$(</span><span class="nb">printf</span><span class="w"> </span><span class="s1">'%d'</span><span class="w"> </span><span class="s2">"'</span><span class="si">${</span><span class="nv">letter</span><span class="si">}</span><span class="s2">"</span><span class="k">)</span>
+<span class="w">        </span><span class="nb">let</span><span class="w"> </span><span class="s2">"x = charWidth * i"</span>
+<span class="w">        </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"char id=</span><span class="si">${</span><span class="nv">id</span><span class="si">}</span><span class="s2"> x=</span><span class="si">${</span><span class="nv">x</span><span class="si">}</span><span class="s2"> y=</span><span class="si">${</span><span class="nv">y</span><span class="si">}</span><span class="s2"> width=</span><span class="si">${</span><span class="nv">width</span><span class="si">}</span><span class="s2"> height=</span><span class="si">${</span><span class="nv">height</span><span class="si">}</span><span class="s2"> xoffset=</span><span class="si">${</span><span class="nv">xoffset</span><span class="si">}</span><span class="s2"> yoffset=</span><span class="si">${</span><span class="nv">yoffset</span><span class="si">}</span><span class="s2"> xadvance=</span><span class="si">${</span><span class="nv">xadvance</span><span class="si">}</span><span class="s2"> page=</span><span class="si">${</span><span class="nv">page</span><span class="si">}</span><span class="s2"> chnl=</span><span class="si">${</span><span class="nv">chnl</span><span class="si">}</span><span class="s2">"</span>
+<span class="w">        </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"char id=</span><span class="si">${</span><span class="nv">id</span><span class="si">}</span><span class="s2"> x=</span><span class="si">${</span><span class="nv">x</span><span class="si">}</span><span class="s2"> y=</span><span class="si">${</span><span class="nv">y</span><span class="si">}</span><span class="s2"> width=</span><span class="si">${</span><span class="nv">width</span><span class="si">}</span><span class="s2"> height=</span><span class="si">${</span><span class="nv">height</span><span class="si">}</span><span class="s2"> xoffset=</span><span class="si">${</span><span class="nv">xoffset</span><span class="si">}</span><span class="s2"> yoffset=</span><span class="si">${</span><span class="nv">yoffset</span><span class="si">}</span><span class="s2"> xadvance=</span><span class="si">${</span><span class="nv">xadvance</span><span class="si">}</span><span class="s2"> page=</span><span class="si">${</span><span class="nv">page</span><span class="si">}</span><span class="s2"> chnl=</span><span class="si">${</span><span class="nv">chnl</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span>&gt;&gt;<span class="w"> </span><span class="si">${</span><span class="nv">fntFile</span><span class="si">}</span>
+<span class="w">        </span><span class="nb">let</span><span class="w"> </span><span class="s2">"i += 1"</span>
 <span class="w">    </span><span class="k">done</span>
 <span class="o">}</span>
 
@@ -429,8 +224,7 @@ writeInfo
 writeCommon
 writePage
 writeChars
-</code></pre></div></td></tr></table></div>
-
+</code></pre></div>
 <p>需要说明的是，本渣也只是出于工作需求去写这个脚本，并没有时间去开发一个完整的BMFont字体生成器，所以功能还是有局限的：</p>
 <ul>
 <li>
@@ -445,33 +239,39 @@ writeChars
 <li>
 <p>暂时没有kerning等字体设置。</p>
 </li>
-</ul>
-    <footer>
-      <p>Published: <time datetime="2014-09-02T01:22:00+08:00">
-        Tue 02 September 2014
-      </time></p>
-        <address>
-          By             <a href="../../../author/galoisplusplus.html">Galoisplusplus</a>
-        </address>
-        <p>
-          Category: <a href="../../../category/tech.html">tech</a>
-        </p>
-        <p>
-          Tags:
-            <a href="../../../tag/cocos2d-x.html">cocos2d-x</a>
-            <a href="../../../tag/cs.html">CS</a>
-            <a href="../../../tag/tech.html">tech</a>
-            <a href="../../../tag/cocos.html">cocos</a>
-            <a href="../../../tag/cocos2d.html">cocos2d</a>
-            <a href="../../../tag/you-xi-kai-fa.html">游戏开发</a>
-            <a href="../../../tag/shou-you-kai-fa.html">手游开发</a>
-            <a href="../../../tag/mobile-game.html">mobile game</a>
-            <a href="../../../tag/game-devolopment.html">game devolopment</a>
-            <a href="../../../tag/bmfont.html">BMFont</a>
-            <a href="../../../tag/fnt.html">FNT</a>
-            <a href="../../../tag/zi-ti.html">字体</a>
-        </p>
-    </footer>
-  </article>
-</body>
-</html>
+</ul></div>
+<a class="tag" href="https://yszheda.github.io/blog/tag/cocos2d-x.html"># cocos2d-x</a><a class="tag" href="https://yszheda.github.io/blog/tag/cs.html"># CS</a><a class="tag" href="https://yszheda.github.io/blog/tag/tech.html"># tech</a><a class="tag" href="https://yszheda.github.io/blog/tag/cocos.html"># cocos</a><a class="tag" href="https://yszheda.github.io/blog/tag/cocos2d.html"># cocos2d</a><a class="tag" href="https://yszheda.github.io/blog/tag/you-xi-kai-fa.html"># 游戏开发</a><a class="tag" href="https://yszheda.github.io/blog/tag/shou-you-kai-fa.html"># 手游开发</a><a class="tag" href="https://yszheda.github.io/blog/tag/mobile-game.html"># mobile game</a><a class="tag" href="https://yszheda.github.io/blog/tag/game-devolopment.html"># game devolopment</a><a class="tag" href="https://yszheda.github.io/blog/tag/bmfont.html"># BMFont</a><a class="tag" href="https://yszheda.github.io/blog/tag/fnt.html"># FNT</a><a class="tag" href="https://yszheda.github.io/blog/tag/zi-ti.html"># 字体</a><section class="discussion" aria-label="文章评论">
+<h2>评论</h2>
+<button type="button" aria-controls="disqus_thread">加载 Disqus 评论</button>
+<div id="disqus_thread" data-forum="galoisplusplus-blog"
+     data-url="https://yszheda.github.io/blog/2014/09/02/20140902-bmfont-generator.html"
+     data-id="20140902-bmfont-generator">
+<noscript>请启用 JavaScript 后加载评论。</noscript>
+</div>
+<script>
+const thread = document.getElementById('disqus_thread');
+const trigger = thread.previousElementSibling;
+window.disqus_config = function () {
+  this.page.url = thread.dataset.url;
+  this.page.identifier = thread.dataset.id;
+  this.page.title = document.querySelector('.post > h1').textContent;
+};
+trigger.addEventListener('click', () => {
+  trigger.disabled = true;
+  trigger.textContent = '正在加载…';
+  const script = document.createElement('script');
+  script.src = 'https://' + thread.dataset.forum + '.disqus.com/embed.js';
+  script.onload = () => { trigger.hidden = true; };
+  script.onerror = () => {
+    trigger.disabled = false;
+    trigger.textContent = '加载失败，点击重试';
+    script.remove();
+  };
+  document.head.appendChild(script);
+});
+</script>
+</section>
+</article>
+</main>
+<footer><span>© GaloisPlusPlus</span><a href="#top">回到顶部 ↑</a></footer>
+</body></html>

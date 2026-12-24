@@ -1,0 +1,117 @@
+:root {
+  --paper: #faf8f2;
+  --ink: #25241f;
+  --wine: #902d37;
+  --muted: #736f67;
+  --rule: #dcd6cb;
+  --serif: Georgia, "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", STSong, serif;
+}
+* { box-sizing: border-box }
+body {
+  margin: auto; padding: 0 5vw;
+  max-width: 1170px;
+  background: var(--paper); color: var(--ink);
+  font: 16px/1.7 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft Yahei", sans-serif;
+}
+a { color: inherit; text-decoration: none }
+a:hover, a:focus-visible, [aria-current] { color: var(--wine) }
+:focus-visible { outline: 2px solid var(--wine); outline-offset: 4px }
+header, nav, .brand, .section, .pager, footer, .meta, .record {
+  display: flex; align-items: center; justify-content: space-between;
+}
+header { flex-wrap: wrap; border-bottom: 1px solid var(--ink) }
+.mast { padding-top: 38px }
+.brand { font: 600 clamp(40px,5.1vw,67px)/1 Georgia, "Times New Roman", serif; letter-spacing: -.055em }
+.brand img { width: 1.24em; height: auto; margin-right: .21em }
+.brand span span { font-weight: 400; font-style: italic; color: var(--wine) }
+.violin { width: 42%; height: auto; mix-blend-mode: multiply }
+nav { width: 100%; justify-content: start; gap: 40px; font-size: 15px; font-weight: 500 }
+.mast nav { margin-top: 30px; border-top: 1px solid var(--rule) }
+nav a { padding: 13px 0; position: relative }
+[aria-current]::after { content: ""; position: absolute; bottom: -1px; left: 0; right: 0; height: 3px; background: var(--wine) }
+.github { margin-left: auto; font: 16px Georgia, serif }
+.compact { padding-top: 16px }
+.compact .brand { font-size: 30px; padding-bottom: 12px }
+.compact nav { width: auto; gap: 26px }
+.compact nav a { padding: 12px 0 20px }
+main { margin: 44px auto 80px; max-width: 876px; overflow-wrap: anywhere }
+h1,h2,h3,h4 { font-family: var(--serif); line-height: 1.42; text-wrap: pretty }
+.section { margin-bottom: 6px; color: var(--muted); font-size: 14px }
+.section h1 { font-size: 22px; margin: 0; color: var(--ink); display: flex; align-items: center; gap: 12px }
+.section h1::before { content: ""; background: var(--wine); width: 4px; height: 21px }
+.entry { display: grid; grid-template-columns: 142px 1fr; border-bottom: 1px solid var(--rule); padding: 30px 0 }
+.meta { color: var(--muted); font-size: 14px; gap: 16px; justify-content: start }
+time, .pager span { font: 14px/1.6 ui-monospace, Menlo, monospace; letter-spacing: .02em; color: var(--muted) }
+.meta a, .pager a, .section a, .prose a { color: var(--wine) }
+.entry .meta { flex-direction: column; align-items: start; gap: 6px; padding-top: 6px }
+.story { position: relative; padding-right: 52px }
+.story::after { content: "↗"; position: absolute; right: 2px; top: 0; font: 23px Georgia,serif; color: var(--wine) }
+.story h2 { margin: 0 0 10px; font-size: 26px }
+.story p { margin: 0; color: #5e5b54; font-size: 16px; line-height: 1.85; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden }
+.pager { margin-top: 36px; gap: 20px; justify-content: center }
+footer { border-top: 1px solid var(--rule); padding: 24px 0 40px; color: var(--muted); font-size: 14px }
+.record { justify-content: flex-start; align-items: baseline; gap: 22px; padding: 10px 0; border-bottom: 1px solid var(--rule) }
+.record time { flex: none }
+.tag { display: inline-block; color: var(--muted); margin: 4px 16px 4px 0; font-size: 14px }
+.post { max-width: 744px; margin: 60px auto }
+.post > h1 { font-size: clamp(30px,4vw,42px); margin: 12px 0 36px; padding-bottom: 24px; border-bottom: 1px solid var(--rule) }
+.prose { font: 18px/1.98 var(--serif); margin-bottom: 42px }
+.prose :is(h1,h2,h3) { margin: 1.9em 0 .75em }
+.prose h1 { font-size: 1.56em }
+.prose h2 { font-size: 1.33em }
+.prose p { margin: 1.2em 0 }
+.prose a, .meta a:hover, .tag:hover { text-decoration: underline; text-underline-offset: .22em; text-decoration-thickness: 1px }
+.prose :is(ul,ol) { padding-left: 1.5em }
+blockquote { position: relative; margin: 2em 0; padding: 1.3em 1.6em 1.3em 3.2em; border-left: 3px solid var(--wine); background: #f2ede4; color: #51443f }
+blockquote::before { content: "“"; position: absolute; top: 8px; left: 12px; color: var(--wine); font: 64px/1 Georgia,serif }
+.prose blockquote > :first-child { margin-top: 0 }
+.prose blockquote > :last-child { margin-bottom: 0 }
+blockquote blockquote { margin: .7em 0; padding: .3em 1em; border-color: var(--rule) }
+blockquote blockquote::before { content: none }
+.prose img, .prose iframe, .prose object { display: block; margin: 1.8em auto .6em; max-width: 100%; height: auto; border: 0 }
+.prose iframe, .prose object { width: 100%; aspect-ratio: 16/9 }
+iframe[height="30"] { height: 32px; aspect-ratio: auto }
+object { min-height: 60vh }
+.caption { display: block; text-align: center; color: var(--muted); font-size: 15px }
+hr { border: 0; border-top: 1px solid var(--rule); margin: 2em 0 }
+table, pre, .arithmatex:is(div) { display: block; overflow-x: auto; max-width: 100% }
+table { border-collapse: collapse; font-size: .9em }
+th, td { border: 1px solid var(--rule); padding: .35em .7em }
+code, pre { font-family: ui-monospace, Menlo, Consolas, monospace }
+:not(pre)>code { font-size: .86em; color: #832a34; background: #efe9df; padding: .12em .28em; border-radius: 3px }
+.prose pre { font-size: 14px; padding: 20px; line-height: 1.65; tab-size: 4; background: #0d1117; color: #e6edf3; border-radius: 6px }
+.highlight { border-radius: 6px }
+@media (max-width: 800px) {
+  .compact nav { width: 100% }
+  .compact nav a { padding: 10px 0 }
+  .entry { grid-template-columns: 116px 1fr }
+}
+@media (max-width: 620px) {
+  body { padding: 0 5.5vw }
+  .mast { padding-top: 24px }
+  .mast .brand { font-size: clamp(28px,7.6vw,40px) }
+  .violin { width: 30% }
+  nav,.compact nav { gap: 0; justify-content: space-between; font-size: 14px }
+  .mast nav { margin-top: 20px }
+  .github { margin: 0; font-size: 14px }
+  main,.post { margin: 32px auto 52px }
+  .section h1 { font-size: 19px }
+  .entry { display: block; padding: 22px 0 }
+  .entry .meta { flex-direction: row; gap: 14px; padding: 0 0 8px; align-items: center }
+  .meta,time { font-size: 13px }
+  .story { display: block; padding-right: 0 }
+  .story h2 { font-size: 22px; padding-right: 26px }
+  .story p { font-size: 15px }
+  .prose { font-size: 17px; line-height: 1.86 }
+  blockquote { padding: 1em 1em 1em 2.2em }
+  blockquote::before { font-size: 44px; left: 6px }
+}
+@media (max-width: 375px) {
+  .mast .brand { font-size: 7.4vw }
+}
+@media (min-width: 621px) and (max-width: 720px) {
+  .violin { width: 37% }
+}
+.discussion { margin-top: 44px; border-top: 1px solid var(--rule); padding-top: 12px }
+.discussion button { background: transparent; padding: .55em 1.2em; color: var(--wine); border: 1px solid currentColor; border-radius: 4px; font: inherit; cursor: pointer }
+.discussion button:hover { background: var(--wine); color: white }

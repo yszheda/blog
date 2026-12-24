@@ -1,44 +1,32 @@
-<!DOCTYPE html>
-<html lang="zh">
+<!doctype html>
+<html lang="zh-CN">
 <head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <title>Galoisplusplus - MPI Debug Tips</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="../../../theme/css/animate.css">
-    <link rel="stylesheet" href="../../../theme/css/icomoon.css">
-    <link rel="stylesheet" href="../../../theme/css/bootstrap.css">
-    <link rel="stylesheet" href="../../../theme/css/style.css">
-    <link rel="stylesheet" href="../../../theme/css/custom.css">
-  
-
-
-    <meta name="description" content="Tips for debugging MPI program" />
-
-    <meta name="tags" content="tech" />
-    <meta name="tags" content="CS" />
-    <meta name="tags" content="MPI" />
-    <meta name="tags" content="debug" />
-    <meta name="tags" content="valgrind" />
-    <meta name="tags" content="memcheck" />
-    <meta name="tags" content="padb" />
-    <meta name="tags" content="gdb" />
-    <meta name="tags" content="parallel programming" />
-    <meta name="tags" content="并行程序" />
-    <meta name="tags" content="平行程式" />
-    <meta name="tags" content="调试" />
-    <meta name="tags" content="除錯" />
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MPI Debug Tips · GaloisPlusPlus</title>
+<link rel="icon" type="image/svg+xml" href="https://yszheda.github.io/blog/theme/mark.svg">
+<link rel="stylesheet" href="https://yszheda.github.io/blog/theme/folio.css">
+<link rel="stylesheet" href="https://yszheda.github.io/blog/theme/highlight.css">
 </head>
 <body>
-  <article>
-    <header>
-      <h2>
-        <a href="../../../2013/06/08/20130608-mpi-debug-tips.html" rel="bookmark"
-           title="Permalink to MPI Debug Tips">MPI Debug Tips</a></h2>
-      
-    </header>
-    <p>debug一个并行程序（parallel program）向来是件很麻烦的事情（<code>Erlang</code>等functional programming language另当别论），
+<header class="compact">
+<a class="brand" href="https://yszheda.github.io/blog/index.html">
+<img src="https://yszheda.github.io/blog/theme/mark.svg" alt="" width="90" height="104">
+<span>Galois<span>PlusPlus</span></span>
+</a>
+<nav aria-label="主导航">
+<a href="https://yszheda.github.io/blog/index.html" >首页</a>
+<a href="https://yszheda.github.io/blog/category/tech.html" aria-current="page">技术</a>
+<a href="https://yszheda.github.io/blog/category/music.html" >音乐</a>
+<a href="https://yszheda.github.io/blog/category/reading.html" >阅读</a>
+<a href="https://yszheda.github.io/blog/archives.html" >归档</a>
+<a class="github" href="https://github.com/yszheda">GitHub ↗</a>
+</nav>
+</header>
+<main><article class="post">
+<div class="meta"><time>2013.06.08</time><a href="https://yszheda.github.io/blog/category/tech.html">技术</a></div>
+<h1>MPI Debug Tips</h1>
+<div class="prose"><p>debug一个并行程序（parallel program）向来是件很麻烦的事情（<code>Erlang</code>等functional programming language另当别论），
 对于像MPI这种非shared memory的inter-process model来说尤其如此。</p>
 <h2 id="_1">与调试并行程序相关的工具</h2>
 <h3 id="_2">非开源工具</h3>
@@ -70,40 +58,34 @@ Fortran语言我不了解，但C和C++以复杂的内存管理（memory manageme
 用来接受消息的buffer大小小于MPI_Recv所指定的大小等等，
 <del>我想你的那些方法应该对这些不管用吧？</del>。</p>
 <p>这里假设你已经安装并配置好了memcheck，例如如果你用的是openmpi，那么执行以下命令</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>ompi_info<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>memchecker
-</code></pre></div></td></tr></table></div>
-
-<p>会得到类似</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>MCA<span class="w"> </span>memchecker:<span class="w"> </span>valgrind<span class="w"> </span><span class="o">(</span>MCA<span class="w"> </span>v2.0,<span class="w"> </span>API<span class="w"> </span>v2.0,<span class="w"> </span>Component<span class="w"> </span>v1.6.4<span class="o">)</span>
-</code></pre></div></td></tr></table></div>
-
-<p>的结果。
+<p><div class="highlight"><pre><span></span><code>ompi_info<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>memchecker
+</code></pre></div>
+会得到类似</p>
+<p><div class="highlight"><pre><span></span><code>MCA<span class="w"> </span>memchecker:<span class="w"> </span>valgrind<span class="w"> </span><span class="o">(</span>MCA<span class="w"> </span>v2.0,<span class="w"> </span>API<span class="w"> </span>v2.0,<span class="w"> </span>Component<span class="w"> </span>v1.6.4<span class="o">)</span>
+</code></pre></div>
+的结果。
 否则请参照<a href="http://valgrind.org/docs/manual/mc-manual.html#mc-manual.mpiwrap">Valgrind User Manual 4.9. Debugging MPI Parallel Programs with Valgrind</a>进行配置。</p>
 <p>使用memcheck需要在compile时下<code>-g</code>参数。
-运行memcheck用下面的命令：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>mpirun [mpirun-args] valgrind [valgrind-args] &lt;application&gt; [app-args]
-</code></pre></div></td></tr></table></div>
-
+运行memcheck用下面的命令：
+<div class="highlight"><pre><span></span><code>mpirun [mpirun-args] valgrind [valgrind-args] &lt;application&gt; [app-args]
+</code></pre></div></p>
 <!-- more -->
-
 <h4 id="-parallel-application-debugger">- <a href="http://padb.pittman.org.uk/">Parallel Application Debugger</a></h4>
 <p>padb其实是个job monitor，它可以显示MPI message queue的状况。
 推荐padb的一大理由是它可以检查deadlock。</p>
 <h2 id="gdb">使用gdb</h2>
 <p>假设你没有parallel debugger，不用担心，我们还有gdb这种serial debugger大杀器。</p>
 <p>首先说说mpirun/mpiexec/orterun所支持的打开gdb的方式。</p>
-<p>openmpi支持：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>mpirun [mpirun-args] xterm -e gdb &lt;application&gt;
-</code></pre></div></td></tr></table></div>
-
-<p>执行这个命令会打开跟所指定的进程数目一样多的终端——一下子蹦出这么多终端，神烦~——每个终端都跑有gdb。
+<p>openmpi支持：
+<div class="highlight"><pre><span></span><code>mpirun [mpirun-args] xterm -e gdb &lt;application&gt;
+</code></pre></div>
+执行这个命令会打开跟所指定的进程数目一样多的终端——一下子蹦出这么多终端，神烦~——每个终端都跑有gdb。
 我试过这个方式，它不支持application带有参数的[app-args]情况，
 而且进程跑在不同机器上也无法正常跑起来——这一点<a href="http://www.open-mpi.org/faq/?category=debugging">openmpi的FAQ</a>已经有<del>比较复杂的</del>解决方案。</p>
-<p>mpich2支持：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>mpirun -gdb &lt;application&gt;
-</code></pre></div></td></tr></table></div>
-
-<p>但在mpich较新的版本中，该package的进程管理器（process manager）已经从MPD换为Hydra，这个<code>-gdb</code>的选项随之消失。
+<p>mpich2支持：
+<div class="highlight"><pre><span></span><code>mpirun -gdb &lt;application&gt;
+</code></pre></div>
+但在mpich较新的版本中，该package的进程管理器（process manager）已经从MPD换为Hydra，这个<code>-gdb</code>的选项随之消失。
 详情请猛戳这个链接(http://trac.mpich.org/projects/mpich/ticket/1150)。
 像我机器上的mpich版本是3.0.3，所以这个选项也就不能用了。
 如果你想试试可以用包含MPD的旧版mpich。</p>
@@ -114,87 +96,68 @@ Fortran语言我不了解，但C和C++以复杂的内存管理（memory manageme
 所以我们需要让它先缓下来等待我们打开gdb执行操作。</p>
 <p>目前比较靠谱的方法是在MPI程序里加hook，这个方法我是在UCDavis的Professor Matloff的主页上看到的(猛戳这里：http://heather.cs.ucdavis.edu/~matloff/pardebug.html)。
 不过我喜欢的方式跟Prof.Matloff所讲的稍有不同：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span>
-<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">#ifdef MPI_DEBUG</span>
+<div class="highlight"><pre><span></span><code><span class="cp">#ifdef MPI_DEBUG</span>
 <span class="kt">int</span><span class="w"> </span><span class="n">gdb_break</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
 <span class="k">while</span><span class="p">(</span><span class="n">gdb_break</span><span class="p">)</span><span class="w"> </span><span class="p">{};</span>
 <span class="cp">#endif</span>
-</code></pre></div></td></tr></table></div>
-
+</code></pre></div>
 <p>Prof. Matloff的方法没有一个类似<code>MPI_DEBUG</code>的macro。
 我加这个macro只是耍下小聪明，让程序可以通过不同的编译方式生成debug模式和正常模式的可执行文件。
-如果要生成debug模式的可执行文件，只需在编译时加入以下参数：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>-DMPI_DEBUG
-</code></pre></div></td></tr></table></div>
-
-<p>或</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>-DMPI_DEBUG=define
-</code></pre></div></td></tr></table></div>
-
-<p>如果不加以上参数就是生成正常模式的可执行文件了，不会再有debug模式的副作用（例如在这里是陷入无限循环）。
+如果要生成debug模式的可执行文件，只需在编译时加入以下参数：
+<div class="highlight"><pre><span></span><code>-DMPI_DEBUG
+</code></pre></div>
+或
+<div class="highlight"><pre><span></span><code>-DMPI_DEBUG=define
+</code></pre></div>
+如果不加以上参数就是生成正常模式的可执行文件了，不会再有debug模式的副作用（例如在这里是陷入无限循环）。
 不用这个macro的话，要生成正常模式的可执行文件还得回头改源代码，
 这样一者可能代码很长，导致很难找到这个hook的位置；
 二者如果你在「测试-发布-测试-...」的开发周期里，debug模式所加的代码经常要「加入-删掉-加入-...」很是蛋疼。</p>
 <p>（
 什么？你犯二了，在源代码中加了一句</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">#define MPI_DEBUG</span>
-</code></pre></div></td></tr></table></div>
-
-<p>好吧，你也可以不改动这一句，只需在编译时加入</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>-UMPI_DEBUG
-</code></pre></div></td></tr></table></div>
-
-<p>就可以生成正常模式的可执行文件。
+<p><div class="highlight"><pre><span></span><code><span class="cp">#define MPI_DEBUG</span>
+</code></pre></div>
+好吧，你也可以不改动这一句，只需在编译时加入
+<div class="highlight"><pre><span></span><code>-UMPI_DEBUG
+</code></pre></div>
+就可以生成正常模式的可执行文件。
 ）</p>
 <p>这样只需照常运行，MPI程序就会在while循环的地方卡住。
 这时候打开gdb，执行</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>(gdb) shell ps aux | grep &lt;process-name&gt;
-</code></pre></div></td></tr></table></div>
-
-<p>找到所有对应进程的pid，再用</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>(gdb) attach &lt;pid&gt;
-</code></pre></div></td></tr></table></div>
-
-<p>attach到其中某一个进程。</p>
-<p>Prof. Matloff用的是</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>gdb &lt;process-name&gt; &lt;pid&gt;
-</code></pre></div></td></tr></table></div>
-
-<p>这也是可以的。
+<p><div class="highlight"><pre><span></span><code>(gdb) shell ps aux | grep &lt;process-name&gt;
+</code></pre></div>
+找到所有对应进程的pid，再用
+<div class="highlight"><pre><span></span><code>(gdb) attach &lt;pid&gt;
+</code></pre></div>
+attach到其中某一个进程。</p>
+<p>Prof. Matloff用的是
+<div class="highlight"><pre><span></span><code>gdb &lt;process-name&gt; &lt;pid&gt;
+</code></pre></div>
+这也是可以的。
 但我习惯的是开一个gdb，要跳转到别的进程就用<code>detach</code>再<code>attach</code>。</p>
-<p>让MPI程序跳出while循环：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>(gdb) set gdb_break = 0
-</code></pre></div></td></tr></table></div>
-
-<p>现在就可以随行所欲的执行设breakpoint啊、查看register啊、print变量啊等操作了。</p>
+<p>让MPI程序跳出while循环：
+<div class="highlight"><pre><span></span><code>(gdb) set gdb_break = 0
+</code></pre></div>
+现在就可以随行所欲的执行设breakpoint啊、查看register啊、print变量啊等操作了。</p>
 <p>我猜你会这么吐嘈这种方法：每个process都要set一遍来跳出无限循环，神烦啊有木有！
 是的，你没有必要每个process都加，可以只针对有代表性的process加上（例如你用到master-slave的架构那么就挑个master跟slave呗~）。</p>
 <p>神马？「代表」很难选？！
-我们可以把while循环改成：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span>
-<span class="normal">4</span>
-<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">while</span><span class="p">(</span><span class="n">gdb_break</span><span class="p">)</span>
+我们可以把while循环改成：
+<div class="highlight"><pre><span></span><code><span class="k">while</span><span class="p">(</span><span class="n">gdb_break</span><span class="p">)</span>
 <span class="p">{</span>
 <span class="w">    </span><span class="c1">// set the sleep time to pause the processes</span>
 <span class="w">    </span><span class="n">sleep</span><span class="p">(</span><span class="o">&lt;</span><span class="n">time</span><span class="o">&gt;</span><span class="p">);</span>
 <span class="p">}</span>
-</code></pre></div></td></tr></table></div>
-
-<p>这样在<time>时间内打开gdb设好breakpoint即可，过了这段时间process就不会卡在while循环的地方。</p>
+</code></pre></div>
+这样在<time>时间内打开gdb设好breakpoint即可，过了这段时间process就不会卡在while循环的地方。</time></p>
 <p>神马？这个时间很难取？取短了来不及，取长了又猴急？
 好吧你赢了......</p>
 <p>类似的做法也被PKU的Jinlong Wu (King)博士写的<a href="http://dsec.pku.edu.cn/~jinlong/gdb/gdb.html">调试并行程序</a>提及到了。
-他用的是：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal">1</span>
-<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>setenv INITIAL_SLEEP_TIME 10
+他用的是：
+<div class="highlight"><pre><span></span><code>setenv INITIAL_SLEEP_TIME 10
 mpirun [mpirun-args] -x INITIAL_SLEEP_TIME &lt;application&gt; [app-args]
-</code></pre></div></td></tr></table></div>
-
-<p>本人没有试过，不过看起来比改源代码的方法要优秀些XD。</p>
+</code></pre></div>
+本人没有试过，不过看起来比改源代码的方法要优秀些XD。</p>
 <h2 id="_4">其他</h2>
 <p>假设你在打开gdb后会发现<code>no debugging symbols found</code>，
 这是因为你的MPI可执行程序没有用于debug的symbol。
@@ -207,66 +170,8 @@ mpirun [mpirun-args] -x INITIAL_SLEEP_TIME &lt;application&gt; [app-args]
 依靠一些汇编（assmebly）语言的常识还是可以帮助你debug的。</p>
 <p>这里就简单以我碰到的一个悲剧为例吧，
 BTW为了找到bug，我在编译时没有加优化参数。
-以下是运行时吐出的一堆错误信息（555好长好长的）：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span>
-<span class="normal">14</span>
-<span class="normal">15</span>
-<span class="normal">16</span>
-<span class="normal">17</span>
-<span class="normal">18</span>
-<span class="normal">19</span>
-<span class="normal">20</span>
-<span class="normal">21</span>
-<span class="normal">22</span>
-<span class="normal">23</span>
-<span class="normal">24</span>
-<span class="normal">25</span>
-<span class="normal">26</span>
-<span class="normal">27</span>
-<span class="normal">28</span>
-<span class="normal">29</span>
-<span class="normal">30</span>
-<span class="normal">31</span>
-<span class="normal">32</span>
-<span class="normal">33</span>
-<span class="normal">34</span>
-<span class="normal">35</span>
-<span class="normal">36</span>
-<span class="normal">37</span>
-<span class="normal">38</span>
-<span class="normal">39</span>
-<span class="normal">40</span>
-<span class="normal">41</span>
-<span class="normal">42</span>
-<span class="normal">43</span>
-<span class="normal">44</span>
-<span class="normal">45</span>
-<span class="normal">46</span>
-<span class="normal">47</span>
-<span class="normal">48</span>
-<span class="normal">49</span>
-<span class="normal">50</span>
-<span class="normal">51</span>
-<span class="normal">52</span>
-<span class="normal">53</span>
-<span class="normal">54</span>
-<span class="normal">55</span>
-<span class="normal">56</span>
-<span class="normal">57</span>
-<span class="normal">58</span>
-<span class="normal">59</span></pre></div></td><td class="code"><div><pre><span></span><code>$<span class="w"> </span>mpirun<span class="w"> </span>-np<span class="w"> </span><span class="m">2</span><span class="w"> </span>./mandelbrot_mpi_static<span class="w"> </span><span class="m">10</span><span class="w"> </span>-2<span class="w"> </span><span class="m">2</span><span class="w"> </span>-2<span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="m">100</span><span class="w"> </span><span class="m">100</span><span class="w"> </span>disable
+以下是运行时吐出的一堆错误信息（555好长好长的）：
+<div class="highlight"><pre><span></span><code>$<span class="w"> </span>mpirun<span class="w"> </span>-np<span class="w"> </span><span class="m">2</span><span class="w"> </span>./mandelbrot_mpi_static<span class="w"> </span><span class="m">10</span><span class="w"> </span>-2<span class="w"> </span><span class="m">2</span><span class="w"> </span>-2<span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="m">100</span><span class="w"> </span><span class="m">100</span><span class="w"> </span>disable
 <span class="o">[</span>PP01:13214<span class="o">]</span><span class="w"> </span>***<span class="w"> </span>Process<span class="w"> </span>received<span class="w"> </span>signal<span class="w"> </span>***
 <span class="o">[</span>PP01:13215<span class="o">]</span><span class="w"> </span>***<span class="w"> </span>Process<span class="w"> </span>received<span class="w"> </span>signal<span class="w"> </span>***
 <span class="o">[</span>PP01:13215<span class="o">]</span><span class="w"> </span>Signal:<span class="w"> </span>Segmentation<span class="w"> </span>fault<span class="w"> </span><span class="o">(</span><span class="m">11</span><span class="o">)</span>
@@ -325,31 +230,23 @@ BTW为了找到bug，我在编译时没有加优化参数。
 mpirun<span class="w"> </span>noticed<span class="w"> </span>that<span class="w"> </span>process<span class="w"> </span>rank<span class="w"> </span><span class="m">1</span><span class="w"> </span>with<span class="w"> </span>PID<span class="w"> </span><span class="m">13215</span><span class="w"> </span>
 on<span class="w"> </span>node<span class="w"> </span>PP01<span class="w"> </span>exited<span class="w"> </span>on<span class="w"> </span>signal<span class="w"> </span><span class="m">11</span><span class="w"> </span><span class="o">(</span>Segmentation<span class="w"> </span>fault<span class="o">)</span>.
 --------------------------------------------------------------------------
-</code></pre></div></td></tr></table></div>
-
-<p>注意到这一行：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal">1</span>
-<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>[PP01:13215] [10] /opt/OPENMPI-1.4.4/lib/libmpi.so.0
+</code></pre></div></p>
+<p>注意到这一行：
+<div class="highlight"><pre><span></span><code>[PP01:13215] [10] /opt/OPENMPI-1.4.4/lib/libmpi.so.0
 (MPI_Gatherv+0x116) [0x7f41a5580906]
-</code></pre></div></td></tr></table></div>
-
-<p>通过（这跟在gdb中用disas指令是一样的）</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>objdump -D /opt/OPENMPI-1.4.4/lib/libmpi.so.0
-</code></pre></div></td></tr></table></div>
-
-<p>找到MPI_Gatherv的入口：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="mf">00000000000527</span><span class="n">f0</span><span class="w"> </span><span class="o">&lt;</span><span class="n">PMPI_Gatherv</span><span class="o">&gt;</span><span class="p">:</span>
-</code></pre></div></td></tr></table></div>
-
-<p>找到(MPI_Gatherv+0x116)的位置（地址52906）：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code>   52906:       83 f8 00                cmp    $0x0,%eax
+</code></pre></div>
+通过（这跟在gdb中用disas指令是一样的）
+<div class="highlight"><pre><span></span><code>objdump -D /opt/OPENMPI-1.4.4/lib/libmpi.so.0
+</code></pre></div>
+找到MPI_Gatherv的入口：
+<div class="highlight"><pre><span></span><code><span class="mf">00000000000527</span><span class="n">f0</span><span class="w"> </span><span class="o">&lt;</span><span class="n">PMPI_Gatherv</span><span class="o">&gt;</span><span class="p">:</span>
+</code></pre></div>
+找到(MPI_Gatherv+0x116)的位置（地址52906）：
+<div class="highlight"><pre><span></span><code>   52906:       83 f8 00                cmp    $0x0,%eax
    52909:       74 26                   je     52931 &lt;PMPI_Gatherv+0x141&gt;
    5290b:       0f 8c 37 02 00 00       jl     52b48 &lt;PMPI_Gatherv+0x358&gt;
-</code></pre></div></td></tr></table></div>
-
-<p>地址为52931的<PMPI\_Gatherv+0x141>之后的code主要是return，%eax应该是判断是否要return的counter。
+</code></pre></div>
+地址为52931的<pmpi\_gatherv+0x141>之后的code主要是return，%eax应该是判断是否要return的counter。
 现在寄存器%eax就成了最大的嫌疑，有理由<del> 相信 </del>猜某个对该寄存器的不正确操作导致了segmentation fault。
 <del>好吧，其实debug很多时候还得靠猜，
 记得有这么个段子：
@@ -357,11 +254,10 @@ on<span class="w"> </span>node<span class="w"> </span>PP01<span class="w"> </spa
 「淡定。」
 「师爷，调试程序最重要的是什么？」
 「运气。」
-</del></p>
-<p>接下来找到了%eax被赋值的地方：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>   52ac2:       41 8b 00                mov    (%r8),%eax
-</code></pre></div></td></tr></table></div>
-
+</del></pmpi\_gatherv+0x141></p>
+<p>接下来找到了%eax被赋值的地方：
+<div class="highlight"><pre><span></span><code>   52ac2:       41 8b 00                mov    (%r8),%eax
+</code></pre></div></p>
 <p>这里需要了解函数参数传递（function parameter passing）的调用约定（calling convention）机制：</p>
 <ul>
 <li>
@@ -369,41 +265,34 @@ on<span class="w"> </span>node<span class="w"> </span>PP01<span class="w"> </spa
 </li>
 <li>
 <p>对x86（32bit）来说：参数放在堆栈（stack）中。
-此外GNU C支持：</p>
+此外GNU C支持：
+<div class="highlight"><pre><span></span><code><span class="n">__attribute__</span><span class="p">((</span><span class="n">regparm</span><span class="p">(</span><span class="o">&lt;</span><span class="n">number</span><span class="o">&gt;</span><span class="p">)))</span>
+</code></pre></div>
+其中<number>是一个0到3的整数，表示指定<number>个参数通过寄存器传递，由于寄存器传参要比堆栈传参快，因而这也被称为#fastcall#。
+如果指定
+<div class="highlight"><pre><span></span><code><span class="n">__attribute__</span><span class="p">((</span><span class="n">regparm</span><span class="p">(</span><span class="mi">3</span><span class="p">)))</span>
+</code></pre></div>
+则开头的三个参数会被依次放在<code>eax</code>、<code>edx</code>和<code>ecx</code>中。
+（关于<code>__attribute__</code>的详细介绍请猛戳<a href="http://gcc.gnu.org/onlinedocs/gcc/Function-Attributes.html">GCC的官方文档</a>）。</number></number></p>
 </li>
-</ul>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">__attribute__</span><span class="p">((</span><span class="n">regparm</span><span class="p">(</span><span class="o">&lt;</span><span class="n">number</span><span class="o">&gt;</span><span class="p">)))</span>
-</code></pre></div></td></tr></table></div>
-
-<p>其中<number>是一个0到3的整数，表示指定<number>个参数通过寄存器传递，由于寄存器传参要比堆栈传参快，因而这也被称为#fastcall#。
-如果指定</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">__attribute__</span><span class="p">((</span><span class="n">regparm</span><span class="p">(</span><span class="mi">3</span><span class="p">)))</span>
-</code></pre></div></td></tr></table></div>
-
-<p>则开头的三个参数会被依次放在<code>eax</code>、<code>edx</code>和<code>ecx</code>中。
-（关于<code>__attribute__</code>的详细介绍请猛戳<a href="http://gcc.gnu.org/onlinedocs/gcc/Function-Attributes.html">GCC的官方文档</a>）。</p>
-<ul>
-<li>如果是C++的member function，别忘了隐含的第一个参数其实是object的<code>this</code>指针（pointer）。</li>
+<li>
+<p>如果是C++的member function，别忘了隐含的第一个参数其实是object的<code>this</code>指针（pointer）。</p>
+</li>
 </ul>
 <p>回到我们的例子，
 %r8正对应MPI_Gatherv的第五個参数。
-现在终于可以从底层的汇编语言解脱出来了，让我们一睹MPI_Gatherv原型的尊容：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="n">MPI_Gatherv</span><span class="p">(</span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">sendbuf</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">sendcnt</span><span class="p">,</span><span class="w"> </span><span class="n">MPI_Datatype</span><span class="w"> </span><span class="n">sendtype</span><span class="p">,</span><span class="w"> </span>
+现在终于可以从底层的汇编语言解脱出来了，让我们一睹MPI_Gatherv原型的尊容：
+<div class="highlight"><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="n">MPI_Gatherv</span><span class="p">(</span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">sendbuf</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">sendcnt</span><span class="p">,</span><span class="w"> </span><span class="n">MPI_Datatype</span><span class="w"> </span><span class="n">sendtype</span><span class="p">,</span><span class="w"> </span>
 <span class="w">                </span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">recvbuf</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="o">*</span><span class="n">recvcnts</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="o">*</span><span class="n">displs</span><span class="p">,</span><span class="w"> </span>
 <span class="w">                </span><span class="n">MPI_Datatype</span><span class="w"> </span><span class="n">recvtype</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">root</span><span class="p">,</span><span class="w"> </span><span class="n">MPI_Comm</span><span class="w"> </span><span class="n">comm</span><span class="p">)</span>
-</code></pre></div></td></tr></table></div>
-
-<p>第五个参数是<code>recvcnts</code>，于是就可以针对这个「罪魁祸首」去看源程序到底出了什么问题了。
+</code></pre></div>
+第五个参数是<code>recvcnts</code>，于是就可以针对这个「罪魁祸首」去看源程序到底出了什么问题了。
 这里我就不贴出代码了，
-bug的来源就是我当时犯二了，以为这个<code>recvcnts</code>是byte number，而实际上官方文档写得明白（这里的<code>recvcounts</code>就是<code>recvcnts</code>）：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal">1</span>
-<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>recvcounts
+bug的来源就是我当时犯二了，以为这个<code>recvcnts</code>是byte number，而实际上官方文档写得明白（这里的<code>recvcounts</code>就是<code>recvcnts</code>）：
+<div class="highlight"><pre><span></span><code>recvcounts
 integer array (of length group size) containing the number of elements that are received from each process (significant only at root)
-</code></pre></div></td></tr></table></div>
-
-<p>其实是<code>the number of elements</code>啊有木有！不仔细看文档的真心伤不起！
+</code></pre></div>
+其实是<code>the number of elements</code>啊有木有！不仔细看文档的真心伤不起！
 也因为这个错误，使我的<code>recvcnts</code>比<code>recvbuf</code>的size要大，因而发生了access在<code>recvbuf</code>范围以外的内存的情况（也就是我们从错误信息所看到的<code>Address not mapped</code>）。</p>
 <p>最后再提一点，我源代码中的<code>recvbuf</code>其实是malloc出来的内存，也就是在heap中，这种情况其实用<code>valgrind</code>应该就可以检测出来（如果<code>recvbuf</code>在stack中我可不能保证这一点）。所以，骚念们，编译完MPI程式先跑跑<code>valgrind</code>看能不能通关吧，更重要的是，写代码要仔细看API文档减少bug。</p>
 <h2 id="_5">参考资料</h2>
@@ -413,34 +302,39 @@ integer array (of length group size) containing the number of elements that are 
 <p>[4]<a href="http://stackoverflow.com/questions/329259/how-do-i-debug-an-mpi-program">stackoverflow: How do I debug an MPI program?</a></p>
 <p>[5]<a href="http://heather.cs.ucdavis.edu/~matloff/pardebug.html">Hints for Debugging Parallel Programs</a></p>
 <p>[6]<a href="http://www.ncsa.illinois.edu/UserInfo/Resources/Hardware/CommonDoc/mpich2_gdb.html">Compiling and Running with MPICH2 and the gdb Debugger</a></p>
-<p>[7]<a href="http://dsec.pku.edu.cn/~jinlong/gdb/gdb.html">调试并行程序</a></p>
-    <footer>
-      <p>Published: <time datetime="2013-06-08T00:12:00+08:00">
-        Sat 08 June 2013
-      </time></p>
-        <address>
-          By             <a href="../../../author/galoisplusplus.html">Galoisplusplus</a>
-        </address>
-        <p>
-          Category: <a href="../../../category/tech.html">tech</a>
-        </p>
-        <p>
-          Tags:
-            <a href="../../../tag/tech.html">tech</a>
-            <a href="../../../tag/cs.html">CS</a>
-            <a href="../../../tag/mpi.html">MPI</a>
-            <a href="../../../tag/debug.html">debug</a>
-            <a href="../../../tag/valgrind.html">valgrind</a>
-            <a href="../../../tag/memcheck.html">memcheck</a>
-            <a href="../../../tag/padb.html">padb</a>
-            <a href="../../../tag/gdb.html">gdb</a>
-            <a href="../../../tag/parallel-programming.html">parallel programming</a>
-            <a href="../../../tag/bing-xing-cheng-xu.html">并行程序</a>
-            <a href="../../../tag/ping-xing-cheng-shi.html">平行程式</a>
-            <a href="../../../tag/diao-shi.html">调试</a>
-            <a href="../../../tag/chu-cuo.html">除錯</a>
-        </p>
-    </footer>
-  </article>
-</body>
-</html>
+<p>[7]<a href="http://dsec.pku.edu.cn/~jinlong/gdb/gdb.html">调试并行程序</a></p></div>
+<a class="tag" href="https://yszheda.github.io/blog/tag/tech.html"># tech</a><a class="tag" href="https://yszheda.github.io/blog/tag/cs.html"># CS</a><a class="tag" href="https://yszheda.github.io/blog/tag/mpi.html"># MPI</a><a class="tag" href="https://yszheda.github.io/blog/tag/debug.html"># debug</a><a class="tag" href="https://yszheda.github.io/blog/tag/valgrind.html"># valgrind</a><a class="tag" href="https://yszheda.github.io/blog/tag/memcheck.html"># memcheck</a><a class="tag" href="https://yszheda.github.io/blog/tag/padb.html"># padb</a><a class="tag" href="https://yszheda.github.io/blog/tag/gdb.html"># gdb</a><a class="tag" href="https://yszheda.github.io/blog/tag/parallel-programming.html"># parallel programming</a><a class="tag" href="https://yszheda.github.io/blog/tag/bing-xing-cheng-xu.html"># 并行程序</a><a class="tag" href="https://yszheda.github.io/blog/tag/ping-xing-cheng-shi.html"># 平行程式</a><a class="tag" href="https://yszheda.github.io/blog/tag/diao-shi.html"># 调试</a><a class="tag" href="https://yszheda.github.io/blog/tag/chu-cuo.html"># 除錯</a><section class="discussion" aria-label="文章评论">
+<h2>评论</h2>
+<button type="button" aria-controls="disqus_thread">加载 Disqus 评论</button>
+<div id="disqus_thread" data-forum="galoisplusplus-blog"
+     data-url="https://yszheda.github.io/blog/2013/06/08/20130608-mpi-debug-tips.html"
+     data-id="http://galoisplusplus.gitcafe.com/blog/2013/06/08/mpi-debug-tips/">
+<noscript>请启用 JavaScript 后加载评论。</noscript>
+</div>
+<script>
+const thread = document.getElementById('disqus_thread');
+const trigger = thread.previousElementSibling;
+window.disqus_config = function () {
+  this.page.url = thread.dataset.url;
+  this.page.identifier = thread.dataset.id;
+  this.page.title = document.querySelector('.post > h1').textContent;
+};
+trigger.addEventListener('click', () => {
+  trigger.disabled = true;
+  trigger.textContent = '正在加载…';
+  const script = document.createElement('script');
+  script.src = 'https://' + thread.dataset.forum + '.disqus.com/embed.js';
+  script.onload = () => { trigger.hidden = true; };
+  script.onerror = () => {
+    trigger.disabled = false;
+    trigger.textContent = '加载失败，点击重试';
+    script.remove();
+  };
+  document.head.appendChild(script);
+});
+</script>
+</section>
+</article>
+</main>
+<footer><span>© GaloisPlusPlus</span><a href="#top">回到顶部 ↑</a></footer>
+</body></html>

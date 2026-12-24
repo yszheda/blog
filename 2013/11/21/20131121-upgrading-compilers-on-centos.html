@@ -1,41 +1,32 @@
-<!DOCTYPE html>
-<html lang="zh">
+<!doctype html>
+<html lang="zh-CN">
 <head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <title>Galoisplusplus - Upgrading Compilers on CentOS</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="../../../theme/css/animate.css">
-    <link rel="stylesheet" href="../../../theme/css/icomoon.css">
-    <link rel="stylesheet" href="../../../theme/css/bootstrap.css">
-    <link rel="stylesheet" href="../../../theme/css/style.css">
-    <link rel="stylesheet" href="../../../theme/css/custom.css">
-  
-
-
-    <meta name="description" content="upgrading compilers on CentOS-6" />
-
-    <meta name="tags" content="tech" />
-    <meta name="tags" content="CS" />
-    <meta name="tags" content="CentOS" />
-    <meta name="tags" content="clang" />
-    <meta name="tags" content="llvm" />
-    <meta name="tags" content="gcc" />
-    <meta name="tags" content="gdb" />
-    <meta name="tags" content="编译器" />
-    <meta name="tags" content="tmux" />
-    <meta name="tags" content="cuda" />
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Upgrading Compilers on CentOS · GaloisPlusPlus</title>
+<link rel="icon" type="image/svg+xml" href="https://yszheda.github.io/blog/theme/mark.svg">
+<link rel="stylesheet" href="https://yszheda.github.io/blog/theme/folio.css">
+<link rel="stylesheet" href="https://yszheda.github.io/blog/theme/highlight.css">
 </head>
 <body>
-  <article>
-    <header>
-      <h2>
-        <a href="../../../2013/11/21/20131121-upgrading-compilers-on-centos.html" rel="bookmark"
-           title="Permalink to Upgrading Compilers on CentOS">Upgrading Compilers on CentOS</a></h2>
-      
-    </header>
-    <p>这篇日志应该叫「六美分历险记」的，「六美分」顾名思义嘛，自然是指CentOS-6。</p>
+<header class="compact">
+<a class="brand" href="https://yszheda.github.io/blog/index.html">
+<img src="https://yszheda.github.io/blog/theme/mark.svg" alt="" width="90" height="104">
+<span>Galois<span>PlusPlus</span></span>
+</a>
+<nav aria-label="主导航">
+<a href="https://yszheda.github.io/blog/index.html" >首页</a>
+<a href="https://yszheda.github.io/blog/category/tech.html" aria-current="page">技术</a>
+<a href="https://yszheda.github.io/blog/category/music.html" >音乐</a>
+<a href="https://yszheda.github.io/blog/category/reading.html" >阅读</a>
+<a href="https://yszheda.github.io/blog/archives.html" >归档</a>
+<a class="github" href="https://github.com/yszheda">GitHub ↗</a>
+</nav>
+</header>
+<main><article class="post">
+<div class="meta"><time>2013.11.21</time><a href="https://yszheda.github.io/blog/category/tech.html">技术</a></div>
+<h1>Upgrading Compilers on CentOS</h1>
+<div class="prose"><p>这篇日志应该叫「六美分历险记」的，「六美分」顾名思义嘛，自然是指CentOS-6。</p>
 <p>下面扯扯为何对本屌来说是「历险」和为虾米要「历险」：
 偶对red hat系的向来无爱。当偶还是linux小白时，就曾在虚拟机里折腾过高大上的fedora，没用过多久就遇到了kernel panic啊有木有！差点把小白吓退散了有木有！
 后来很长一段时间都是随大众用Ubuntu，接触了Debian系的_dpkg_就果断和_rpm_阵营分道扬镳啊，直到又重新折腾起「中立邪恶」的Arch，现在玩的是非主流的吃豆人(pacman)——<del>还是能把系统滚死的吃豆人哦，刺激吧XD</del>。
@@ -44,43 +35,19 @@
 但是......本屌一看gcc还是4.4.7就不爽啊，package要老至少也要对c++11支持好点吧......
 于是一不做二不休，发挥在Arch下折腾的本事，手动更新gcc，顺带把clang也装上。</p>
 <!-- more -->
-
 <h2 id="tmux">tmux</h2>
 <p>在折腾gcc和clang之前，偶先把好用的_tmux_装上。
 结果<code>yum install tmux</code>后六美分就抱怨装不上了，
 于是偶直接源代码安装省事。
 执行tmux又跑不起来，说是找不到<code>libevent</code>的动态链接库。
 「这坑爹的」偶暗暗咒骂了句，继续源代码安装libevent-2.0.21-stable。
-我执行</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>echo $LD_LIBRARY_PATH
-</code></pre></div></td></tr></table></div>
-
-<p>查看了下这个系统路径，在执行libevent的<code>configure</code>时加上<code>--prefix=/lib</code>参数把它安装到<code>$LD_LIBRARY_PATH</code>中的<code>/lib</code>。<code>tmux</code>就搞定了。</p>
+我执行
+<div class="highlight"><pre><span></span><code>echo $LD_LIBRARY_PATH
+</code></pre></div>
+查看了下这个系统路径，在执行libevent的<code>configure</code>时加上<code>--prefix=/lib</code>参数把它安装到<code>$LD_LIBRARY_PATH</code>中的<code>/lib</code>。<code>tmux</code>就搞定了。</p>
 <h2 id="llvm">llvm</h2>
-<p>接下来先说说装llvm和clang。照着<a href="http://llvm.org/docs/GettingStarted.html">官方文档</a>做还是挺顺的，没有出现什么问题。</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span>
-<span class="normal">14</span>
-<span class="normal">15</span>
-<span class="normal">16</span>
-<span class="normal">17</span>
-<span class="normal">18</span>
-<span class="normal">19</span>
-<span class="normal">20</span>
-<span class="normal">21</span>
-<span class="normal">22</span>
-<span class="normal">23</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1"># 我把llvm源代码放到~/llvm下</span>
+<p>接下来先说说装llvm和clang。照着<a href="http://llvm.org/docs/GettingStarted.html">官方文档</a>做还是挺顺的，没有出现什么问题。
+<div class="highlight"><pre><span></span><code><span class="c1"># 我把llvm源代码放到~/llvm下</span>
 <span class="o">$</span><span class="w"> </span><span class="n">cd</span>
 <span class="o">$</span><span class="w"> </span><span class="n">mkdir</span><span class="w"> </span><span class="n">llvm</span>
 <span class="o">$</span><span class="w"> </span><span class="n">cd</span><span class="w"> </span><span class="n">llvm</span>
@@ -103,80 +70,76 @@
 <span class="c1"># CPU有16-core就是爽啊！</span>
 <span class="o">$</span><span class="w"> </span><span class="n">make</span><span class="w"> </span><span class="o">-</span><span class="n">j16</span>
 <span class="o">$</span><span class="w"> </span><span class="n">make</span><span class="w"> </span><span class="n">install</span>
-</code></pre></div></td></tr></table></div>
-
+</code></pre></div></p>
 <h2 id="gcc">gcc</h2>
 <p>gcc的安装就没有那么顺了。我装的是4.8.1，一开始执行<code>./configure</code>就碰到没有GMP、MPFR和MPC这三个库的抱怨。
 好在<a href="http://gcc.gnu.org/install/prerequisites.html">官网的Installing GCC: Prequisites</a>提供了这些库的下载地址，我就去下载源代码编译安装了（用<code>tmux</code>同时开几个窗口跑真心爽啊XD）。
 好吧，这在<a href="http://gcc.gnu.org/wiki/InstallingGCC">官方文档</a>中是不推荐的，但偶总觉得比装六美分的rpm要靠谱呢。
 其实在<code>./configure</code>时指定好<code>--prefix=/lib</code>参数，动态链接库就可以被系统找到了（只要在<code>$LD_LIBRARY_PATH</code>的都可以）。
-倒不用像官方文档中吐嘈的需要在执行gcc的<code>configure</code>时设置</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>--with-gmp=/some/silly/path/gmp --with-mpfr=/some/silly/path/mpfr --with-mpc=/some/silly/path/mpc
-</code></pre></div></td></tr></table></div>
-
-<p>并修改<code>LD_LIBRARY_PATH</code>。</p>
-<p>接下来就是执行<code>make</code>了，我遇到了一个错误：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">error</span><span class="o">:</span><span class="w"> </span><span class="n">gnu</span><span class="o">/</span><span class="n">stubs</span><span class="o">-</span><span class="mi">32</span><span class="o">.</span><span class="na">h</span><span class="o">:</span><span class="n">No</span><span class="w"> </span><span class="n">such</span><span class="w"> </span><span class="n">file</span><span class="w"> </span><span class="n">or</span><span class="w"> </span><span class="n">directory</span>
-</code></pre></div></td></tr></table></div>
-
-<p>求助万能的StackOverflow，果然找到了<a href="http://stackoverflow.com/questions/7412548/gnu-stubs-32-h-no-such-file-or-directory">答案</a>。把<code>glibc-devel</code>和<code>libstdc++-devel</code>这两个软件包装上就行，这次我用的是<code>yum install</code>。</p>
-<p>PS. 我后来查history发现还执行了</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>sudo yum install glibc-static
-</code></pre></div></td></tr></table></div>
-
-<p>不太清楚不装这软件包会不会给gcc的安装带来困扰——折腾党们可以自行尝试XD</p>
+倒不用像官方文档中吐嘈的需要在执行gcc的<code>configure</code>时设置
+<div class="highlight"><pre><span></span><code>--with-gmp=/some/silly/path/gmp --with-mpfr=/some/silly/path/mpfr --with-mpc=/some/silly/path/mpc
+</code></pre></div>
+并修改<code>LD_LIBRARY_PATH</code>。</p>
+<p>接下来就是执行<code>make</code>了，我遇到了一个错误：
+<div class="highlight"><pre><span></span><code><span class="n">error</span><span class="o">:</span><span class="w"> </span><span class="n">gnu</span><span class="o">/</span><span class="n">stubs</span><span class="o">-</span><span class="mi">32</span><span class="o">.</span><span class="na">h</span><span class="o">:</span><span class="n">No</span><span class="w"> </span><span class="n">such</span><span class="w"> </span><span class="n">file</span><span class="w"> </span><span class="n">or</span><span class="w"> </span><span class="n">directory</span>
+</code></pre></div>
+求助万能的StackOverflow，果然找到了<a href="http://stackoverflow.com/questions/7412548/gnu-stubs-32-h-no-such-file-or-directory">答案</a>。把<code>glibc-devel</code>和<code>libstdc++-devel</code>这两个软件包装上就行，这次我用的是<code>yum install</code>。</p>
+<p>PS. 我后来查history发现还执行了
+<div class="highlight"><pre><span></span><code>sudo yum install glibc-static
+</code></pre></div>
+不太清楚不装这软件包会不会给gcc的安装带来困扰——折腾党们可以自行尝试XD</p>
 <h2 id="_1">后续</h2>
-<p>用cuda-gdb调试我的程序时host端的函数出现「symbol not found」的问题（我编译时已经加了<code>-g</code>与<code>-G</code>参数），运行了以下命令：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>debuginfo-install glibc libgcc libstdc++ zlib
-</code></pre></div></td></tr></table></div>
-
-<p>六美分又出现了很多类似的抱怨：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nx">Could</span><span class="w"> </span><span class="k">not</span><span class="w"> </span><span class="nx">find</span><span class="w"> </span><span class="nx">debuginfo</span><span class="w"> </span><span class="nx">pkg</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="nx">dependency</span><span class="w"> </span><span class="kn">package</span><span class="w"> </span>
-</code></pre></div></td></tr></table></div>
-
-<p>把<code>/etc/yum.repos.d/CentOS-Debuginfo.repo</code>中的<code>enabled=0</code>改为<code>enabled=1</code>，再执行一遍<code>debuginfo-install</code>就可以了。</p>
+<p>用cuda-gdb调试我的程序时host端的函数出现「symbol not found」的问题（我编译时已经加了<code>-g</code>与<code>-G</code>参数），运行了以下命令：
+<div class="highlight"><pre><span></span><code>debuginfo-install glibc libgcc libstdc++ zlib
+</code></pre></div>
+六美分又出现了很多类似的抱怨：
+<div class="highlight"><pre><span></span><code><span class="nx">Could</span><span class="w"> </span><span class="k">not</span><span class="w"> </span><span class="nx">find</span><span class="w"> </span><span class="nx">debuginfo</span><span class="w"> </span><span class="nx">pkg</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="nx">dependency</span><span class="w"> </span><span class="kn">package</span><span class="w"> </span>
+</code></pre></div>
+把<code>/etc/yum.repos.d/CentOS-Debuginfo.repo</code>中的<code>enabled=0</code>改为<code>enabled=1</code>，再执行一遍<code>debuginfo-install</code>就可以了。</p>
 <p>可是原本的问题依旧存在，于是怀疑是gdb和4.8.1的gcc合不来。
 查了下六美分上的gdb版本，是7.2-50.el6，而最新的已经有7.6.1了。
 果断继续源代码更新gdb！</p>
-<p>奇怪的是，gdb更新完了，<code>cuda-gdb -v</code>还是显示的7.2：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span>
-<span class="normal">4</span>
-<span class="normal">5</span>
-<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code>NVIDIA (R) CUDA Debugger
+<p>奇怪的是，gdb更新完了，<code>cuda-gdb -v</code>还是显示的7.2：
+<div class="highlight"><pre><span></span><code>NVIDIA (R) CUDA Debugger
 5.5 release
 Portions Copyright (C) 2007-2013 NVIDIA Corporation
 GNU gdb (GDB) 7.2
 Copyright (C) 2010 Free Software Foundation, Inc.
 （以下省略文字若干）
-</code></pre></div></td></tr></table></div>
-
-<p>我怀疑是<code>cuda-gdb</code>没绑定到最新版的host端gdb，请教了下实验室的SA大大，她直接帮我重装了CUDA5.5的Toolkit，结果还是不行。查了一下Toolkit的官方文档，5.5还不支持gcc4.8.1，杯具，之前的折腾变成挖坑了......好在我把新版的都装到/usr/local/下，/usr/bin/里面的还是六美分原本的老掉牙版本，没有被覆盖......</p>
-    <footer>
-      <p>Published: <time datetime="2013-11-21T00:45:00+08:00">
-        Thu 21 November 2013
-      </time></p>
-        <address>
-          By             <a href="../../../author/galoisplusplus.html">Galoisplusplus</a>
-        </address>
-        <p>
-          Category: <a href="../../../category/tech.html">tech</a>
-        </p>
-        <p>
-          Tags:
-            <a href="../../../tag/tech.html">tech</a>
-            <a href="../../../tag/cs.html">CS</a>
-            <a href="../../../tag/centos.html">CentOS</a>
-            <a href="../../../tag/clang.html">clang</a>
-            <a href="../../../tag/llvm.html">llvm</a>
-            <a href="../../../tag/gcc.html">gcc</a>
-            <a href="../../../tag/gdb.html">gdb</a>
-            <a href="../../../tag/bian-yi-qi.html">编译器</a>
-            <a href="../../../tag/tmux.html">tmux</a>
-            <a href="../../../tag/cuda.html">cuda</a>
-        </p>
-    </footer>
-  </article>
-</body>
-</html>
+</code></pre></div>
+我怀疑是<code>cuda-gdb</code>没绑定到最新版的host端gdb，请教了下实验室的SA大大，她直接帮我重装了CUDA5.5的Toolkit，结果还是不行。查了一下Toolkit的官方文档，5.5还不支持gcc4.8.1，杯具，之前的折腾变成挖坑了......好在我把新版的都装到/usr/local/下，/usr/bin/里面的还是六美分原本的老掉牙版本，没有被覆盖......</p></div>
+<a class="tag" href="https://yszheda.github.io/blog/tag/tech.html"># tech</a><a class="tag" href="https://yszheda.github.io/blog/tag/cs.html"># CS</a><a class="tag" href="https://yszheda.github.io/blog/tag/centos.html"># CentOS</a><a class="tag" href="https://yszheda.github.io/blog/tag/clang.html"># clang</a><a class="tag" href="https://yszheda.github.io/blog/tag/llvm.html"># llvm</a><a class="tag" href="https://yszheda.github.io/blog/tag/gcc.html"># gcc</a><a class="tag" href="https://yszheda.github.io/blog/tag/gdb.html"># gdb</a><a class="tag" href="https://yszheda.github.io/blog/tag/bian-yi-qi.html"># 编译器</a><a class="tag" href="https://yszheda.github.io/blog/tag/tmux.html"># tmux</a><a class="tag" href="https://yszheda.github.io/blog/tag/cuda.html"># cuda</a><section class="discussion" aria-label="文章评论">
+<h2>评论</h2>
+<button type="button" aria-controls="disqus_thread">加载 Disqus 评论</button>
+<div id="disqus_thread" data-forum="galoisplusplus-blog"
+     data-url="https://yszheda.github.io/blog/2013/11/21/20131121-upgrading-compilers-on-centos.html"
+     data-id="20131121-upgrading-compilers-on-centos">
+<noscript>请启用 JavaScript 后加载评论。</noscript>
+</div>
+<script>
+const thread = document.getElementById('disqus_thread');
+const trigger = thread.previousElementSibling;
+window.disqus_config = function () {
+  this.page.url = thread.dataset.url;
+  this.page.identifier = thread.dataset.id;
+  this.page.title = document.querySelector('.post > h1').textContent;
+};
+trigger.addEventListener('click', () => {
+  trigger.disabled = true;
+  trigger.textContent = '正在加载…';
+  const script = document.createElement('script');
+  script.src = 'https://' + thread.dataset.forum + '.disqus.com/embed.js';
+  script.onload = () => { trigger.hidden = true; };
+  script.onerror = () => {
+    trigger.disabled = false;
+    trigger.textContent = '加载失败，点击重试';
+    script.remove();
+  };
+  document.head.appendChild(script);
+});
+</script>
+</section>
+</article>
+</main>
+<footer><span>© GaloisPlusPlus</span><a href="#top">回到顶部 ↑</a></footer>
+</body></html>

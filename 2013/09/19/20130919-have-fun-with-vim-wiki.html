@@ -1,185 +1,109 @@
-<!DOCTYPE html>
-<html lang="zh">
+<!doctype html>
+<html lang="zh-CN">
 <head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <title>Galoisplusplus - have fun with vim wiki</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="../../../theme/css/animate.css">
-    <link rel="stylesheet" href="../../../theme/css/icomoon.css">
-    <link rel="stylesheet" href="../../../theme/css/bootstrap.css">
-    <link rel="stylesheet" href="../../../theme/css/style.css">
-    <link rel="stylesheet" href="../../../theme/css/custom.css">
-  
-
-
-    <meta name="description" content="my experience of using vimwiki" />
-
-    <meta name="tags" content="tech" />
-    <meta name="tags" content="CS" />
-    <meta name="tags" content="vimwiki" />
-    <meta name="tags" content="github pages" />
-    <meta name="tags" content="systemd" />
-    <meta name="tags" content="cron" />
-    <meta name="tags" content="crontab" />
-    <meta name="tags" content="github" />
-    <meta name="tags" content="wiki" />
-    <meta name="tags" content="个人wiki" />
-    <meta name="tags" content="pathogen" />
-    <meta name="tags" content="cronjob" />
-    <meta name="tags" content="Archlinux" />
-    <meta name="tags" content="linux" />
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>have fun with vim wiki · GaloisPlusPlus</title>
+<link rel="icon" type="image/svg+xml" href="https://yszheda.github.io/blog/theme/mark.svg">
+<link rel="stylesheet" href="https://yszheda.github.io/blog/theme/folio.css">
+<link rel="stylesheet" href="https://yszheda.github.io/blog/theme/highlight.css">
 </head>
 <body>
-  <article>
-    <header>
-      <h2>
-        <a href="../../../2013/09/19/20130919-have-fun-with-vim-wiki.html" rel="bookmark"
-           title="Permalink to have fun with vim wiki">have fun with vim wiki</a></h2>
-      
-    </header>
-    <p>写blog确实是一种消化和深入理解知识的方式，但往往要整理一个完整的主题相当的耗时间。
+<header class="compact">
+<a class="brand" href="https://yszheda.github.io/blog/index.html">
+<img src="https://yszheda.github.io/blog/theme/mark.svg" alt="" width="90" height="104">
+<span>Galois<span>PlusPlus</span></span>
+</a>
+<nav aria-label="主导航">
+<a href="https://yszheda.github.io/blog/index.html" >首页</a>
+<a href="https://yszheda.github.io/blog/category/tech.html" aria-current="page">技术</a>
+<a href="https://yszheda.github.io/blog/category/music.html" >音乐</a>
+<a href="https://yszheda.github.io/blog/category/reading.html" >阅读</a>
+<a href="https://yszheda.github.io/blog/archives.html" >归档</a>
+<a class="github" href="https://github.com/yszheda">GitHub ↗</a>
+</nav>
+</header>
+<main><article class="post">
+<div class="meta"><time>2013.09.19</time><a href="https://yszheda.github.io/blog/category/tech.html">技术</a></div>
+<h1>have fun with vim wiki</h1>
+<div class="prose"><p>写blog确实是一种消化和深入理解知识的方式，但往往要整理一个完整的主题相当的耗时间。
 平时我也想记一记一些有用然而散乱的tips，慢慢积累起来。
 作为一位Vim忠实粉，我理所当然找到了大名鼎鼎的Vim插件<a href="http://www.vim.org/scripts/script.php?script_id=2226">Vimwiki</a>，
 并开始借此搭建我的个人wiki。</p>
-<p>用<a href="https://github.com/tpope/vim-pathogen">pathogen</a>这个管理Vim插件的插件把Vimwiki安装上后，需要在.vimrc中加入一些设置，其中最重要的是指定你所写的wiki源文件的路径和要发布的html文件的路径：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>let g:vimwiki_list = [{&#39;path&#39;: &#39;~/my_site/&#39;, &#39;path_html&#39;: &#39;~/public_html/&#39;}]
-</code></pre></div></td></tr></table></div>
-
-<p>接下来就可以在你所指定的'path'下创建.wiki文件，编辑完后是用以下Vim命令</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>:Vimwiki2HTML
-</code></pre></div></td></tr></table></div>
-
-<p>Vimwiki插件就会自动将该.wiki文件转化为同名的html页面（例如topic.wiki生成的是topic.html）并把html放到你所指定的'path_html'下。
-如果要转化所有条目可以用以下的Vim命令：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>:VimwikiAll2HTML
-</code></pre></div></td></tr></table></div>
-
+<p>用<a href="https://github.com/tpope/vim-pathogen">pathogen</a>这个管理Vim插件的插件把Vimwiki安装上后，需要在.vimrc中加入一些设置，其中最重要的是指定你所写的wiki源文件的路径和要发布的html文件的路径：
+<div class="highlight"><pre><span></span><code>let g:vimwiki_list = [{'path': '~/my_site/', 'path_html': '~/public_html/'}]
+</code></pre></div>
+接下来就可以在你所指定的'path'下创建.wiki文件，编辑完后是用以下Vim命令
+<div class="highlight"><pre><span></span><code>:Vimwiki2HTML
+</code></pre></div>
+Vimwiki插件就会自动将该.wiki文件转化为同名的html页面（例如topic.wiki生成的是topic.html）并把html放到你所指定的'path_html'下。
+如果要转化所有条目可以用以下的Vim命令：
+<div class="highlight"><pre><span></span><code>:VimwikiAll2HTML
+</code></pre></div></p>
 <!-- more -->
-
-<p>有了html页面，自然想发布到某网站上。我选择了提供pages服务的业界良心Github，创建一个名为wiki的新repo(https://github.com/yszheda/wiki)，把'path_html'上的html文件托管到上面，并通过gh-pages分支发布我的Project pages(http://yszheda.github.io/wiki/)。
-页面的样式我偷懒直接使用了Github官方提供的Architect主题，为了让该主题应用到所有Vimwiki生成的html页面上，需要修改Vimwiki插件目录下的<code>autoload/vimwiki/default.tpl</code>模板文件：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span>
-<span class="normal">14</span>
-<span class="normal">15</span>
-<span class="normal">16</span>
-<span class="normal">17</span>
-<span class="normal">18</span>
-<span class="normal">19</span>
-<span class="normal">20</span>
-<span class="normal">21</span>
-<span class="normal">22</span>
-<span class="normal">23</span>
-<span class="normal">24</span>
-<span class="normal">25</span>
-<span class="normal">26</span>
-<span class="normal">27</span>
-<span class="normal">28</span>
-<span class="normal">29</span>
-<span class="normal">30</span>
-<span class="normal">31</span>
-<span class="normal">32</span>
-<span class="normal">33</span>
-<span class="normal">34</span>
-<span class="normal">35</span>
-<span class="normal">36</span>
-<span class="normal">37</span>
-<span class="normal">38</span>
-<span class="normal">39</span>
-<span class="normal">40</span>
-<span class="normal">41</span>
-<span class="normal">42</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;!DOCTYPE html&gt;</span>
+<p>有了html页面，自然想发布到某网站上。我选择了提供pages服务的业界良心Github，创建一个名为wiki的新repo(https://github.com/yszheda/wiki)，把'path_html'上的html文件托管到上面，并通过gh-pages分支发布我的Project pages(https://yszheda.github.io/wiki/)。
+页面的样式我偷懒直接使用了Github官方提供的Architect主题，为了让该主题应用到所有Vimwiki生成的html页面上，需要修改Vimwiki插件目录下的<code>autoload/vimwiki/default.tpl</code>模板文件：
+<div class="highlight"><pre><span></span><code><span class="cp">&lt;!DOCTYPE html&gt;</span>
 <span class="p">&lt;</span><span class="nt">html</span><span class="p">&gt;</span>
 <span class="p">&lt;</span><span class="nt">head</span><span class="p">&gt;</span>
-<span class="p">&lt;</span><span class="nt">meta</span> <span class="na">charset</span><span class="o">=</span><span class="s">&#39;utf-8&#39;</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">meta</span> <span class="na">charset</span><span class="o">=</span><span class="s">'utf-8'</span><span class="p">&gt;</span>
 
 <span class="cm">&lt;!--</span>
-<span class="cm">&lt;link rel=&quot;Stylesheet&quot; type=&quot;text/css&quot; href=&quot;%root_path%%css%&quot;&gt;</span>
+<span class="cm">&lt;link rel="Stylesheet" type="text/css" href="%root_path%%css%"&gt;</span>
 <span class="cm">--&gt;</span>
-<span class="p">&lt;</span><span class="nt">link</span> <span class="na">href</span><span class="o">=</span><span class="s">&#39;https://fonts.googleapis.com/css?family=Architects+Daughter&#39;</span> <span class="na">rel</span><span class="o">=</span><span class="s">&#39;stylesheet&#39;</span> <span class="na">type</span><span class="o">=</span><span class="s">&#39;text/css&#39;</span><span class="p">&gt;</span>
-<span class="p">&lt;</span><span class="nt">link</span> <span class="na">rel</span><span class="o">=</span><span class="s">&quot;stylesheet&quot;</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;text/css&quot;</span> <span class="na">href</span><span class="o">=</span><span class="s">&quot;stylesheets/stylesheet.css&quot;</span> <span class="na">media</span><span class="o">=</span><span class="s">&quot;screen&quot;</span> <span class="p">/&gt;</span>
-<span class="p">&lt;</span><span class="nt">link</span> <span class="na">rel</span><span class="o">=</span><span class="s">&quot;stylesheet&quot;</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;text/css&quot;</span> <span class="na">href</span><span class="o">=</span><span class="s">&quot;stylesheets/pygment_trac.css&quot;</span> <span class="na">media</span><span class="o">=</span><span class="s">&quot;screen&quot;</span> <span class="p">/&gt;</span>
-<span class="p">&lt;</span><span class="nt">link</span> <span class="na">rel</span><span class="o">=</span><span class="s">&quot;stylesheet&quot;</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;text/css&quot;</span> <span class="na">href</span><span class="o">=</span><span class="s">&quot;stylesheets/print.css&quot;</span> <span class="na">media</span><span class="o">=</span><span class="s">&quot;print&quot;</span> <span class="p">/&gt;</span>
+<span class="p">&lt;</span><span class="nt">link</span> <span class="na">href</span><span class="o">=</span><span class="s">'https://fonts.googleapis.com/css?family=Architects+Daughter'</span> <span class="na">rel</span><span class="o">=</span><span class="s">'stylesheet'</span> <span class="na">type</span><span class="o">=</span><span class="s">'text/css'</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">link</span> <span class="na">rel</span><span class="o">=</span><span class="s">"stylesheet"</span> <span class="na">type</span><span class="o">=</span><span class="s">"text/css"</span> <span class="na">href</span><span class="o">=</span><span class="s">"stylesheets/stylesheet.css"</span> <span class="na">media</span><span class="o">=</span><span class="s">"screen"</span> <span class="p">/&gt;</span>
+<span class="p">&lt;</span><span class="nt">link</span> <span class="na">rel</span><span class="o">=</span><span class="s">"stylesheet"</span> <span class="na">type</span><span class="o">=</span><span class="s">"text/css"</span> <span class="na">href</span><span class="o">=</span><span class="s">"stylesheets/pygment_trac.css"</span> <span class="na">media</span><span class="o">=</span><span class="s">"screen"</span> <span class="p">/&gt;</span>
+<span class="p">&lt;</span><span class="nt">link</span> <span class="na">rel</span><span class="o">=</span><span class="s">"stylesheet"</span> <span class="na">type</span><span class="o">=</span><span class="s">"text/css"</span> <span class="na">href</span><span class="o">=</span><span class="s">"stylesheets/print.css"</span> <span class="na">media</span><span class="o">=</span><span class="s">"print"</span> <span class="p">/&gt;</span>
 
 <span class="cm">&lt;!--[if lt IE 9]&gt;</span>
-<span class="cm">&lt;script src=&quot;//html5shiv.googlecode.com/svn/trunk/html5.js&quot;&gt;&lt;/script&gt;</span>
+<span class="cm">&lt;script src="//html5shiv.googlecode.com/svn/trunk/html5.js"&gt;&lt;/script&gt;</span>
 <span class="cm">&lt;![endif]--&gt;</span>
 
 <span class="p">&lt;</span><span class="nt">title</span><span class="p">&gt;</span>%title%<span class="p">&lt;/</span><span class="nt">title</span><span class="p">&gt;</span>
-<span class="p">&lt;</span><span class="nt">meta</span> <span class="na">http-equiv</span><span class="o">=</span><span class="s">&quot;Content-Type&quot;</span> <span class="na">content</span><span class="o">=</span><span class="s">&quot;text/html; charset=%encoding%&quot;</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">meta</span> <span class="na">http-equiv</span><span class="o">=</span><span class="s">"Content-Type"</span> <span class="na">content</span><span class="o">=</span><span class="s">"text/html; charset=%encoding%"</span><span class="p">&gt;</span>
 <span class="p">&lt;/</span><span class="nt">head</span><span class="p">&gt;</span>
 <span class="p">&lt;</span><span class="nt">body</span><span class="p">&gt;</span>
 <span class="p">&lt;</span><span class="nt">header</span><span class="p">&gt;</span>
-<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;inner&quot;</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"inner"</span><span class="p">&gt;</span>
 <span class="p">&lt;</span><span class="nt">h1</span><span class="p">&gt;</span>Wiki<span class="p">&lt;/</span><span class="nt">h1</span><span class="p">&gt;</span>
 <span class="p">&lt;</span><span class="nt">h2</span><span class="p">&gt;</span>by yszheda<span class="p">&lt;/</span><span class="nt">h2</span><span class="p">&gt;</span>
-<span class="p">&lt;</span><span class="nt">a</span> <span class="na">href</span><span class="o">=</span><span class="s">&quot;https://github.com/yszheda/wiki&quot;</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;button&quot;</span><span class="p">&gt;&lt;</span><span class="nt">small</span><span class="p">&gt;</span>View project on<span class="p">&lt;/</span><span class="nt">small</span><span class="p">&gt;</span>GitHub<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">a</span> <span class="na">href</span><span class="o">=</span><span class="s">"https://github.com/yszheda/wiki"</span> <span class="na">class</span><span class="o">=</span><span class="s">"button"</span><span class="p">&gt;&lt;</span><span class="nt">small</span><span class="p">&gt;</span>View project on<span class="p">&lt;/</span><span class="nt">small</span><span class="p">&gt;</span>GitHub<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span>
 <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
 <span class="p">&lt;/</span><span class="nt">header</span><span class="p">&gt;</span>
 
-<span class="p">&lt;</span><span class="nt">div</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;content-wrapper&quot;</span><span class="p">&gt;</span>
-<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;inner clearfix&quot;</span><span class="p">&gt;</span>
-<span class="p">&lt;</span><span class="nt">section</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;main-content&quot;</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">div</span> <span class="na">id</span><span class="o">=</span><span class="s">"content-wrapper"</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"inner clearfix"</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">section</span> <span class="na">id</span><span class="o">=</span><span class="s">"main-content"</span><span class="p">&gt;</span>
 %content%
 <span class="p">&lt;/</span><span class="nt">section</span><span class="p">&gt;</span>
-<span class="p">&lt;</span><span class="nt">aside</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;sidebar&quot;</span><span class="p">&gt;</span>
-<span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>Wiki maintained by <span class="p">&lt;</span><span class="nt">a</span> <span class="na">href</span><span class="o">=</span><span class="s">&quot;https://github.com/yszheda&quot;</span><span class="p">&gt;</span>yszheda<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
-<span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>This page was generated by <span class="p">&lt;</span><span class="nt">a</span> <span class="na">href</span><span class="o">=</span><span class="s">&quot;pages.github.com&quot;</span><span class="p">&gt;</span>GitHub Pages<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span> using the Architect theme by <span class="p">&lt;</span><span class="nt">a</span> <span class="na">href</span><span class="o">=</span><span class="s">&quot;https://twitter.com/jasonlong&quot;</span><span class="p">&gt;</span>Jason Long<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span>.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">aside</span> <span class="na">id</span><span class="o">=</span><span class="s">"sidebar"</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>Wiki maintained by <span class="p">&lt;</span><span class="nt">a</span> <span class="na">href</span><span class="o">=</span><span class="s">"https://github.com/yszheda"</span><span class="p">&gt;</span>yszheda<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>This page was generated by <span class="p">&lt;</span><span class="nt">a</span> <span class="na">href</span><span class="o">=</span><span class="s">"pages.github.com"</span><span class="p">&gt;</span>GitHub Pages<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span> using the Architect theme by <span class="p">&lt;</span><span class="nt">a</span> <span class="na">href</span><span class="o">=</span><span class="s">"https://twitter.com/jasonlong"</span><span class="p">&gt;</span>Jason Long<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span>.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
 <span class="p">&lt;/</span><span class="nt">aside</span><span class="p">&gt;</span>
 <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
 <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
 <span class="p">&lt;/</span><span class="nt">body</span><span class="p">&gt;</span>
 <span class="p">&lt;/</span><span class="nt">html</span><span class="p">&gt;</span>
-</code></pre></div></td></tr></table></div>
-
+</code></pre></div></p>
 <p>接下来要折腾的就是自动发布Vimwiki生成的html页面了。
-我写了一个简单的auto-deploy.sh脚本：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span>
-<span class="normal">4</span>
-<span class="normal">5</span>
-<span class="normal">6</span>
-<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="ch">#!/bin/bash</span>
+我写了一个简单的auto-deploy.sh脚本：
+<div class="highlight"><pre><span></span><code><span class="ch">#!/bin/bash</span>
 <span class="nv">path_html</span><span class="o">=</span><span class="w">      </span><span class="c1"># set your vimwiki html path</span>
 <span class="nb">cd</span><span class="w"> </span><span class="nv">$path_html</span>
 git<span class="w"> </span>checkout<span class="w"> </span>gh-pages
 git<span class="w"> </span>add<span class="w"> </span>*.html
-git<span class="w"> </span>commit<span class="w"> </span>-m<span class="s2">&quot;syn at `date`&quot;</span>
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="s2">"syn at `date`"</span>
 git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>gh-pages
-</code></pre></div></td></tr></table></div>
-
-<p>再把它设置为定时作业，可以用经典的<code>crontab</code>，例如<code>crontab -e</code>后加入：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">*</span> 20 <span class="gs">* *</span> * /&lt;path&gt;/auto-deploy.sh
-</code></pre></div></td></tr></table></div>
-
-<p>设置每日晚上八点自动发布。</p>
+</code></pre></div>
+再把它设置为定时作业，可以用经典的<code>crontab</code>，例如<code>crontab -e</code>后加入：
+<div class="highlight"><pre><span></span><code><span class="k">*</span> 20 <span class="gs">* *</span> * /&lt;path&gt;/auto-deploy.sh
+</code></pre></div>
+设置每日晚上八点自动发布。</p>
 <p>不过作为一名Arch user，很早之间就<del>当小白鼠</del>从sysvinit迁移到了systemd，自然要试试这个高大上的<code>systemd</code>。
 systemd也支持定时作业，以我的例子来讲，我希望每日定时发布，可以从创建一般的daily event开始。</p>
-<p>编辑<code>/etc/systemd/system/timer-daily.timer</code>文件：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">[Unit]</span>
+<p>编辑<code>/etc/systemd/system/timer-daily.timer</code>文件：
+<div class="highlight"><pre><span></span><code><span class="k">[Unit]</span>
 <span class="na">Description</span><span class="o">=</span><span class="s">Daily Timer</span>
 
 <span class="k">[Timer]</span>
@@ -189,29 +113,17 @@ systemd也支持定时作业，以我的例子来讲，我希望每日定时发�
 
 <span class="k">[Install]</span>
 <span class="na">WantedBy</span><span class="o">=</span><span class="s">basic.target</span>
-</code></pre></div></td></tr></table></div>
-
-<p>编辑<code>/etc/systemd/system/timer-daily.target</code>文件：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">[Unit]</span>
+</code></pre></div></p>
+<p>编辑<code>/etc/systemd/system/timer-daily.target</code>文件：
+<div class="highlight"><pre><span></span><code><span class="k">[Unit]</span>
 <span class="na">Description</span><span class="o">=</span><span class="s">Daily Timer Target</span>
 <span class="na">StopWhenUnneeded</span><span class="o">=</span><span class="s">yes</span>
-</code></pre></div></td></tr></table></div>
-
-<p>创建以下目录，作为接下来要被执行的具体的定时作业的服务设置文件的路径：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>mkdir /etc/systemd/system/timer-daily.target.wants
-</code></pre></div></td></tr></table></div>
-
-<p>在该目录下添加具体要被执行的定时作业的服务设置文件<code>/etc/systemd/system/timer-daily.target.wants/syn-vimwiki.service</code>：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span>
-<span class="normal">4</span>
-<span class="normal">5</span>
-<span class="normal">6</span>
-<span class="normal">7</span>
-<span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">[Unit]</span>
+</code></pre></div></p>
+<p>创建以下目录，作为接下来要被执行的具体的定时作业的服务设置文件的路径：
+<div class="highlight"><pre><span></span><code>mkdir /etc/systemd/system/timer-daily.target.wants
+</code></pre></div></p>
+<p>在该目录下添加具体要被执行的定时作业的服务设置文件<code>/etc/systemd/system/timer-daily.target.wants/syn-vimwiki.service</code>：
+<div class="highlight"><pre><span></span><code><span class="k">[Unit]</span>
 <span class="na">Description</span><span class="o">=</span><span class="s">syn vimwiki</span>
 
 <span class="k">[Service]</span>
@@ -219,49 +131,50 @@ systemd也支持定时作业，以我的例子来讲，我希望每日定时发�
 <span class="na">IOSchedulingClass</span><span class="o">=</span><span class="s">2</span>
 <span class="na">IOSchedulingPriority</span><span class="o">=</span><span class="s">7</span>
 <span class="na">ExecStart</span><span class="o">=</span><span class="w"> </span><span class="s">/&lt;path&gt;/auto-deploy.sh</span>
-</code></pre></div></td></tr></table></div>
-
-<p>最后执行</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>systemctl enable timer-daily.timer &amp;&amp; systemctl start timer-daily.timer
-</code></pre></div></td></tr></table></div>
-
-<p>即可。</p>
+</code></pre></div></p>
+<p>最后执行
+<div class="highlight"><pre><span></span><code>systemctl enable timer-daily.timer &amp;&amp; systemctl start timer-daily.timer
+</code></pre></div>
+即可。</p>
 <p>设置按小时或按星期定时发布也是可以的,
 万能的<a href="https://wiki.archlinux.org/index.php/Systemd/cron_functionality">Arch wiki</a>上都有详细的说明。</p>
-<p>关于systemd再多啰嗦几句，迁移到systemd后自然还是可以用原来的<code>cron</code>服务的，如果某一天你打了鸡血，突然变激进了，想把cron撤掉换成纯systemd（Arch发行版就经常干这种事XD），在执行</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>systemctl stop cronie &amp;&amp; systemctl disable cronie
-</code></pre></div></td></tr></table></div>
-
-<p>之前，别忘了加入<code>logrotate</code>、<code>man-db-update</code>、<code>mlocate-update</code>、<code>verify-shadow</code>这些服务的配置文件。
-至于具体的内容，万能的<a href="https://wiki.archlinux.org/index.php/Systemd/cron_functionality">Arch wiki</a>也早为不折腾不死的你准备好了XD</p>
-    <footer>
-      <p>Published: <time datetime="2013-09-19T15:31:00+08:00">
-        Thu 19 September 2013
-      </time></p>
-        <address>
-          By             <a href="../../../author/galoisplusplus.html">Galoisplusplus</a>
-        </address>
-        <p>
-          Category: <a href="../../../category/tech.html">tech</a>
-        </p>
-        <p>
-          Tags:
-            <a href="../../../tag/tech.html">tech</a>
-            <a href="../../../tag/cs.html">CS</a>
-            <a href="../../../tag/vimwiki.html">vimwiki</a>
-            <a href="../../../tag/github-pages.html">github pages</a>
-            <a href="../../../tag/systemd.html">systemd</a>
-            <a href="../../../tag/cron.html">cron</a>
-            <a href="../../../tag/crontab.html">crontab</a>
-            <a href="../../../tag/github.html">github</a>
-            <a href="../../../tag/wiki.html">wiki</a>
-            <a href="../../../tag/ge-ren-wiki.html">个人wiki</a>
-            <a href="../../../tag/pathogen.html">pathogen</a>
-            <a href="../../../tag/cronjob.html">cronjob</a>
-            <a href="../../../tag/archlinux.html">Archlinux</a>
-            <a href="../../../tag/linux.html">linux</a>
-        </p>
-    </footer>
-  </article>
-</body>
-</html>
+<p>关于systemd再多啰嗦几句，迁移到systemd后自然还是可以用原来的<code>cron</code>服务的，如果某一天你打了鸡血，突然变激进了，想把cron撤掉换成纯systemd（Arch发行版就经常干这种事XD），在执行
+<div class="highlight"><pre><span></span><code>systemctl stop cronie &amp;&amp; systemctl disable cronie
+</code></pre></div>
+之前，别忘了加入<code>logrotate</code>、<code>man-db-update</code>、<code>mlocate-update</code>、<code>verify-shadow</code>这些服务的配置文件。
+至于具体的内容，万能的<a href="https://wiki.archlinux.org/index.php/Systemd/cron_functionality">Arch wiki</a>也早为不折腾不死的你准备好了XD</p></div>
+<a class="tag" href="https://yszheda.github.io/blog/tag/tech.html"># tech</a><a class="tag" href="https://yszheda.github.io/blog/tag/cs.html"># CS</a><a class="tag" href="https://yszheda.github.io/blog/tag/vimwiki.html"># vimwiki</a><a class="tag" href="https://yszheda.github.io/blog/tag/github-pages.html"># github pages</a><a class="tag" href="https://yszheda.github.io/blog/tag/systemd.html"># systemd</a><a class="tag" href="https://yszheda.github.io/blog/tag/cron.html"># cron</a><a class="tag" href="https://yszheda.github.io/blog/tag/crontab.html"># crontab</a><a class="tag" href="https://yszheda.github.io/blog/tag/github.html"># github</a><a class="tag" href="https://yszheda.github.io/blog/tag/wiki.html"># wiki</a><a class="tag" href="https://yszheda.github.io/blog/tag/ge-ren-wiki.html"># 个人wiki</a><a class="tag" href="https://yszheda.github.io/blog/tag/pathogen.html"># pathogen</a><a class="tag" href="https://yszheda.github.io/blog/tag/cronjob.html"># cronjob</a><a class="tag" href="https://yszheda.github.io/blog/tag/archlinux.html"># Archlinux</a><a class="tag" href="https://yszheda.github.io/blog/tag/linux.html"># linux</a><section class="discussion" aria-label="文章评论">
+<h2>评论</h2>
+<button type="button" aria-controls="disqus_thread">加载 Disqus 评论</button>
+<div id="disqus_thread" data-forum="galoisplusplus-blog"
+     data-url="https://yszheda.github.io/blog/2013/09/19/20130919-have-fun-with-vim-wiki.html"
+     data-id="20130919-have-fun-with-vim-wiki">
+<noscript>请启用 JavaScript 后加载评论。</noscript>
+</div>
+<script>
+const thread = document.getElementById('disqus_thread');
+const trigger = thread.previousElementSibling;
+window.disqus_config = function () {
+  this.page.url = thread.dataset.url;
+  this.page.identifier = thread.dataset.id;
+  this.page.title = document.querySelector('.post > h1').textContent;
+};
+trigger.addEventListener('click', () => {
+  trigger.disabled = true;
+  trigger.textContent = '正在加载…';
+  const script = document.createElement('script');
+  script.src = 'https://' + thread.dataset.forum + '.disqus.com/embed.js';
+  script.onload = () => { trigger.hidden = true; };
+  script.onerror = () => {
+    trigger.disabled = false;
+    trigger.textContent = '加载失败，点击重试';
+    script.remove();
+  };
+  document.head.appendChild(script);
+});
+</script>
+</section>
+</article>
+</main>
+<footer><span>© GaloisPlusPlus</span><a href="#top">回到顶部 ↑</a></footer>
+</body></html>

@@ -1,39 +1,32 @@
-<!DOCTYPE html>
-<html lang="zh">
+<!doctype html>
+<html lang="zh-CN">
 <head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <title>Galoisplusplus - Learn branch prediction from SimpleScalar source (2)</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="../../../theme/css/animate.css">
-    <link rel="stylesheet" href="../../../theme/css/icomoon.css">
-    <link rel="stylesheet" href="../../../theme/css/bootstrap.css">
-    <link rel="stylesheet" href="../../../theme/css/style.css">
-    <link rel="stylesheet" href="../../../theme/css/custom.css">
-  
-
-
-    <meta name="description" content="Introduce basic branch prediction concept using the source code of SimpleScalar" />
-
-    <meta name="tags" content="tech" />
-    <meta name="tags" content="CS" />
-    <meta name="tags" content="Branch Prediction" />
-    <meta name="tags" content="SimpleScalar" />
-    <meta name="tags" content="Computer Architecture" />
-    <meta name="tags" content="分支预测" />
-    <meta name="tags" content="体系结构" />
-    <meta name="tags" content="计算机体系" />
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learn branch prediction from SimpleScalar source (2) · GaloisPlusPlus</title>
+<link rel="icon" type="image/svg+xml" href="https://yszheda.github.io/blog/theme/mark.svg">
+<link rel="stylesheet" href="https://yszheda.github.io/blog/theme/folio.css">
+<link rel="stylesheet" href="https://yszheda.github.io/blog/theme/highlight.css">
 </head>
 <body>
-  <article>
-    <header>
-      <h2>
-        <a href="../../../2013/08/23/20130823-learn-branch-prediction-from-simplescalar-source-2.html" rel="bookmark"
-           title="Permalink to Learn branch prediction from SimpleScalar source (2)">Learn branch prediction from SimpleScalar source (2)</a></h2>
-      
-    </header>
-    <p>(施工中...)</p>
+<header class="compact">
+<a class="brand" href="https://yszheda.github.io/blog/index.html">
+<img src="https://yszheda.github.io/blog/theme/mark.svg" alt="" width="90" height="104">
+<span>Galois<span>PlusPlus</span></span>
+</a>
+<nav aria-label="主导航">
+<a href="https://yszheda.github.io/blog/index.html" >首页</a>
+<a href="https://yszheda.github.io/blog/category/tech.html" aria-current="page">技术</a>
+<a href="https://yszheda.github.io/blog/category/music.html" >音乐</a>
+<a href="https://yszheda.github.io/blog/category/reading.html" >阅读</a>
+<a href="https://yszheda.github.io/blog/archives.html" >归档</a>
+<a class="github" href="https://github.com/yszheda">GitHub ↗</a>
+</nav>
+</header>
+<main><article class="post">
+<div class="meta"><time>2013.08.23</time><a href="https://yszheda.github.io/blog/category/tech.html">技术</a></div>
+<h1>Learn branch prediction from SimpleScalar source (2)</h1>
+<div class="prose"><p>(施工中...)</p>
 <h2 id="branch-direction-predictor">branch direction predictor</h2>
 <h3 id="dynamic-branch-prediction">dynamic branch prediction</h3>
 <h4 id="correlated-branch-predictor">correlated branch predictor</h4>
@@ -45,23 +38,16 @@
 <p>最自然的想法当然是以branch指令的PC（Program Counter）作为hash值。
 这样的想法已经可以应对简单的branch，可是实际程序中的分支往往很复杂，导致这种简单的实现方式的正确率很低。
 导致分支复杂性的一大原因是分支与分支之间存在关联（correlation），即其中某分支是否跳转取决于其他分支的结果。</p>
-<p>以SPEC Benchmark中的eqntott程序的一段代码为例：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span>
-<span class="normal">4</span>
-<span class="normal">5</span>
-<span class="normal">6</span>
-<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">if</span><span class="p">(</span><span class="n">aa</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w">         </span><span class="cm">/*branch-1*/</span>
+<p>以SPEC Benchmark中的eqntott程序的一段代码为例：
+<div class="highlight"><pre><span></span><code><span class="k">if</span><span class="p">(</span><span class="n">aa</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w">         </span><span class="cm">/*branch-1*/</span>
 <span class="w">    </span><span class="n">aa</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">O</span><span class="p">;</span>
 <span class="k">if</span><span class="p">(</span><span class="n">bb</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w">         </span><span class="cm">/*branch-2*/</span>
 <span class="w">    </span><span class="n">bb</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">O</span><span class="p">;</span>
 <span class="k">if</span><span class="p">(</span><span class="n">aa</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">bb</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">      </span><span class="cm">/*branch-3*/</span>
 <span class="w">    </span><span class="p">...</span>
 <span class="p">}</span>
-</code></pre></div></td></tr></table></div>
-
-<p>branch-3的结果与branch-1和branch-2相关，这种相关性看了下面的branch tree便一目了然：</p>
+</code></pre></div>
+branch-3的结果与branch-1和branch-2相关，这种相关性看了下面的branch tree便一目了然：</p>
 <p>以branch指令的PC作为hash值的branch predictor无法准确预测像branch-3这种分支，因为这种predictor完全忽略了分支之间的关联性。
 这种predictor（假设PHT的entry是2-bit saturating counter）的运作情况如下表所示：</p>
 <p>由上表已很难看出branch-3的跳转历史与实际跳转行为的关系，但如果我们从branch path的角度来看，我们便不难发现branch-3实际跳转行为的规律性：</p>
@@ -81,29 +67,39 @@ BHR与PHT一样有三种模式：
 <h2 id="_1">参考资料</h2>
 <p>[1]<a href="http://www.hpl.hp.com/techreports/Compaq-DEC/WRL-TN-36.pdf">McFarling S. Combining branch predictors[R]. Technical Report TN-36, Digital Western Research Laboratory, 1993.</a></p>
 <p>[2]<a href="http://users.ece.gatech.edu/~leehs/ECE6100/papers/Pan92.pdf">Pan S T, So K, Rahmeh J T. Improving the accuracy of dynamic branch prediction using branch correlation[C]//ACM SIGPLAN Notices. ACM, 1992, 27(9): 76-84.</a></p>
-<p>[3]<a href="https://cs.binghamton.edu/~ghose/CS522/papers/yehpattISCA92.pdf">Yeh T Y, Patt Y N. Alternative implementations of two-level adaptive branch prediction[C]//ACM SIGARCH Computer Architecture News. ACM, 1992, 20(2): 124-134.</a></p>
-    <footer>
-      <p>Published: <time datetime="2013-08-23T16:12:00+08:00">
-        Fri 23 August 2013
-      </time></p>
-        <address>
-          By             <a href="../../../author/galoisplusplus.html">Galoisplusplus</a>
-        </address>
-        <p>
-          Category: <a href="../../../category/tech.html">tech</a>
-        </p>
-        <p>
-          Tags:
-            <a href="../../../tag/tech.html">tech</a>
-            <a href="../../../tag/cs.html">CS</a>
-            <a href="../../../tag/branch-prediction.html">Branch Prediction</a>
-            <a href="../../../tag/simplescalar.html">SimpleScalar</a>
-            <a href="../../../tag/computer-architecture.html">Computer Architecture</a>
-            <a href="../../../tag/fen-zhi-yu-ce.html">分支预测</a>
-            <a href="../../../tag/ti-xi-jie-gou.html">体系结构</a>
-            <a href="../../../tag/ji-suan-ji-ti-xi.html">计算机体系</a>
-        </p>
-    </footer>
-  </article>
-</body>
-</html>
+<p>[3]<a href="https://cs.binghamton.edu/~ghose/CS522/papers/yehpattISCA92.pdf">Yeh T Y, Patt Y N. Alternative implementations of two-level adaptive branch prediction[C]//ACM SIGARCH Computer Architecture News. ACM, 1992, 20(2): 124-134.</a></p></div>
+<a class="tag" href="https://yszheda.github.io/blog/tag/tech.html"># tech</a><a class="tag" href="https://yszheda.github.io/blog/tag/cs.html"># CS</a><a class="tag" href="https://yszheda.github.io/blog/tag/branch-prediction.html"># Branch Prediction</a><a class="tag" href="https://yszheda.github.io/blog/tag/simplescalar.html"># SimpleScalar</a><a class="tag" href="https://yszheda.github.io/blog/tag/computer-architecture.html"># Computer Architecture</a><a class="tag" href="https://yszheda.github.io/blog/tag/fen-zhi-yu-ce.html"># 分支预测</a><a class="tag" href="https://yszheda.github.io/blog/tag/ti-xi-jie-gou.html"># 体系结构</a><a class="tag" href="https://yszheda.github.io/blog/tag/ji-suan-ji-ti-xi.html"># 计算机体系</a><section class="discussion" aria-label="文章评论">
+<h2>评论</h2>
+<button type="button" aria-controls="disqus_thread">加载 Disqus 评论</button>
+<div id="disqus_thread" data-forum="galoisplusplus-blog"
+     data-url="https://yszheda.github.io/blog/2013/08/23/20130823-learn-branch-prediction-from-simplescalar-source-2.html"
+     data-id="20130823-learn-branch-prediction-from-simplescalar-source-2">
+<noscript>请启用 JavaScript 后加载评论。</noscript>
+</div>
+<script>
+const thread = document.getElementById('disqus_thread');
+const trigger = thread.previousElementSibling;
+window.disqus_config = function () {
+  this.page.url = thread.dataset.url;
+  this.page.identifier = thread.dataset.id;
+  this.page.title = document.querySelector('.post > h1').textContent;
+};
+trigger.addEventListener('click', () => {
+  trigger.disabled = true;
+  trigger.textContent = '正在加载…';
+  const script = document.createElement('script');
+  script.src = 'https://' + thread.dataset.forum + '.disqus.com/embed.js';
+  script.onload = () => { trigger.hidden = true; };
+  script.onerror = () => {
+    trigger.disabled = false;
+    trigger.textContent = '加载失败，点击重试';
+    script.remove();
+  };
+  document.head.appendChild(script);
+});
+</script>
+</section>
+</article>
+</main>
+<footer><span>© GaloisPlusPlus</span><a href="#top">回到顶部 ↑</a></footer>
+</body></html>

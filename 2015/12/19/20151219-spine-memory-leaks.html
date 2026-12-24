@@ -1,53 +1,34 @@
-<!DOCTYPE html>
-<html lang="zh">
+<!doctype html>
+<html lang="zh-CN">
 <head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <title>Galoisplusplus - 记一次spine内存泄露排查</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="../../../theme/css/animate.css">
-    <link rel="stylesheet" href="../../../theme/css/icomoon.css">
-    <link rel="stylesheet" href="../../../theme/css/bootstrap.css">
-    <link rel="stylesheet" href="../../../theme/css/style.css">
-    <link rel="stylesheet" href="../../../theme/css/custom.css">
-  
-
-
-    <meta name="description" content="Spine Memory Leak" />
-
-    <meta name="tags" content="cocos2d-x" />
-    <meta name="tags" content="CS" />
-    <meta name="tags" content="tech" />
-    <meta name="tags" content="quick" />
-    <meta name="tags" content="quickx" />
-    <meta name="tags" content="quick-cocos2d-x" />
-    <meta name="tags" content="cocos" />
-    <meta name="tags" content="cocos2d" />
-    <meta name="tags" content="游戏开发" />
-    <meta name="tags" content="手游开发" />
-    <meta name="tags" content="mobile game" />
-    <meta name="tags" content="game devolopment" />
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>记一次spine内存泄露排查 · GaloisPlusPlus</title>
+<link rel="icon" type="image/svg+xml" href="https://yszheda.github.io/blog/theme/mark.svg">
+<link rel="stylesheet" href="https://yszheda.github.io/blog/theme/folio.css">
+<link rel="stylesheet" href="https://yszheda.github.io/blog/theme/highlight.css">
 </head>
 <body>
-  <article>
-    <header>
-      <h2>
-        <a href="../../../2015/12/19/20151219-spine-memory-leaks.html" rel="bookmark"
-           title="Permalink to 记一次spine内存泄露排查">记一次spine内存泄露排查</a></h2>
-      
-    </header>
-    <p>最近用<code>Instruments</code>的<code>Leaks</code>工具排查我们cocos2d-x游戏的一些内存泄露问题，大部分属于之前我们<code>C++</code>代码的bug，还有几个是<code>lua</code>代码中<code>sqlite</code>使用不当造成的内存泄露（例如数据库连接没有<code>close</code>，<code>prepare</code>的<code>stmt</code>没有<code>finalize</code>），总的来说这些都不难改。而且由于我们主要用的是<code>lua</code>，<code>lua</code>有垃圾回收，所以<code>Leaks</code>显示的内存泄露问题也不多。倒是spine的内存泄露问题相对棘手，花了我较长时间。</p>
+<header class="compact">
+<a class="brand" href="https://yszheda.github.io/blog/index.html">
+<img src="https://yszheda.github.io/blog/theme/mark.svg" alt="" width="90" height="104">
+<span>Galois<span>PlusPlus</span></span>
+</a>
+<nav aria-label="主导航">
+<a href="https://yszheda.github.io/blog/index.html" >首页</a>
+<a href="https://yszheda.github.io/blog/category/tech.html" aria-current="page">技术</a>
+<a href="https://yszheda.github.io/blog/category/music.html" >音乐</a>
+<a href="https://yszheda.github.io/blog/category/reading.html" >阅读</a>
+<a href="https://yszheda.github.io/blog/archives.html" >归档</a>
+<a class="github" href="https://github.com/yszheda">GitHub ↗</a>
+</nav>
+</header>
+<main><article class="post">
+<div class="meta"><time>2015.12.19</time><a href="https://yszheda.github.io/blog/category/tech.html">技术</a></div>
+<h1>记一次spine内存泄露排查</h1>
+<div class="prose"><p>最近用<code>Instruments</code>的<code>Leaks</code>工具排查我们cocos2d-x游戏的一些内存泄露问题，大部分属于之前我们<code>C++</code>代码的bug，还有几个是<code>lua</code>代码中<code>sqlite</code>使用不当造成的内存泄露（例如数据库连接没有<code>close</code>，<code>prepare</code>的<code>stmt</code>没有<code>finalize</code>），总的来说这些都不难改。而且由于我们主要用的是<code>lua</code>，<code>lua</code>有垃圾回收，所以<code>Leaks</code>显示的内存泄露问题也不多。倒是spine的内存泄露问题相对棘手，花了我较长时间。</p>
 <p><code>Leaks</code>工具定位内存泄露到<code>spine</code>的<code>extension.c</code>中的<code>_malloc</code>函数：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span>
-<span class="normal">4</span>
-<span class="normal">5</span>
-<span class="normal">6</span>
-<span class="normal">7</span>
-<span class="normal">8</span>
-<span class="normal">9</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">static</span><span class="w"> </span><span class="nb nb-Type">void</span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="o">*</span><span class="n">mallocFunc</span><span class="p">)</span><span class="w"> </span><span class="p">(</span><span class="n">size_t</span><span class="w"> </span><span class="n">size</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">malloc</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><span class="k">static</span><span class="w"> </span><span class="nb nb-Type">void</span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="o">*</span><span class="n">mallocFunc</span><span class="p">)</span><span class="w"> </span><span class="p">(</span><span class="n">size_t</span><span class="w"> </span><span class="n">size</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">malloc</span><span class="p">;</span>
 <span class="k">static</span><span class="w"> </span><span class="nb nb-Type">void</span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="o">*</span><span class="n">debugMallocFunc</span><span class="p">)</span><span class="w"> </span><span class="p">(</span><span class="n">size_t</span><span class="w"> </span><span class="n">size</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="nb">char</span><span class="o">*</span><span class="w"> </span><span class="n">file</span><span class="p">,</span><span class="w"> </span><span class="nb nb-Type">int</span><span class="w"> </span><span class="n">line</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">NULL</span><span class="p">;</span>
 
 <span class="nb nb-Type">void</span><span class="o">*</span><span class="w"> </span><span class="n">_malloc</span><span class="w"> </span><span class="p">(</span><span class="n">size_t</span><span class="w"> </span><span class="n">size</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="nb">char</span><span class="o">*</span><span class="w"> </span><span class="n">file</span><span class="p">,</span><span class="w"> </span><span class="nb nb-Type">int</span><span class="w"> </span><span class="n">line</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
@@ -56,32 +37,13 @@
 
 <span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">mallocFunc</span><span class="p">(</span><span class="n">size</span><span class="p">);</span>
 <span class="p">}</span>
-</code></pre></div></td></tr></table></div>
-
+</code></pre></div>
 <p>很显然，这是由分配的内存没有得到释放所引起的内存泄露。
 接下来再找<code>spine</code>代码中分配内存和释放内存的地方，大部分都放在了不同结构体的<code>init</code>和<code>dispose</code>函数中，于是就重点关注这两个函数。可以发现在一些<code>dispose</code>函数中，部分指针并没有被<code>free</code>掉，那么是否可以把<code>free</code>加上呢？答案是不行，因为<code>spine</code>中这些指针其实只是浅拷贝，还有别的地方用到这些指针所指的内存地址，如果加上<code>free</code>会额外造成double free内存错误。</p>
 <p>再继续考察spine分配内存和释放内存的代码，本渣发现，spine代码中用<code>C</code>结构体实现了vitrual table，从而模拟<code>C++</code>的多态，释放内存的函数类似<code>C++</code>的析构函数，也被模拟为虚函数。这块代码就成了本渣的重点怀疑对象，review下来还真发现有问题：spine调用“子类”的“析构函数”时，竟然是先调用“父类”的“析构函数”，然后在做自己的清理操作！而之所以先调用“父类”的“析构函数”不会有内存错误，是因为“父类”的“析构函数”并没有完全释放它所占用的内存，也就是说“父类”的对象在“析构”会泄露内存！</p>
 <p>不废话，上代码。</p>
 <p>下面是涉及到的宏定义：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span>
-<span class="normal">14</span>
-<span class="normal">15</span>
-<span class="normal">16</span>
-<span class="normal">17</span>
-<span class="normal">18</span>
-<span class="normal">19</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="o">/*</span><span class="w"> </span><span class="n">All</span><span class="w"> </span><span class="n">allocation</span><span class="w"> </span><span class="n">uses</span><span class="w"> </span><span class="n">these</span><span class="o">.</span><span class="w"> </span><span class="o">*/</span>
+<div class="highlight"><pre><span></span><code><span class="o">/*</span><span class="w"> </span><span class="n">All</span><span class="w"> </span><span class="n">allocation</span><span class="w"> </span><span class="n">uses</span><span class="w"> </span><span class="n">these</span><span class="o">.</span><span class="w"> </span><span class="o">*/</span>
 <span class="c1">#define MALLOC(TYPE,COUNT) ((TYPE*)_malloc(sizeof(TYPE) * (COUNT), __FILE__, __LINE__))</span>
 <span class="c1">#define CALLOC(TYPE,COUNT) ((TYPE*)_calloc(COUNT, sizeof(TYPE), __FILE__, __LINE__))</span>
 <span class="c1">#define NEW(TYPE) CALLOC(TYPE,1)</span>
@@ -100,38 +62,9 @@
 
 <span class="o">/*</span><span class="w"> </span><span class="n">Gets</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">vtable</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">specified</span><span class="w"> </span><span class="n">type</span><span class="o">.</span><span class="w"> </span><span class="n">Not</span><span class="w"> </span><span class="n">type</span><span class="w"> </span><span class="n">safe</span><span class="p">,</span><span class="w"> </span><span class="n">use</span><span class="w"> </span><span class="n">with</span><span class="w"> </span><span class="n">care</span><span class="o">.</span><span class="w"> </span><span class="o">*/</span>
 <span class="c1">#define VTABLE(TYPE,VALUE) ((_##TYPE##Vtable*)((TYPE*)VALUE)-&gt;vtable)</span>
-</code></pre></div></td></tr></table></div>
-
+</code></pre></div>
 <p>下面是<code>spTimeline</code>结构体，相当于基类：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span>
-<span class="normal">14</span>
-<span class="normal">15</span>
-<span class="normal">16</span>
-<span class="normal">17</span>
-<span class="normal">18</span>
-<span class="normal">19</span>
-<span class="normal">20</span>
-<span class="normal">21</span>
-<span class="normal">22</span>
-<span class="normal">23</span>
-<span class="normal">24</span>
-<span class="normal">25</span>
-<span class="normal">26</span>
-<span class="normal">27</span>
-<span class="normal">28</span>
-<span class="normal">29</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">typedef</span><span class="w"> </span><span class="k">enum</span><span class="w"> </span><span class="p">{</span>
+<div class="highlight"><pre><span></span><code><span class="n">typedef</span><span class="w"> </span><span class="k">enum</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="n">SP_TIMELINE_SCALE</span><span class="p">,</span>
 <span class="w">    </span><span class="n">SP_TIMELINE_ROTATE</span><span class="p">,</span>
 <span class="w">    </span><span class="n">SP_TIMELINE_TRANSLATE</span><span class="p">,</span>
@@ -160,38 +93,8 @@
 <span class="nb nb-Type">void</span><span class="w"> </span><span class="n">spTimeline_dispose</span><span class="w"> </span><span class="p">(</span><span class="n">spTimeline</span><span class="o">*</span><span class="w"> </span><span class="bp">self</span><span class="p">);</span>
 <span class="nb nb-Type">void</span><span class="w"> </span><span class="n">spTimeline_apply</span><span class="w"> </span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">spTimeline</span><span class="o">*</span><span class="w"> </span><span class="bp">self</span><span class="p">,</span><span class="w"> </span><span class="n">struct</span><span class="w"> </span><span class="n">spSkeleton</span><span class="o">*</span><span class="w"> </span><span class="n">skeleton</span><span class="p">,</span><span class="w"> </span><span class="nb nb-Type">float</span><span class="w"> </span><span class="n">lastTime</span><span class="p">,</span><span class="w"> </span><span class="nb nb-Type">float</span><span class="w"> </span><span class="n">time</span><span class="p">,</span><span class="w"> </span><span class="n">spEvent</span><span class="o">**</span><span class="w"> </span><span class="n">firedEvents</span><span class="p">,</span>
 <span class="w">        </span><span class="nb nb-Type">int</span><span class="o">*</span><span class="w"> </span><span class="n">eventsCount</span><span class="p">,</span><span class="w"> </span><span class="nb nb-Type">float</span><span class="w"> </span><span class="n">alpha</span><span class="p">);</span>
-</code></pre></div></td></tr></table></div>
-
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span>
-<span class="normal">14</span>
-<span class="normal">15</span>
-<span class="normal">16</span>
-<span class="normal">17</span>
-<span class="normal">18</span>
-<span class="normal">19</span>
-<span class="normal">20</span>
-<span class="normal">21</span>
-<span class="normal">22</span>
-<span class="normal">23</span>
-<span class="normal">24</span>
-<span class="normal">25</span>
-<span class="normal">26</span>
-<span class="normal">27</span>
-<span class="normal">28</span>
-<span class="normal">29</span>
-<span class="normal">30</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">typedef</span><span class="w"> </span><span class="n">struct</span><span class="w"> </span><span class="n">_spTimelineVtable</span><span class="w"> </span><span class="p">{</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="n">typedef</span><span class="w"> </span><span class="n">struct</span><span class="w"> </span><span class="n">_spTimelineVtable</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nb nb-Type">void</span><span class="w"> </span><span class="p">(</span><span class="o">*</span><span class="n">apply</span><span class="p">)</span><span class="w"> </span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">spTimeline</span><span class="o">*</span><span class="w"> </span><span class="bp">self</span><span class="p">,</span><span class="w"> </span><span class="n">spSkeleton</span><span class="o">*</span><span class="w"> </span><span class="n">skeleton</span><span class="p">,</span><span class="w"> </span><span class="nb nb-Type">float</span><span class="w"> </span><span class="n">lastTime</span><span class="p">,</span><span class="w"> </span><span class="nb nb-Type">float</span><span class="w"> </span><span class="n">time</span><span class="p">,</span><span class="w"> </span><span class="n">spEvent</span><span class="o">**</span><span class="w"> </span><span class="n">firedEvents</span><span class="p">,</span>
 <span class="w">            </span><span class="nb nb-Type">int</span><span class="o">*</span><span class="w"> </span><span class="n">eventsCount</span><span class="p">,</span><span class="w"> </span><span class="nb nb-Type">float</span><span class="w"> </span><span class="n">alpha</span><span class="p">);</span>
 <span class="w">    </span><span class="nb nb-Type">void</span><span class="w"> </span><span class="p">(</span><span class="o">*</span><span class="n">dispose</span><span class="p">)</span><span class="w"> </span><span class="p">(</span><span class="n">spTimeline</span><span class="o">*</span><span class="w"> </span><span class="bp">self</span><span class="p">);</span>
@@ -221,20 +124,9 @@
 <span class="w">        </span><span class="nb nb-Type">int</span><span class="o">*</span><span class="w"> </span><span class="n">eventsCount</span><span class="p">,</span><span class="w"> </span><span class="nb nb-Type">float</span><span class="w"> </span><span class="n">alpha</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="n">VTABLE</span><span class="p">(</span><span class="n">spTimeline</span><span class="p">,</span><span class="w"> </span><span class="bp">self</span><span class="p">)</span><span class="o">-&gt;</span><span class="n">apply</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="w"> </span><span class="n">skeleton</span><span class="p">,</span><span class="w"> </span><span class="n">lastTime</span><span class="p">,</span><span class="w"> </span><span class="n">time</span><span class="p">,</span><span class="w"> </span><span class="n">firedEvents</span><span class="p">,</span><span class="w"> </span><span class="n">eventsCount</span><span class="p">,</span><span class="w"> </span><span class="n">alpha</span><span class="p">);</span>
 <span class="p">}</span>
-</code></pre></div></td></tr></table></div>
-
+</code></pre></div>
 <p><code>spTimeline</code>结构体的子类<code>spCurveTimeline</code>：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">spCurveTimeline</span><span class="w"> </span><span class="p">{</span>
+<div class="highlight"><pre><span></span><code><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">spCurveTimeline</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="n">spTimeline</span><span class="w"> </span><span class="n">super</span><span class="p">;</span>
 <span class="w">    </span><span class="kt">float</span><span class="o">*</span><span class="w"> </span><span class="n">curves</span><span class="p">;</span><span class="w"> </span><span class="cm">/* type, x, y, ... */</span>
 
@@ -245,19 +137,8 @@
 <span class="w">    </span><span class="p">}</span>
 <span class="cp">#endif</span>
 <span class="p">}</span><span class="w"> </span><span class="n">spCurveTimeline</span><span class="p">;</span>
-</code></pre></div></td></tr></table></div>
-
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nb nb-Type">void</span><span class="w"> </span><span class="p">(</span><span class="o">*</span><span class="n">dispose</span><span class="p">)</span><span class="w"> </span><span class="p">(</span><span class="n">spTimeline</span><span class="o">*</span><span class="w"> </span><span class="bp">self</span><span class="p">),</span><span class="w"> </span><span class="o">/**/</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="nb nb-Type">void</span><span class="w"> </span><span class="p">(</span><span class="o">*</span><span class="n">dispose</span><span class="p">)</span><span class="w"> </span><span class="p">(</span><span class="n">spTimeline</span><span class="o">*</span><span class="w"> </span><span class="bp">self</span><span class="p">),</span><span class="w"> </span><span class="o">/**/</span>
 <span class="w">                </span><span class="nb nb-Type">void</span><span class="w"> </span><span class="p">(</span><span class="o">*</span><span class="n">apply</span><span class="p">)</span><span class="w"> </span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">spTimeline</span><span class="o">*</span><span class="w"> </span><span class="bp">self</span><span class="p">,</span><span class="w"> </span><span class="n">spSkeleton</span><span class="o">*</span><span class="w"> </span><span class="n">skeleton</span><span class="p">,</span><span class="w"> </span><span class="nb nb-Type">float</span><span class="w"> </span><span class="n">lastTime</span><span class="p">,</span><span class="w"> </span><span class="nb nb-Type">float</span><span class="w"> </span><span class="n">time</span><span class="p">,</span><span class="w"> </span><span class="n">spEvent</span><span class="o">**</span><span class="w"> </span><span class="n">firedEvents</span><span class="p">,</span>
 <span class="w">                                </span><span class="nb nb-Type">int</span><span class="o">*</span><span class="w"> </span><span class="n">eventsCount</span><span class="p">,</span><span class="w"> </span><span class="nb nb-Type">float</span><span class="w"> </span><span class="n">alpha</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="n">_spTimeline_init</span><span class="p">(</span><span class="n">SUPER</span><span class="p">(</span><span class="bp">self</span><span class="p">),</span><span class="w"> </span><span class="n">type</span><span class="p">,</span><span class="w"> </span><span class="n">dispose</span><span class="p">,</span><span class="w"> </span><span class="n">apply</span><span class="p">);</span>
@@ -268,24 +149,9 @@
 <span class="w">        </span><span class="n">_spTimeline_deinit</span><span class="p">(</span><span class="n">SUPER</span><span class="p">(</span><span class="bp">self</span><span class="p">));</span>
 <span class="w">        </span><span class="n">FREE</span><span class="p">(</span><span class="bp">self</span><span class="o">-&gt;</span><span class="n">curves</span><span class="p">);</span>
 <span class="p">}</span>
-</code></pre></div></td></tr></table></div>
-
+</code></pre></div>
 <p><code>spCurveTimeline</code>结构体的子类<code>spBaseTimeline</code>：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span>
-<span class="normal">14</span>
-<span class="normal">15</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">typedef</span><span class="w"> </span><span class="n">struct</span><span class="w"> </span><span class="n">spBaseTimeline</span><span class="w"> </span><span class="p">{</span>
+<div class="highlight"><pre><span></span><code><span class="n">typedef</span><span class="w"> </span><span class="n">struct</span><span class="w"> </span><span class="n">spBaseTimeline</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="n">spCurveTimeline</span><span class="w"> </span><span class="n">super</span><span class="p">;</span>
 <span class="w">        </span><span class="nb nb-Type">int</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">framesCount</span><span class="p">;</span>
 <span class="w">        </span><span class="nb nb-Type">float</span><span class="o">*</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">frames</span><span class="p">;</span><span class="w"> </span><span class="o">/*</span><span class="w"> </span><span class="n">time</span><span class="p">,</span><span class="w"> </span><span class="n">angle</span><span class="p">,</span><span class="w"> </span><span class="o">...</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">rotate</span><span class="o">.</span><span class="w"> </span><span class="n">time</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">,</span><span class="w"> </span><span class="o">...</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">translate</span><span class="w"> </span><span class="ow">and</span><span class="w"> </span><span class="n">scale</span><span class="o">.</span><span class="w"> </span><span class="o">*/</span>
@@ -300,27 +166,8 @@
 <span class="w">        </span><span class="p">}</span>
 <span class="c1">#endif</span>
 <span class="p">}</span><span class="w"> </span><span class="n">spBaseTimeline</span><span class="p">;</span>
-</code></pre></div></td></tr></table></div>
-
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span>
-<span class="normal">14</span>
-<span class="normal">15</span>
-<span class="normal">16</span>
-<span class="normal">17</span>
-<span class="normal">18</span>
-<span class="normal">19</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nb nb-Type">void</span><span class="w"> </span><span class="n">_spBaseTimeline_dispose</span><span class="w"> </span><span class="p">(</span><span class="n">spTimeline</span><span class="o">*</span><span class="w"> </span><span class="n">timeline</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="nb nb-Type">void</span><span class="w"> </span><span class="n">_spBaseTimeline_dispose</span><span class="w"> </span><span class="p">(</span><span class="n">spTimeline</span><span class="o">*</span><span class="w"> </span><span class="n">timeline</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="n">struct</span><span class="w"> </span><span class="n">spBaseTimeline</span><span class="o">*</span><span class="w"> </span><span class="bp">self</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SUB_CAST</span><span class="p">(</span><span class="n">struct</span><span class="w"> </span><span class="n">spBaseTimeline</span><span class="p">,</span><span class="w"> </span><span class="n">timeline</span><span class="p">);</span>
 <span class="w">        </span><span class="n">_spCurveTimeline_deinit</span><span class="p">(</span><span class="n">SUPER</span><span class="p">(</span><span class="bp">self</span><span class="p">));</span>
 <span class="w">        </span><span class="n">FREE</span><span class="p">(</span><span class="bp">self</span><span class="o">-&gt;</span><span class="n">frames</span><span class="p">);</span>
@@ -339,28 +186,9 @@
 
 <span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="bp">self</span><span class="p">;</span>
 <span class="p">}</span>
-</code></pre></div></td></tr></table></div>
-
+</code></pre></div>
 <p><code>spTimeline</code>结构体的子类<code>spAttachmentTimeline</code>：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span>
-<span class="normal">14</span>
-<span class="normal">15</span>
-<span class="normal">16</span>
-<span class="normal">17</span>
-<span class="normal">18</span>
-<span class="normal">19</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">typedef</span><span class="w"> </span><span class="n">struct</span><span class="w"> </span><span class="n">spAttachmentTimeline</span><span class="w"> </span><span class="p">{</span>
+<div class="highlight"><pre><span></span><code><span class="n">typedef</span><span class="w"> </span><span class="n">struct</span><span class="w"> </span><span class="n">spAttachmentTimeline</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="n">spTimeline</span><span class="w"> </span><span class="n">super</span><span class="p">;</span>
 <span class="w">        </span><span class="nb nb-Type">int</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">framesCount</span><span class="p">;</span>
 <span class="w">        </span><span class="nb nb-Type">float</span><span class="o">*</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">frames</span><span class="p">;</span><span class="w"> </span><span class="o">/*</span><span class="w"> </span><span class="n">time</span><span class="p">,</span><span class="w"> </span><span class="o">...</span><span class="w"> </span><span class="o">*/</span>
@@ -379,31 +207,8 @@
 <span class="p">}</span><span class="w"> </span><span class="n">spAttachmentTimeline</span><span class="p">;</span>
 
 <span class="n">spAttachmentTimeline</span><span class="o">*</span><span class="w"> </span><span class="n">spAttachmentTimeline_create</span><span class="w"> </span><span class="p">(</span><span class="nb nb-Type">int</span><span class="w"> </span><span class="n">framesCount</span><span class="p">);</span>
-</code></pre></div></td></tr></table></div>
-
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span>
-<span class="normal">14</span>
-<span class="normal">15</span>
-<span class="normal">16</span>
-<span class="normal">17</span>
-<span class="normal">18</span>
-<span class="normal">19</span>
-<span class="normal">20</span>
-<span class="normal">21</span>
-<span class="normal">22</span>
-<span class="normal">23</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">void</span><span class="w"> </span><span class="n">_spAttachmentTimeline_dispose</span><span class="w"> </span><span class="p">(</span><span class="n">spTimeline</span><span class="o">*</span><span class="w"> </span><span class="n">timeline</span><span class="p">)</span><span class="w"> </span><span class="err">{</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="n">void</span><span class="w"> </span><span class="n">_spAttachmentTimeline_dispose</span><span class="w"> </span><span class="p">(</span><span class="n">spTimeline</span><span class="o">*</span><span class="w"> </span><span class="n">timeline</span><span class="p">)</span><span class="w"> </span><span class="err">{</span>
 <span class="w">        </span><span class="n">spAttachmentTimeline</span><span class="o">*</span><span class="w"> </span><span class="n">self</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SUB_CAST</span><span class="p">(</span><span class="n">spAttachmentTimeline</span><span class="p">,</span><span class="w"> </span><span class="n">timeline</span><span class="p">);</span>
 <span class="w">        </span><span class="nc">int</span><span class="w"> </span><span class="n">i</span><span class="p">;</span>
 
@@ -426,26 +231,9 @@
 
 <span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">self</span><span class="p">;</span>
 <span class="err">}</span>
-</code></pre></div></td></tr></table></div>
-
+</code></pre></div>
 <p><code>spTimeline</code>结构体的子类<code>spEventTimeline</code>：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span>
-<span class="normal">14</span>
-<span class="normal">15</span>
-<span class="normal">16</span>
-<span class="normal">17</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">typedef</span><span class="w"> </span><span class="n">struct</span><span class="w"> </span><span class="n">spEventTimeline</span><span class="w"> </span><span class="p">{</span>
+<div class="highlight"><pre><span></span><code><span class="n">typedef</span><span class="w"> </span><span class="n">struct</span><span class="w"> </span><span class="n">spEventTimeline</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="n">spTimeline</span><span class="w"> </span><span class="n">super</span><span class="p">;</span>
 <span class="w">        </span><span class="nb nb-Type">int</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">framesCount</span><span class="p">;</span>
 <span class="w">        </span><span class="nb nb-Type">float</span><span class="o">*</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">frames</span><span class="p">;</span><span class="w"> </span><span class="o">/*</span><span class="w"> </span><span class="n">time</span><span class="p">,</span><span class="w"> </span><span class="o">...</span><span class="w"> </span><span class="o">*/</span>
@@ -462,31 +250,8 @@
 <span class="p">}</span><span class="w"> </span><span class="n">spEventTimeline</span><span class="p">;</span>
 
 <span class="n">spEventTimeline</span><span class="o">*</span><span class="w"> </span><span class="n">spEventTimeline_create</span><span class="w"> </span><span class="p">(</span><span class="nb nb-Type">int</span><span class="w"> </span><span class="n">framesCount</span><span class="p">);</span>
-</code></pre></div></td></tr></table></div>
-
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span>
-<span class="normal">14</span>
-<span class="normal">15</span>
-<span class="normal">16</span>
-<span class="normal">17</span>
-<span class="normal">18</span>
-<span class="normal">19</span>
-<span class="normal">20</span>
-<span class="normal">21</span>
-<span class="normal">22</span>
-<span class="normal">23</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">void</span><span class="w"> </span><span class="n">_spEventTimeline_dispose</span><span class="w"> </span><span class="p">(</span><span class="n">spTimeline</span><span class="o">*</span><span class="w"> </span><span class="n">timeline</span><span class="p">)</span><span class="w"> </span><span class="err">{</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="n">void</span><span class="w"> </span><span class="n">_spEventTimeline_dispose</span><span class="w"> </span><span class="p">(</span><span class="n">spTimeline</span><span class="o">*</span><span class="w"> </span><span class="n">timeline</span><span class="p">)</span><span class="w"> </span><span class="err">{</span>
 <span class="w">        </span><span class="n">spEventTimeline</span><span class="o">*</span><span class="w"> </span><span class="n">self</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SUB_CAST</span><span class="p">(</span><span class="n">spEventTimeline</span><span class="p">,</span><span class="w"> </span><span class="n">timeline</span><span class="p">);</span>
 <span class="w">        </span><span class="nc">int</span><span class="w"> </span><span class="n">i</span><span class="p">;</span>
 
@@ -509,28 +274,9 @@
 
 <span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">self</span><span class="p">;</span>
 <span class="err">}</span>
-</code></pre></div></td></tr></table></div>
-
+</code></pre></div>
 <p><code>spTimeline</code>结构体的子类<code>spDrawOrderTimeline</code>：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span>
-<span class="normal">14</span>
-<span class="normal">15</span>
-<span class="normal">16</span>
-<span class="normal">17</span>
-<span class="normal">18</span>
-<span class="normal">19</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">typedef</span><span class="w"> </span><span class="n">struct</span><span class="w"> </span><span class="n">spDrawOrderTimeline</span><span class="w"> </span><span class="p">{</span>
+<div class="highlight"><pre><span></span><code><span class="n">typedef</span><span class="w"> </span><span class="n">struct</span><span class="w"> </span><span class="n">spDrawOrderTimeline</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="n">spTimeline</span><span class="w"> </span><span class="n">super</span><span class="p">;</span>
 <span class="w">        </span><span class="nb nb-Type">int</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">framesCount</span><span class="p">;</span>
 <span class="w">        </span><span class="nb nb-Type">float</span><span class="o">*</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">frames</span><span class="p">;</span><span class="w"> </span><span class="o">/*</span><span class="w"> </span><span class="n">time</span><span class="p">,</span><span class="w"> </span><span class="o">...</span><span class="w"> </span><span class="o">*/</span>
@@ -549,32 +295,8 @@
 <span class="p">}</span><span class="w"> </span><span class="n">spDrawOrderTimeline</span><span class="p">;</span>
 
 <span class="n">spDrawOrderTimeline</span><span class="o">*</span><span class="w"> </span><span class="n">spDrawOrderTimeline_create</span><span class="w"> </span><span class="p">(</span><span class="nb nb-Type">int</span><span class="w"> </span><span class="n">framesCount</span><span class="p">,</span><span class="w"> </span><span class="nb nb-Type">int</span><span class="w"> </span><span class="n">slotsCount</span><span class="p">);</span>
-</code></pre></div></td></tr></table></div>
-
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span>
-<span class="normal">14</span>
-<span class="normal">15</span>
-<span class="normal">16</span>
-<span class="normal">17</span>
-<span class="normal">18</span>
-<span class="normal">19</span>
-<span class="normal">20</span>
-<span class="normal">21</span>
-<span class="normal">22</span>
-<span class="normal">23</span>
-<span class="normal">24</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">void</span><span class="w"> </span><span class="n">_spDrawOrderTimeline_dispose</span><span class="w"> </span><span class="p">(</span><span class="n">spTimeline</span><span class="o">*</span><span class="w"> </span><span class="n">timeline</span><span class="p">)</span><span class="w"> </span><span class="err">{</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="n">void</span><span class="w"> </span><span class="n">_spDrawOrderTimeline_dispose</span><span class="w"> </span><span class="p">(</span><span class="n">spTimeline</span><span class="o">*</span><span class="w"> </span><span class="n">timeline</span><span class="p">)</span><span class="w"> </span><span class="err">{</span>
 <span class="w">        </span><span class="n">spDrawOrderTimeline</span><span class="o">*</span><span class="w"> </span><span class="n">self</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SUB_CAST</span><span class="p">(</span><span class="n">spDrawOrderTimeline</span><span class="p">,</span><span class="w"> </span><span class="n">timeline</span><span class="p">);</span>
 <span class="w">        </span><span class="nc">int</span><span class="w"> </span><span class="n">i</span><span class="p">;</span>
 
@@ -598,31 +320,9 @@
 
 <span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">self</span><span class="p">;</span>
 <span class="err">}</span>
-</code></pre></div></td></tr></table></div>
-
+</code></pre></div>
 <p><code>spCurveTimeline</code>结构体的子类<code>spFFDTimeline</code>：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span>
-<span class="normal">14</span>
-<span class="normal">15</span>
-<span class="normal">16</span>
-<span class="normal">17</span>
-<span class="normal">18</span>
-<span class="normal">19</span>
-<span class="normal">20</span>
-<span class="normal">21</span>
-<span class="normal">22</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">typedef</span><span class="w"> </span><span class="n">struct</span><span class="w"> </span><span class="n">spFFDTimeline</span><span class="w"> </span><span class="p">{</span>
+<div class="highlight"><pre><span></span><code><span class="n">typedef</span><span class="w"> </span><span class="n">struct</span><span class="w"> </span><span class="n">spFFDTimeline</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="n">spCurveTimeline</span><span class="w"> </span><span class="n">super</span><span class="p">;</span>
 <span class="w">        </span><span class="nb nb-Type">int</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">framesCount</span><span class="p">;</span>
 <span class="w">        </span><span class="nb nb-Type">float</span><span class="o">*</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">frames</span><span class="p">;</span><span class="w"> </span><span class="o">/*</span><span class="w"> </span><span class="n">time</span><span class="p">,</span><span class="w"> </span><span class="o">...</span><span class="w"> </span><span class="o">*/</span>
@@ -644,30 +344,8 @@
 <span class="p">}</span><span class="w"> </span><span class="n">spFFDTimeline</span><span class="p">;</span>
 
 <span class="n">spFFDTimeline</span><span class="o">*</span><span class="w"> </span><span class="n">spFFDTimeline_create</span><span class="w"> </span><span class="p">(</span><span class="nb nb-Type">int</span><span class="w"> </span><span class="n">framesCount</span><span class="p">,</span><span class="w"> </span><span class="nb nb-Type">int</span><span class="w"> </span><span class="n">frameVerticesCount</span><span class="p">);</span>
-</code></pre></div></td></tr></table></div>
-
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span>
-<span class="normal">14</span>
-<span class="normal">15</span>
-<span class="normal">16</span>
-<span class="normal">17</span>
-<span class="normal">18</span>
-<span class="normal">19</span>
-<span class="normal">20</span>
-<span class="normal">21</span>
-<span class="normal">22</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">void</span><span class="w"> </span><span class="n">_spFFDTimeline_dispose</span><span class="w"> </span><span class="p">(</span><span class="n">spTimeline</span><span class="o">*</span><span class="w"> </span><span class="n">timeline</span><span class="p">)</span><span class="w"> </span><span class="err">{</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="n">void</span><span class="w"> </span><span class="n">_spFFDTimeline_dispose</span><span class="w"> </span><span class="p">(</span><span class="n">spTimeline</span><span class="o">*</span><span class="w"> </span><span class="n">timeline</span><span class="p">)</span><span class="w"> </span><span class="err">{</span>
 <span class="w">        </span><span class="n">spFFDTimeline</span><span class="o">*</span><span class="w"> </span><span class="n">self</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SUB_CAST</span><span class="p">(</span><span class="n">spFFDTimeline</span><span class="p">,</span><span class="w"> </span><span class="n">timeline</span><span class="p">);</span>
 <span class="w">        </span><span class="nc">int</span><span class="w"> </span><span class="n">i</span><span class="p">;</span>
 
@@ -689,41 +367,9 @@
 <span class="w">        </span><span class="n">CONST_CAST</span><span class="p">(</span><span class="nc">int</span><span class="p">,</span><span class="w"> </span><span class="n">self</span><span class="o">-&gt;</span><span class="n">frameVerticesCount</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">frameVerticesCount</span><span class="p">;</span>
 <span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">self</span><span class="p">;</span>
 <span class="err">}</span>
-</code></pre></div></td></tr></table></div>
-
+</code></pre></div>
 <p>如果按照正确的<code>C++</code>析构函数写法，应该这么改：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span>
-<span class="normal">14</span>
-<span class="normal">15</span>
-<span class="normal">16</span>
-<span class="normal">17</span>
-<span class="normal">18</span>
-<span class="normal">19</span>
-<span class="normal">20</span>
-<span class="normal">21</span>
-<span class="normal">22</span>
-<span class="normal">23</span>
-<span class="normal">24</span>
-<span class="normal">25</span>
-<span class="normal">26</span>
-<span class="normal">27</span>
-<span class="normal">28</span>
-<span class="normal">29</span>
-<span class="normal">30</span>
-<span class="normal">31</span>
-<span class="normal">32</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">void</span><span class="w"> </span><span class="n">_spTimeline_deinit</span><span class="w"> </span><span class="p">(</span><span class="n">spTimeline</span><span class="o">*</span><span class="w"> </span><span class="n">self</span><span class="p">)</span><span class="w"> </span><span class="err">{</span>
+<div class="highlight"><pre><span></span><code><span class="n">void</span><span class="w"> </span><span class="n">_spTimeline_deinit</span><span class="w"> </span><span class="p">(</span><span class="n">spTimeline</span><span class="o">*</span><span class="w"> </span><span class="n">self</span><span class="p">)</span><span class="w"> </span><span class="err">{</span>
 <span class="w">    </span><span class="k">FREE</span><span class="p">(</span><span class="n">self</span><span class="o">-&gt;</span><span class="n">vtable</span><span class="p">);</span>
 <span class="w">    </span><span class="k">FREE</span><span class="p">(</span><span class="n">self</span><span class="p">);</span>
 <span class="err">}</span>
@@ -755,76 +401,12 @@
 
 <span class="w">    </span><span class="n">_spCurveTimeline_deinit</span><span class="p">(</span><span class="n">SUPER</span><span class="p">(</span><span class="n">self</span><span class="p">));</span>
 <span class="err">}</span>
-</code></pre></div></td></tr></table></div>
-
+</code></pre></div>
 <p>正当本渣以为解决了问题的一部分时，<code>Leaks</code>查出来的内存泄露并没有减少。本渣再次trace了下代码，这才发现spine这套析构函数多态机制之所以没问题，是因为根本不会有基类对象！坑爹啊！！</p>
 <p>本渣的下一个思路是把spine用到的结构体或类大小整理出来，和<code>Leaks</code>查出来的内存大小相比对，从而找到可疑的结构体，再相应去看它的实现代码。
 不过查出的泄露内存大小并不固定，这给本渣排查带来了很多不便。
 本渣在整理spine的结构体和类的同时也一点点地review代码，不知看了多久，最后总算在<code>SkeletonRenderer</code>的代码里捉到一处内存泄露bug：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span>
-<span class="normal">14</span>
-<span class="normal">15</span>
-<span class="normal">16</span>
-<span class="normal">17</span>
-<span class="normal">18</span>
-<span class="normal">19</span>
-<span class="normal">20</span>
-<span class="normal">21</span>
-<span class="normal">22</span>
-<span class="normal">23</span>
-<span class="normal">24</span>
-<span class="normal">25</span>
-<span class="normal">26</span>
-<span class="normal">27</span>
-<span class="normal">28</span>
-<span class="normal">29</span>
-<span class="normal">30</span>
-<span class="normal">31</span>
-<span class="normal">32</span>
-<span class="normal">33</span>
-<span class="normal">34</span>
-<span class="normal">35</span>
-<span class="normal">36</span>
-<span class="normal">37</span>
-<span class="normal">38</span>
-<span class="normal">39</span>
-<span class="normal">40</span>
-<span class="normal">41</span>
-<span class="normal">42</span>
-<span class="normal">43</span>
-<span class="normal">44</span>
-<span class="normal">45</span>
-<span class="normal">46</span>
-<span class="normal">47</span>
-<span class="normal">48</span>
-<span class="normal">49</span>
-<span class="normal">50</span>
-<span class="normal">51</span>
-<span class="normal">52</span>
-<span class="normal">53</span>
-<span class="normal">54</span>
-<span class="normal">55</span>
-<span class="normal">56</span>
-<span class="normal">57</span>
-<span class="normal">58</span>
-<span class="normal">59</span>
-<span class="normal">60</span>
-<span class="normal">61</span>
-<span class="normal">62</span>
-<span class="normal">63</span>
-<span class="normal">64</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nb nb-Type">void</span><span class="w"> </span><span class="n">SkeletonRenderer</span><span class="p">::</span><span class="n">initialize</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<div class="highlight"><pre><span></span><code><span class="nb nb-Type">void</span><span class="w"> </span><span class="n">SkeletonRenderer</span><span class="p">::</span><span class="n">initialize</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="n">_atlas</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
 <span class="w">        </span><span class="n">_debugSlots</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="bp">false</span><span class="p">;</span>
 <span class="w">        </span><span class="n">_debugBones</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="bp">false</span><span class="p">;</span>
@@ -866,7 +448,7 @@
 <span class="w">        </span><span class="n">spSkeletonJson</span><span class="o">*</span><span class="w"> </span><span class="n">json</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">spSkeletonJson_create</span><span class="p">(</span><span class="n">atlas</span><span class="p">);</span>
 <span class="w">        </span><span class="n">json</span><span class="o">-&gt;</span><span class="n">scale</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">scale</span><span class="p">;</span>
 <span class="w">        </span><span class="n">spSkeletonData</span><span class="o">*</span><span class="w"> </span><span class="n">skeletonData</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">spSkeletonJson_readSkeletonDataFile</span><span class="p">(</span><span class="n">json</span><span class="p">,</span><span class="w"> </span><span class="n">skeletonDataFile</span><span class="o">.</span><span class="n">c_str</span><span class="p">());</span>
-<span class="w">        </span><span class="n">CCASSERT</span><span class="p">(</span><span class="n">skeletonData</span><span class="p">,</span><span class="w"> </span><span class="n">json</span><span class="o">-&gt;</span><span class="n">error</span><span class="w"> </span><span class="err">?</span><span class="w"> </span><span class="n">json</span><span class="o">-&gt;</span><span class="n">error</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Error reading skeleton data.&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="n">CCASSERT</span><span class="p">(</span><span class="n">skeletonData</span><span class="p">,</span><span class="w"> </span><span class="n">json</span><span class="o">-&gt;</span><span class="n">error</span><span class="w"> </span><span class="err">?</span><span class="w"> </span><span class="n">json</span><span class="o">-&gt;</span><span class="n">error</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"Error reading skeleton data."</span><span class="p">);</span>
 <span class="w">        </span><span class="n">spSkeletonJson_dispose</span><span class="p">(</span><span class="n">json</span><span class="p">);</span>
 
 <span class="w">        </span><span class="n">setSkeletonData</span><span class="p">(</span><span class="n">skeletonData</span><span class="p">,</span><span class="w"> </span><span class="bp">true</span><span class="p">);</span>
@@ -876,65 +458,21 @@
 
 <span class="nb nb-Type">void</span><span class="w"> </span><span class="n">SkeletonRenderer</span><span class="p">::</span><span class="n">initWithFile</span><span class="w"> </span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="n">string</span><span class="o">&amp;</span><span class="w"> </span><span class="n">skeletonDataFile</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="n">string</span><span class="o">&amp;</span><span class="w"> </span><span class="n">atlasFile</span><span class="p">,</span><span class="w"> </span><span class="nb nb-Type">float</span><span class="w"> </span><span class="n">scale</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="n">_atlas</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">spAtlas_createFromFile</span><span class="p">(</span><span class="n">atlasFile</span><span class="o">.</span><span class="n">c_str</span><span class="p">(),</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
-<span class="w">        </span><span class="n">CCASSERT</span><span class="p">(</span><span class="n">_atlas</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;Error reading atlas file.&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="n">CCASSERT</span><span class="p">(</span><span class="n">_atlas</span><span class="p">,</span><span class="w"> </span><span class="s2">"Error reading atlas file."</span><span class="p">);</span>
 
 <span class="w">        </span><span class="n">spSkeletonJson</span><span class="o">*</span><span class="w"> </span><span class="n">json</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">spSkeletonJson_create</span><span class="p">(</span><span class="n">_atlas</span><span class="p">);</span>
 <span class="w">        </span><span class="n">json</span><span class="o">-&gt;</span><span class="n">scale</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">scale</span><span class="p">;</span>
 <span class="w">        </span><span class="n">spSkeletonData</span><span class="o">*</span><span class="w"> </span><span class="n">skeletonData</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">spSkeletonJson_readSkeletonDataFile</span><span class="p">(</span><span class="n">json</span><span class="p">,</span><span class="w"> </span><span class="n">skeletonDataFile</span><span class="o">.</span><span class="n">c_str</span><span class="p">());</span>
-<span class="w">        </span><span class="n">CCASSERT</span><span class="p">(</span><span class="n">skeletonData</span><span class="p">,</span><span class="w"> </span><span class="n">json</span><span class="o">-&gt;</span><span class="n">error</span><span class="w"> </span><span class="err">?</span><span class="w"> </span><span class="n">json</span><span class="o">-&gt;</span><span class="n">error</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Error reading skeleton data file.&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="n">CCASSERT</span><span class="p">(</span><span class="n">skeletonData</span><span class="p">,</span><span class="w"> </span><span class="n">json</span><span class="o">-&gt;</span><span class="n">error</span><span class="w"> </span><span class="err">?</span><span class="w"> </span><span class="n">json</span><span class="o">-&gt;</span><span class="n">error</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"Error reading skeleton data file."</span><span class="p">);</span>
 <span class="w">        </span><span class="n">spSkeletonJson_dispose</span><span class="p">(</span><span class="n">json</span><span class="p">);</span>
 
 <span class="w">        </span><span class="n">setSkeletonData</span><span class="p">(</span><span class="n">skeletonData</span><span class="p">,</span><span class="w"> </span><span class="bp">true</span><span class="p">);</span>
 
 <span class="w">        </span><span class="n">initialize</span><span class="p">();</span>
 <span class="p">}</span>
-</code></pre></div></td></tr></table></div>
-
+</code></pre></div>
 <p>注意，<code>SkeletonRenderer::initWithFile</code>里为成员变量<code>_atlas</code>申请了内存空间，随后调用<code>SkeletonRenderer::initialize</code>，竟重置了这一指针，却没有释放内存！话说spine这段代码的C++类构造函数写得也真是醉：既然调用完<code>initWithFile</code>后不需要访问<code>_atlas</code>，那干脆用一个临时变量就可以了，何必用成员变量；而且<code>initialize</code>函数的不少赋值操作放在构造函数的初始化列表里比较合适。不过简单一点改，就直接调整下函数调用次序就好：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span>
-<span class="normal">14</span>
-<span class="normal">15</span>
-<span class="normal">16</span>
-<span class="normal">17</span>
-<span class="normal">18</span>
-<span class="normal">19</span>
-<span class="normal">20</span>
-<span class="normal">21</span>
-<span class="normal">22</span>
-<span class="normal">23</span>
-<span class="normal">24</span>
-<span class="normal">25</span>
-<span class="normal">26</span>
-<span class="normal">27</span>
-<span class="normal">28</span>
-<span class="normal">29</span>
-<span class="normal">30</span>
-<span class="normal">31</span>
-<span class="normal">32</span>
-<span class="normal">33</span>
-<span class="normal">34</span>
-<span class="normal">35</span>
-<span class="normal">36</span>
-<span class="normal">37</span>
-<span class="normal">38</span>
-<span class="normal">39</span>
-<span class="normal">40</span>
-<span class="normal">41</span>
-<span class="normal">42</span>
-<span class="normal">43</span>
-<span class="normal">44</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">SkeletonRenderer</span><span class="p">::</span><span class="n">SkeletonRenderer</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<div class="highlight"><pre><span></span><code><span class="n">SkeletonRenderer</span><span class="p">::</span><span class="n">SkeletonRenderer</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="n">initialize</span><span class="p">();</span>
 <span class="p">}</span>
 
@@ -960,7 +498,7 @@
 <span class="w">        </span><span class="n">spSkeletonJson</span><span class="o">*</span><span class="w"> </span><span class="n">json</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">spSkeletonJson_create</span><span class="p">(</span><span class="n">atlas</span><span class="p">);</span>
 <span class="w">        </span><span class="n">json</span><span class="o">-&gt;</span><span class="n">scale</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">scale</span><span class="p">;</span>
 <span class="w">        </span><span class="n">spSkeletonData</span><span class="o">*</span><span class="w"> </span><span class="n">skeletonData</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">spSkeletonJson_readSkeletonDataFile</span><span class="p">(</span><span class="n">json</span><span class="p">,</span><span class="w"> </span><span class="n">skeletonDataFile</span><span class="o">.</span><span class="n">c_str</span><span class="p">());</span>
-<span class="w">        </span><span class="n">CCASSERT</span><span class="p">(</span><span class="n">skeletonData</span><span class="p">,</span><span class="w"> </span><span class="n">json</span><span class="o">-&gt;</span><span class="n">error</span><span class="w"> </span><span class="err">?</span><span class="w"> </span><span class="n">json</span><span class="o">-&gt;</span><span class="n">error</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Error reading skeleton data.&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="n">CCASSERT</span><span class="p">(</span><span class="n">skeletonData</span><span class="p">,</span><span class="w"> </span><span class="n">json</span><span class="o">-&gt;</span><span class="n">error</span><span class="w"> </span><span class="err">?</span><span class="w"> </span><span class="n">json</span><span class="o">-&gt;</span><span class="n">error</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"Error reading skeleton data."</span><span class="p">);</span>
 <span class="w">        </span><span class="n">spSkeletonJson_dispose</span><span class="p">(</span><span class="n">json</span><span class="p">);</span>
 
 <span class="w">        </span><span class="n">setSkeletonData</span><span class="p">(</span><span class="n">skeletonData</span><span class="p">,</span><span class="w"> </span><span class="bp">true</span><span class="p">);</span>
@@ -968,46 +506,51 @@
 
 <span class="nb nb-Type">void</span><span class="w"> </span><span class="n">SkeletonRenderer</span><span class="p">::</span><span class="n">initWithFile</span><span class="w"> </span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="n">string</span><span class="o">&amp;</span><span class="w"> </span><span class="n">skeletonDataFile</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="n">string</span><span class="o">&amp;</span><span class="w"> </span><span class="n">atlasFile</span><span class="p">,</span><span class="w"> </span><span class="nb nb-Type">float</span><span class="w"> </span><span class="n">scale</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="n">_atlas</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">spAtlas_createFromFile</span><span class="p">(</span><span class="n">atlasFile</span><span class="o">.</span><span class="n">c_str</span><span class="p">(),</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
-<span class="w">        </span><span class="n">CCASSERT</span><span class="p">(</span><span class="n">_atlas</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;Error reading atlas file.&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="n">CCASSERT</span><span class="p">(</span><span class="n">_atlas</span><span class="p">,</span><span class="w"> </span><span class="s2">"Error reading atlas file."</span><span class="p">);</span>
 
 <span class="w">        </span><span class="n">spSkeletonJson</span><span class="o">*</span><span class="w"> </span><span class="n">json</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">spSkeletonJson_create</span><span class="p">(</span><span class="n">_atlas</span><span class="p">);</span>
 <span class="w">        </span><span class="n">json</span><span class="o">-&gt;</span><span class="n">scale</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">scale</span><span class="p">;</span>
 <span class="w">        </span><span class="n">spSkeletonData</span><span class="o">*</span><span class="w"> </span><span class="n">skeletonData</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">spSkeletonJson_readSkeletonDataFile</span><span class="p">(</span><span class="n">json</span><span class="p">,</span><span class="w"> </span><span class="n">skeletonDataFile</span><span class="o">.</span><span class="n">c_str</span><span class="p">());</span>
-<span class="w">        </span><span class="n">CCASSERT</span><span class="p">(</span><span class="n">skeletonData</span><span class="p">,</span><span class="w"> </span><span class="n">json</span><span class="o">-&gt;</span><span class="n">error</span><span class="w"> </span><span class="err">?</span><span class="w"> </span><span class="n">json</span><span class="o">-&gt;</span><span class="n">error</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Error reading skeleton data file.&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="n">CCASSERT</span><span class="p">(</span><span class="n">skeletonData</span><span class="p">,</span><span class="w"> </span><span class="n">json</span><span class="o">-&gt;</span><span class="n">error</span><span class="w"> </span><span class="err">?</span><span class="w"> </span><span class="n">json</span><span class="o">-&gt;</span><span class="n">error</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"Error reading skeleton data file."</span><span class="p">);</span>
 <span class="w">        </span><span class="n">spSkeletonJson_dispose</span><span class="p">(</span><span class="n">json</span><span class="p">);</span>
 
 <span class="w">        </span><span class="n">setSkeletonData</span><span class="p">(</span><span class="n">skeletonData</span><span class="p">,</span><span class="w"> </span><span class="bp">true</span><span class="p">);</span>
 <span class="p">}</span>
-</code></pre></div></td></tr></table></div>
-
+</code></pre></div>
 <p>改完这个bug，再重新跑<code>Instruments</code>的<code>Leaks</code>工具，结果之前的内存泄露都没有了，看来<code>SkeletonRenderer</code>的这处bug就是被检测出来的所有spine内存泄露的罪魁祸首！</p>
-<p>等到本渣兴高采烈想去提交一个PR时才发现，原来<code>spine</code>的repo上早有了fix该bug的<a href="https://github.com/EsotericSoftware/spine-runtimes/pull/461">patch</a>，cocos2d-x也有相同的<a href="https://github.com/cocos2d/cocos2d-x/issues/13150">patch</a>，看来还是要多跟进官方repo的进展啊......这次查bug真是白耗精力，而且看了些spine的烂坑对自己也木有帮助，不开森:(</p>
-    <footer>
-      <p>Published: <time datetime="2015-12-19T11:22:00+08:00">
-        Sat 19 December 2015
-      </time></p>
-        <address>
-          By             <a href="../../../author/galoisplusplus.html">Galoisplusplus</a>
-        </address>
-        <p>
-          Category: <a href="../../../category/tech.html">tech</a>
-        </p>
-        <p>
-          Tags:
-            <a href="../../../tag/cocos2d-x.html">cocos2d-x</a>
-            <a href="../../../tag/cs.html">CS</a>
-            <a href="../../../tag/tech.html">tech</a>
-            <a href="../../../tag/quick.html">quick</a>
-            <a href="../../../tag/quickx.html">quickx</a>
-            <a href="../../../tag/quick-cocos2d-x.html">quick-cocos2d-x</a>
-            <a href="../../../tag/cocos.html">cocos</a>
-            <a href="../../../tag/cocos2d.html">cocos2d</a>
-            <a href="../../../tag/you-xi-kai-fa.html">游戏开发</a>
-            <a href="../../../tag/shou-you-kai-fa.html">手游开发</a>
-            <a href="../../../tag/mobile-game.html">mobile game</a>
-            <a href="../../../tag/game-devolopment.html">game devolopment</a>
-        </p>
-    </footer>
-  </article>
-</body>
-</html>
+<p>等到本渣兴高采烈想去提交一个PR时才发现，原来<code>spine</code>的repo上早有了fix该bug的<a href="https://github.com/EsotericSoftware/spine-runtimes/pull/461">patch</a>，cocos2d-x也有相同的<a href="https://github.com/cocos2d/cocos2d-x/issues/13150">patch</a>，看来还是要多跟进官方repo的进展啊......这次查bug真是白耗精力，而且看了些spine的烂坑对自己也木有帮助，不开森:(</p></div>
+<a class="tag" href="https://yszheda.github.io/blog/tag/cocos2d-x.html"># cocos2d-x</a><a class="tag" href="https://yszheda.github.io/blog/tag/cs.html"># CS</a><a class="tag" href="https://yszheda.github.io/blog/tag/tech.html"># tech</a><a class="tag" href="https://yszheda.github.io/blog/tag/quick.html"># quick</a><a class="tag" href="https://yszheda.github.io/blog/tag/quickx.html"># quickx</a><a class="tag" href="https://yszheda.github.io/blog/tag/quick-cocos2d-x.html"># quick-cocos2d-x</a><a class="tag" href="https://yszheda.github.io/blog/tag/cocos.html"># cocos</a><a class="tag" href="https://yszheda.github.io/blog/tag/cocos2d.html"># cocos2d</a><a class="tag" href="https://yszheda.github.io/blog/tag/you-xi-kai-fa.html"># 游戏开发</a><a class="tag" href="https://yszheda.github.io/blog/tag/shou-you-kai-fa.html"># 手游开发</a><a class="tag" href="https://yszheda.github.io/blog/tag/mobile-game.html"># mobile game</a><a class="tag" href="https://yszheda.github.io/blog/tag/game-devolopment.html"># game devolopment</a><section class="discussion" aria-label="文章评论">
+<h2>评论</h2>
+<button type="button" aria-controls="disqus_thread">加载 Disqus 评论</button>
+<div id="disqus_thread" data-forum="galoisplusplus-blog"
+     data-url="https://yszheda.github.io/blog/2015/12/19/20151219-spine-memory-leaks.html"
+     data-id="20151219-spine-memory-leaks">
+<noscript>请启用 JavaScript 后加载评论。</noscript>
+</div>
+<script>
+const thread = document.getElementById('disqus_thread');
+const trigger = thread.previousElementSibling;
+window.disqus_config = function () {
+  this.page.url = thread.dataset.url;
+  this.page.identifier = thread.dataset.id;
+  this.page.title = document.querySelector('.post > h1').textContent;
+};
+trigger.addEventListener('click', () => {
+  trigger.disabled = true;
+  trigger.textContent = '正在加载…';
+  const script = document.createElement('script');
+  script.src = 'https://' + thread.dataset.forum + '.disqus.com/embed.js';
+  script.onload = () => { trigger.hidden = true; };
+  script.onerror = () => {
+    trigger.disabled = false;
+    trigger.textContent = '加载失败，点击重试';
+    script.remove();
+  };
+  document.head.appendChild(script);
+});
+</script>
+</section>
+</article>
+</main>
+<footer><span>© GaloisPlusPlus</span><a href="#top">回到顶部 ↑</a></footer>
+</body></html>

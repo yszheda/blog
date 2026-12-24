@@ -1,79 +1,61 @@
-<!DOCTYPE html>
-<html lang="zh">
+<!doctype html>
+<html lang="zh-CN">
 <head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <title>Galoisplusplus - 小记Linux/UNIX下错删文件恢复</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="../../../theme/css/animate.css">
-    <link rel="stylesheet" href="../../../theme/css/icomoon.css">
-    <link rel="stylesheet" href="../../../theme/css/bootstrap.css">
-    <link rel="stylesheet" href="../../../theme/css/style.css">
-    <link rel="stylesheet" href="../../../theme/css/custom.css">
-  
-
-
-    <meta name="description" content="How to Restore Deleted File in Linux" />
-
-    <meta name="tags" content="Linux" />
-    <meta name="tags" content="CS" />
-    <meta name="tags" content="tech" />
-    <meta name="tags" content="linux" />
-    <meta name="tags" content="文件恢复" />
-    <meta name="tags" content="recover" />
-    <meta name="tags" content="lsof" />
-    <meta name="tags" content="extundelete" />
-    <meta name="tags" content="debugfs" />
-    <meta name="tags" content="PhotoRec" />
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小记Linux/UNIX下错删文件恢复 · GaloisPlusPlus</title>
+<link rel="icon" type="image/svg+xml" href="https://yszheda.github.io/blog/theme/mark.svg">
+<link rel="stylesheet" href="https://yszheda.github.io/blog/theme/folio.css">
+<link rel="stylesheet" href="https://yszheda.github.io/blog/theme/highlight.css">
 </head>
 <body>
-  <article>
-    <header>
-      <h2>
-        <a href="../../../2016/02/02/20160202-how-to-restore-deleted-file-in-linux.html" rel="bookmark"
-           title="Permalink to 小记Linux/UNIX下错删文件恢复">小记Linux/UNIX下错删文件恢复</a></h2>
-      
-    </header>
-    <p>一个月前，我的洁癖犯了，想执行<code>find . -name "*~" -exec rm {} \;</code>清下某目录下由vim生成的~文件，不料漏打了<code>~</code>，把一些文件删掉了...好在有用<code>git</code>做版本控制，即使<code>.git/index</code>也被删没了，但也可以通过<code>git reset</code>恢复，之后再用<code>git</code>恢复版本管理中的其他被删文件即可。不料今天二月二号，我又犯二了，被做死历史<code>find . -name "*" -exec rm {} \;</code>坑了一把...这次被删的还有不少特意不放在版本控制的配置文件，这次不得不做文件恢复了。</p>
-<p>最简单的情况是被删除的文件被某个进程打开，这个时候可以通过该进程在<code>/proc</code>下的文件描述符来恢复。首先由<code>lsof</code>找到打开文件的进程，有了<code>PID</code>和<code>FD</code>之后，就可以执行以下命令恢复文件：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>cp /proc/&lt;PID&gt;/fd/&lt;FD&gt; &lt;recovered-file&gt;
-</code></pre></div></td></tr></table></div>
-
+<header class="compact">
+<a class="brand" href="https://yszheda.github.io/blog/index.html">
+<img src="https://yszheda.github.io/blog/theme/mark.svg" alt="" width="90" height="104">
+<span>Galois<span>PlusPlus</span></span>
+</a>
+<nav aria-label="主导航">
+<a href="https://yszheda.github.io/blog/index.html" >首页</a>
+<a href="https://yszheda.github.io/blog/category/tech.html" aria-current="page">技术</a>
+<a href="https://yszheda.github.io/blog/category/music.html" >音乐</a>
+<a href="https://yszheda.github.io/blog/category/reading.html" >阅读</a>
+<a href="https://yszheda.github.io/blog/archives.html" >归档</a>
+<a class="github" href="https://github.com/yszheda">GitHub ↗</a>
+</nav>
+</header>
+<main><article class="post">
+<div class="meta"><time>2016.02.02</time><a href="https://yszheda.github.io/blog/category/tech.html">技术</a></div>
+<h1>小记Linux/UNIX下错删文件恢复</h1>
+<div class="prose"><p>一个月前，我的洁癖犯了，想执行<code>find . -name "*~" -exec rm {} \;</code>清下某目录下由vim生成的~文件，不料漏打了<code>~</code>，把一些文件删掉了...好在有用<code>git</code>做版本控制，即使<code>.git/index</code>也被删没了，但也可以通过<code>git reset</code>恢复，之后再用<code>git</code>恢复版本管理中的其他被删文件即可。不料今天二月二号，我又犯二了，被做死历史<code>find . -name "*" -exec rm {} \;</code>坑了一把...这次被删的还有不少特意不放在版本控制的配置文件，这次不得不做文件恢复了。</p>
+<p>最简单的情况是被删除的文件被某个进程打开，这个时候可以通过该进程在<code>/proc</code>下的文件描述符来恢复。首先由<code>lsof</code>找到打开文件的进程，有了<code>PID</code>和<code>FD</code>之后，就可以执行以下命令恢复文件：
+<div class="highlight"><pre><span></span><code>cp /proc/&lt;PID&gt;/fd/&lt;FD&gt; &lt;recovered-file&gt;
+</code></pre></div></p>
 <p>不幸的是，我删的文件并没有被打开...所以不能用这种方式了。<code>df -T</code>查到被删文件所在的文件系统是ext4，于是可以试试ext的文件恢复方法。</p>
-<p>ext3/ext4文件系统的恢复可以用<code>extundelete</code>，例如恢复被误删的目录可以用：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>extundelete /dev/&lt;device&gt; --restore-directory &lt;path&gt;
-</code></pre></div></td></tr></table></div>
-
-<p>恢复被误删的文件可以用：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>extundelete --restore-file &lt;path/to/deleted/file&gt;
-</code></pre></div></td></tr></table></div>
-
-<p>此外也可以用<code>debugfs</code>工具，相较<code>extundelete</code>，<code>debugfs</code>适用于ext2/ext3/ext4文件系统</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>debugfs -w /dev/&lt;device&gt;
-</code></pre></div></td></tr></table></div>
-
-<p>在<code>debugfs</code>中用<code>lsdel</code>查找最近的删除操作，找到被删文件的inode：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">debugfs</span><span class="o">:</span><span class="w"> </span><span class="n">lsdel</span>
-</code></pre></div></td></tr></table></div>
-
-<p>接下来当然还是可以用<code>extundelete</code>：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>extundelete --restore-inode &lt;inode&gt;
-</code></pre></div></td></tr></table></div>
-
-<p>不过也可以用<code>debugfs</code>：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">debugfs</span><span class="o">:</span><span class="w"> </span><span class="n">dump</span><span class="w"> </span><span class="o">&lt;</span><span class="n">inode</span><span class="o">&gt;</span><span class="w"> </span><span class="o">&lt;</span><span class="n">recovered</span><span class="o">-</span><span class="n">file</span><span class="o">&gt;</span>
-</code></pre></div></td></tr></table></div>
-
-<p>不少资料还提到，可以先在<code>debugfs</code>中用：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">debugfs</span><span class="o">:</span><span class="w"> </span><span class="n">logdump</span><span class="w"> </span><span class="o">-</span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="n">inode</span><span class="o">&gt;</span>
-</code></pre></div></td></tr></table></div>
-
-<p>找到以下信息</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>Blocks: (&lt;block id&gt;): &lt;block offset&gt;
-</code></pre></div></td></tr></table></div>
-
-<p>再通过<code>dd</code>命令恢复文件。</p>
+<p>ext3/ext4文件系统的恢复可以用<code>extundelete</code>，例如恢复被误删的目录可以用：
+<div class="highlight"><pre><span></span><code>extundelete /dev/&lt;device&gt; --restore-directory &lt;path&gt;
+</code></pre></div></p>
+<p>恢复被误删的文件可以用：
+<div class="highlight"><pre><span></span><code>extundelete --restore-file &lt;path/to/deleted/file&gt;
+</code></pre></div></p>
+<p>此外也可以用<code>debugfs</code>工具，相较<code>extundelete</code>，<code>debugfs</code>适用于ext2/ext3/ext4文件系统
+<div class="highlight"><pre><span></span><code>debugfs -w /dev/&lt;device&gt;
+</code></pre></div></p>
+<p>在<code>debugfs</code>中用<code>lsdel</code>查找最近的删除操作，找到被删文件的inode：
+<div class="highlight"><pre><span></span><code><span class="n">debugfs</span><span class="o">:</span><span class="w"> </span><span class="n">lsdel</span>
+</code></pre></div></p>
+<p>接下来当然还是可以用<code>extundelete</code>：
+<div class="highlight"><pre><span></span><code>extundelete --restore-inode &lt;inode&gt;
+</code></pre></div></p>
+<p>不过也可以用<code>debugfs</code>：
+<div class="highlight"><pre><span></span><code><span class="n">debugfs</span><span class="o">:</span><span class="w"> </span><span class="n">dump</span><span class="w"> </span><span class="o">&lt;</span><span class="n">inode</span><span class="o">&gt;</span><span class="w"> </span><span class="o">&lt;</span><span class="n">recovered</span><span class="o">-</span><span class="n">file</span><span class="o">&gt;</span>
+</code></pre></div></p>
+<p>不少资料还提到，可以先在<code>debugfs</code>中用：
+<div class="highlight"><pre><span></span><code><span class="n">debugfs</span><span class="o">:</span><span class="w"> </span><span class="n">logdump</span><span class="w"> </span><span class="o">-</span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="n">inode</span><span class="o">&gt;</span>
+</code></pre></div>
+找到以下信息
+<div class="highlight"><pre><span></span><code>Blocks: (&lt;block id&gt;): &lt;block offset&gt;
+</code></pre></div>
+再通过<code>dd</code>命令恢复文件。</p>
 <p>不过<code>extundelete</code>和<code>debugfs</code>可谓是段誉的六脉神剑，时灵时不灵的，我的问题竟也无法通过它们搞定，最后无奈只好动用<a href="http://www.cgsecurity.org/wiki/PhotoRec">PhotoRec</a>“黑科技”了...PhotoRec恢复后的文件名好乱，好在我还有<a href="https://github.com/ggreer/the_silver_searcher">ag</a>这种大杀器，找到被删的配置文件是分分钟的事XDD</p>
 <p>哎，恢复文件真是麻烦，又想起了Zoom大妈的名言“冗余不做，日子甭过；备份不做，十恶不赦！”...</p>
 <h1 id="_1">参考资料</h1>
@@ -90,31 +72,39 @@
 <p>[11]<a href="http://unix.stackexchange.com/questions/80270/unix-linux-undelete-recover-deleted-files">Unix/Linux undelete/recover deleted files</a></p>
 <p>[12]<a href="http://sundayhut.is-programmer.com/posts/50859.html">debugfs总结</a></p>
 <p>[13]<a href="http://coolshell.cn/articles/1265.html">恢复Ext3下被删除的文件</a></p>
-<p>[14]这里有一些<a href="http://www.cgsecurity.org/wiki/After_Using_PhotoRec">脚本</a>用来整理PhotoRec恢复的文件</p>
-    <footer>
-      <p>Published: <time datetime="2016-02-02T22:43:00+08:00">
-        Tue 02 February 2016
-      </time></p>
-        <address>
-          By             <a href="../../../author/galoisplusplus.html">Galoisplusplus</a>
-        </address>
-        <p>
-          Category: <a href="../../../category/tech.html">tech</a>
-        </p>
-        <p>
-          Tags:
-            <a href="../../../tag/linux.html">Linux</a>
-            <a href="../../../tag/cs.html">CS</a>
-            <a href="../../../tag/tech.html">tech</a>
-            <a href="../../../tag/linux.html">linux</a>
-            <a href="../../../tag/wen-jian-hui-fu.html">文件恢复</a>
-            <a href="../../../tag/recover.html">recover</a>
-            <a href="../../../tag/lsof.html">lsof</a>
-            <a href="../../../tag/extundelete.html">extundelete</a>
-            <a href="../../../tag/debugfs.html">debugfs</a>
-            <a href="../../../tag/photorec.html">PhotoRec</a>
-        </p>
-    </footer>
-  </article>
-</body>
-</html>
+<p>[14]这里有一些<a href="http://www.cgsecurity.org/wiki/After_Using_PhotoRec">脚本</a>用来整理PhotoRec恢复的文件</p></div>
+<a class="tag" href="https://yszheda.github.io/blog/tag/linux.html"># Linux</a><a class="tag" href="https://yszheda.github.io/blog/tag/cs.html"># CS</a><a class="tag" href="https://yszheda.github.io/blog/tag/tech.html"># tech</a><a class="tag" href="https://yszheda.github.io/blog/tag/wen-jian-hui-fu.html"># 文件恢复</a><a class="tag" href="https://yszheda.github.io/blog/tag/recover.html"># recover</a><a class="tag" href="https://yszheda.github.io/blog/tag/lsof.html"># lsof</a><a class="tag" href="https://yszheda.github.io/blog/tag/extundelete.html"># extundelete</a><a class="tag" href="https://yszheda.github.io/blog/tag/debugfs.html"># debugfs</a><a class="tag" href="https://yszheda.github.io/blog/tag/photorec.html"># PhotoRec</a><section class="discussion" aria-label="文章评论">
+<h2>评论</h2>
+<button type="button" aria-controls="disqus_thread">加载 Disqus 评论</button>
+<div id="disqus_thread" data-forum="galoisplusplus-blog"
+     data-url="https://yszheda.github.io/blog/2016/02/02/20160202-how-to-restore-deleted-file-in-linux.html"
+     data-id="20160202-how-to-restore-deleted-file-in-linux">
+<noscript>请启用 JavaScript 后加载评论。</noscript>
+</div>
+<script>
+const thread = document.getElementById('disqus_thread');
+const trigger = thread.previousElementSibling;
+window.disqus_config = function () {
+  this.page.url = thread.dataset.url;
+  this.page.identifier = thread.dataset.id;
+  this.page.title = document.querySelector('.post > h1').textContent;
+};
+trigger.addEventListener('click', () => {
+  trigger.disabled = true;
+  trigger.textContent = '正在加载…';
+  const script = document.createElement('script');
+  script.src = 'https://' + thread.dataset.forum + '.disqus.com/embed.js';
+  script.onload = () => { trigger.hidden = true; };
+  script.onerror = () => {
+    trigger.disabled = false;
+    trigger.textContent = '加载失败，点击重试';
+    script.remove();
+  };
+  document.head.appendChild(script);
+});
+</script>
+</section>
+</article>
+</main>
+<footer><span>© GaloisPlusPlus</span><a href="#top">回到顶部 ↑</a></footer>
+</body></html>
