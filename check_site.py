@@ -11,6 +11,7 @@ posts = list(root.glob("20*/*/*/*.html"))
 errors = []
 seen = set()
 threads = []
+review_ids = set()
 counts = dict(images=0, frames=0, formulas=0, blocks=0)
 for page in root.rglob("*.html"):
     doc = BeautifulSoup(page.read_text(), "html.parser")
@@ -35,6 +36,14 @@ for page in root.rglob("*.html"):
     if page in posts:
         threads.append(doc.select_one("#disqus_thread")["data-id"])
         body = doc.select_one(".prose")
+        if page.stem.startswith("douban-"):
+            _, kind, rid = page.stem.split("-")
+            expected = f"https://{kind}.douban.com/review/{rid}/"
+            if rid in review_ids or not doc.select_one(f'.review-info a[href="{expected}"]'):
+                errors.append(f"{page.name}: duplicate or missing Douban source")
+            review_ids.add(rid)
+            if body.select('img[src*="doubanio.com"]') or not body.get_text(strip=True):
+                errors.append(f"{page.name}: missing text or remote image")
         for marker in ("[Code: ", "--8<--", "{filename}", "{static}", "```"):
             if marker in body.get_text():
                 errors.append(f"{page.name}: {marker}")
@@ -45,7 +54,7 @@ for page in root.rglob("*.html"):
         if body.select(".arithmatex:not(:has(.katex)), .katex-error, iframe[src^='http:']"):
             errors.append(f"{page.name}: math or insecure media")
 print(len(posts), "posts", counts)
-if len(posts) < 86 or min(counts.values()) == 0 or errors:
+if len(posts) < 117 or len(review_ids) < 31 or min(counts.values()) == 0 or errors:
     raise SystemExit("Site validation failed\n" + "\n".join(errors[:25]))
 assert len(set(threads)) == len(posts), "Duplicate Disqus identifiers"
 assert sum("gitcafe." in identifier for identifier in threads) >= 10
