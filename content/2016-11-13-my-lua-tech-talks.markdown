@@ -1,4 +1,4 @@
-Title: my tech talk of \"the basics and design of Lua table\
+Title: my tech talk of "the basics and design of Lua table"
 Date: 2016-11-13 13:00:00
 description: my tech talk of "the basics and design of Lua table"
 Tags: CS, tech, reading, Lua
