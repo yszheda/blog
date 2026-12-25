@@ -32,7 +32,7 @@ nav a { padding: 13px 0; position: relative }
 .github { margin-left: auto; font: 16px Georgia, serif }
 .compact { padding-top: 16px }
 .compact .brand { font-size: 30px; padding-bottom: 12px }
-.compact nav { width: auto; gap: 26px }
+.compact nav { width: auto; gap: 20px }
 .compact nav a { padding: 12px 0 20px }
 main { margin: 44px auto 80px; max-width: 876px; overflow-wrap: anywhere }
 h1,h2,h3,h4 { font-family: var(--serif); line-height: 1.42; text-wrap: pretty }
@@ -158,3 +158,7 @@ code, pre { font-family: ui-monospace, Menlo, Consolas, monospace }
 }
 .concert-banner { margin: 1.5em auto; text-align: center }
 .concert-banner figcaption { color: var(--muted); font-size: 14px }
+
+.signature { display: flex; align-items: center; justify-content: center; gap: .45em; color: var(--wine); font: bold 50px Georgia, serif }
+.signature img { margin: 0 }
+.signature span { color: var(--muted); font: 28px var(--serif) }
