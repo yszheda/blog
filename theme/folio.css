@@ -167,7 +167,7 @@ code, pre { font-family: ui-monospace, Menlo, Consolas, monospace }
 .monogram summary { display: grid; cursor: pointer; list-style: none; min-height: 44px; align-items: center }
 .monogram summary::-webkit-details-marker { display: none }
 .monogram svg { display: block; width: 100%; overflow: visible }
-.monogram path { transform-box: fill-box; transform-origin: center; transition: transform .65s cubic-bezier(.22,.78,.2,1), opacity .38s }
+.monogram path { transform-box: fill-box; transform-origin: center; transition: transform .65s cubic-bezier(.3,.1,.25,1), d .65s cubic-bezier(.3,.1,.25,1) }
 .monogram aside {
   position: absolute; left: 0; top: calc(100% + 10px); width: min(295px,88vw); padding: 20px 24px;
   background: #fffdf7; border: 1px solid var(--rule); border-top: 2px solid var(--wine);
@@ -178,13 +178,20 @@ code, pre { font-family: ui-monospace, Menlo, Consolas, monospace }
 #mark-story p { margin: .5em 0 }
 #mark-story a { color: var(--wine); font-size: 14px }
 #mark-story a:hover { text-decoration: underline }
-.monogram:has([open], aside:focus-within) { --show: 1 }
+.monogram:has([open], aside:focus-within) { --s: 1; --music: none; --initial: inline }
 @media (hover: hover) and (pointer: fine) {
-  .monogram:hover { --show: 1 }
+  .monogram:hover { --s: 1; --music: none; --initial: inline }
 }
-.monogram { --s: var(--show, 0) }
-.monogram .clef { opacity: calc(1 - var(--s)); transform: rotate(calc(-22deg * var(--s))) scale(calc(1 - .48 * var(--s))) }
-.monogram .letter { opacity: var(--s); transform: rotate(calc(22deg * (1 - var(--s)))) scale(calc(.65 + .35 * var(--s))) }
+.monogram { --s: 0; --g: path("M24 53C29 53 36 53 42 53C42 54 42 54 42 55C38 55 38 57 38 69C34 72 29 74 22 74C10 74 2 65 2 53C2 40 12 31 23 31C29 31 33 33 35 34L37 32C37 32 38 32 38 32C38 32 38 32 38 32Q38 32 38 32C38 32 38 32 38 32L38 46C37 46 37 46 36 46C34 38 30 34 23 34C15 34 10 42 10 53C10 65 15 71 23 71C30 71 31 69 31 60Q31 55 24 55Z") }
+/* Keep the same curve sequence in both outlines so the browser interpolates each point. */
+.monogram:has([open], aside:focus-within) .clef { d: var(--g) }
+@media (hover: hover) and (pointer: fine) {
+  .monogram:hover .clef { d: var(--g) }
+}
+@supports not (d: path("M0 0Z")) {
+  .monogram .clef { display: var(--music, inline) }
+  .monogram .letter { display: var(--initial, none) }
+}
 .stem { transform: translate(calc(var(--x) * var(--s)),calc(var(--y) * var(--s))) scale(calc(1 + .24 * var(--s)),calc(1 - .6 * var(--s))) }
 .bar { transform: translate(calc(var(--x) * var(--s)),calc(var(--y) * var(--s))) scale(calc(1 - .28 * var(--s)),calc(1 - .54 * var(--s))) skewY(calc(19.65deg * var(--s))) }
 .stem.one { --x: -8.5px; --y: .5px }
