@@ -12,6 +12,7 @@ TIMEZONE = "Asia/Shanghai"
 DEFAULT_LANG = "zh"
 THEME = "themes/folio"
 DEFAULT_PAGINATION = 10
+BRAND_MARK = (Path(__file__).parent / THEME / "static/mark.svg").read_text()
 RELATIVE_URLS = True
 ARTICLE_URL = ARTICLE_SAVE_AS = "{date:%Y}/{date:%m}/{date:%d}/{slug}.html"
 STATIC_PATHS = ["images", "samples"]

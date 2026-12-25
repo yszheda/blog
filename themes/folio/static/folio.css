@@ -22,8 +22,8 @@ header, nav, .brand, .section, .pager, footer, .meta, .record {
 header { flex-wrap: wrap; border-bottom: 1px solid var(--ink) }
 .mast { padding-top: 38px }
 .brand { font: 600 clamp(40px,5.1vw,67px)/1 Georgia, "Times New Roman", serif; letter-spacing: -.055em }
-.brand img { width: 1.24em; height: auto; margin-right: .21em }
-.brand span span { font-weight: 400; font-style: italic; color: var(--wine) }
+.motto { margin: .6em 0 0 .22em; color: var(--muted); font: clamp(12px,1.35vw,17px)/1.45 var(--serif); letter-spacing: .11em }
+.brand a span { font-weight: 400; font-style: italic; color: var(--wine) }
 .violin { width: 42%; height: auto; mix-blend-mode: multiply }
 nav { width: 100%; justify-content: start; gap: 40px; font-size: 15px; font-weight: 500 }
 .mast nav { margin-top: 30px; border-top: 1px solid var(--rule) }
@@ -162,3 +162,47 @@ code, pre { font-family: ui-monospace, Menlo, Consolas, monospace }
 .signature { display: flex; align-items: center; justify-content: center; gap: .45em; color: var(--wine); font: bold 50px Georgia, serif }
 .signature img { margin: 0 }
 .signature span { color: var(--muted); font: 28px var(--serif) }
+
+.monogram { position: relative; width: 1.24em; margin-right: .21em; flex: none; z-index: 1 }
+.monogram summary { display: grid; cursor: pointer; list-style: none; min-height: 44px; align-items: center }
+.monogram summary::-webkit-details-marker { display: none }
+.monogram svg { display: block; width: 100%; overflow: visible }
+.monogram path { transform-box: fill-box; transform-origin: center; transition: transform .65s cubic-bezier(.22,.78,.2,1), opacity .38s }
+.monogram aside {
+  position: absolute; left: 0; top: calc(100% + 10px); width: min(295px,88vw); padding: 20px 24px;
+  background: #fffdf7; border: 1px solid var(--rule); border-top: 2px solid var(--wine);
+  box-shadow: 0 12px 28px #432c191c; font: 16px/1.7 var(--serif); letter-spacing: normal;
+  visibility: hidden; opacity: 0; transform: translateY(5px); transition: opacity .22s, transform .22s;
+}
+#mark-story b { font: bold 28px/1 Georgia,serif; color: var(--wine) }
+#mark-story p { margin: .5em 0 }
+#mark-story a { color: var(--wine); font-size: 14px }
+#mark-story a:hover { text-decoration: underline }
+.monogram:has([open], aside:focus-within) { --show: 1 }
+@media (hover: hover) and (pointer: fine) {
+  .monogram:hover { --show: 1 }
+}
+.monogram { --s: var(--show, 0) }
+.monogram .clef { opacity: calc(1 - var(--s)); transform: rotate(calc(-22deg * var(--s))) scale(calc(1 - .48 * var(--s))) }
+.monogram .letter { opacity: var(--s); transform: rotate(calc(22deg * (1 - var(--s)))) scale(calc(.65 + .35 * var(--s))) }
+.stem { transform: translate(calc(var(--x) * var(--s)),calc(var(--y) * var(--s))) scale(calc(1 + .24 * var(--s)),calc(1 - .6 * var(--s))) }
+.bar { transform: translate(calc(var(--x) * var(--s)),calc(var(--y) * var(--s))) scale(calc(1 - .28 * var(--s)),calc(1 - .54 * var(--s))) skewY(calc(19.65deg * var(--s))) }
+.stem.one { --x: -8.5px; --y: .5px }
+.stem.two { --x: 2.5px; --y: 5.5px }
+.bar.one { --x: -15px; --y: 11px }
+.bar.two { --x: 9px; --y: -7px }
+.monogram:has([open], aside:focus-within) aside { visibility: visible; opacity: 1; transform: none }
+@media (hover: hover) and (pointer: fine) {
+  .monogram:hover aside { visibility: visible; opacity: 1; transform: none }
+}
+@media (prefers-reduced-motion: reduce) {
+  .monogram path, #mark-story { transition: none }
+}
+@media (max-width: 365px) {
+  .motto { letter-spacing: .025em }
+  .violin { width: 26% }
+}
+@media (min-width: 621px) and (max-width: 760px) {
+  nav { gap: 4vw }
+}
+.monogram aside::before { content: ""; position: absolute; inset: -13px 0 auto; height: 13px }

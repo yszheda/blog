@@ -11,10 +11,21 @@
 <body>
 {% set home = page_name == 'index' and not article %}
 <header class="{{ 'mast' if home else 'compact' }}">
-<a class="brand" href="{{ SITEURL }}/index.html">
-<img src="{{ SITEURL }}/theme/mark.svg" alt="" width="90" height="104">
-<span>Galois<span>PlusPlus</span></span>
-</a>
+<div class="brand">
+<div class="monogram">
+<details>
+<summary aria-label="图标里藏着什么？" aria-controls="mark-story">{{ BRAND_MARK }}</summary>
+</details>
+<aside id="mark-story">
+<b>G++</b>
+<p>高音谱号也叫 G 谱号。把升号 ♯ 的两横两竖拆开，恰好是两个加号。</p>
+<a href="{{ SITEURL }}/about.html">我的网名是怎么来的 →</a>
+</aside>
+</div>
+<div><a href="{{ SITEURL }}/index.html">Galois<span>PlusPlus</span></a>
+{% if home %}<div class="motto">在数学、代码与五线谱之间。</div>{% endif %}
+</div>
+</div>
 {% if home %}<img class="violin" srcset="{{ SITEURL }}/theme/violin-small.webp 340w, {{ SITEURL }}/theme/violin.webp 900w" sizes="(max-width: 620px) 27vw, (max-width: 1170px) 38vw, 440px" src="{{ SITEURL }}/theme/violin.webp" alt="" width="1200" height="400">{% endif %}
 <nav aria-label="主导航">
 {% for name,url in [('首页','index'),('技术','category/tech'),('音乐','category/music'),('阅读','category/reading'),('影评','category/film'),('归档','archives'),('关于','about')] %}
