@@ -17,7 +17,7 @@ ARTICLE_URL = ARTICLE_SAVE_AS = "{date:%Y}/{date:%m}/{date:%d}/{slug}.html"
 STATIC_PATHS = ["images", "samples"]
 FEED_ALL_ATOM = CATEGORY_FEED_ATOM = TRANSLATION_FEED_ATOM = None
 AUTHOR_FEED_ATOM = AUTHOR_FEED_RSS = None
-DIRECT_TEMPLATES = ["index", "archives", "tags", "categories", "authors"]
+DIRECT_TEMPLATES = ["index", "archives", "tags", "categories", "authors", "about"]
 PLUGINS = []
 MARKDOWN = {
     "extension_configs": {

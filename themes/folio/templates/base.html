@@ -17,7 +17,7 @@
 </a>
 {% if home %}<img class="violin" srcset="{{ SITEURL }}/theme/violin-small.webp 340w, {{ SITEURL }}/theme/violin.webp 900w" sizes="(max-width: 620px) 27vw, (max-width: 1170px) 38vw, 440px" src="{{ SITEURL }}/theme/violin.webp" alt="" width="1200" height="400">{% endif %}
 <nav aria-label="主导航">
-{% for name,url in [('首页','index'),('技术','category/tech'),('音乐','category/music'),('阅读','category/reading'),('影评','category/film'),('归档','archives')] %}
+{% for name,url in [('首页','index'),('技术','category/tech'),('音乐','category/music'),('阅读','category/reading'),('影评','category/film'),('归档','archives'),('关于','about')] %}
 <a href="{{ SITEURL }}/{{ url }}.html" {% if page_name == url or (article and article.category.url == url+'.html') %}aria-current="page"{% endif %}>{{ name }}</a>
 {% endfor %}
 <a class="github" href="https://github.com/yszheda">GitHub ↗</a>
