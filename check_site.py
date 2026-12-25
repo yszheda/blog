@@ -1,4 +1,5 @@
 """Check local links, embedded media, math and code after either Pelican build."""
+import re
 import sys
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
@@ -68,6 +69,11 @@ assert sum("gitcafe." in identifier for identifier in threads) >= 10
 # Keep the first visit independent of remote scripts, fonts and comment providers.
 home = BeautifulSoup((root / "index.html").read_text(), "html.parser")
 assert not home.select("script, link[rel=preload]"), "Unexpected homepage dependencies"
+# SVG path interpolation needs matching commands, including the closing segment.
+clef = home.select_one(".monogram .clef")["d"]
+letter = home.select_one(".monogram .letter")["d"]
+assert re.findall("[a-zA-Z]", clef) == re.findall("[a-zA-Z]", letter)
+assert f'path("{letter}")' in (root / "theme/folio.css").read_text(), "G outline differs from fallback"
 assets = ["index.html", "theme/folio.css", "theme/mark.svg"]
 shared = sum((root / name).stat().st_size for name in assets)
 # Count all ten lazy-loaded thumbnails, even those below the fold.
