@@ -34,7 +34,7 @@ python check_site.py build/production
 
 检查覆盖本地路径、图片可读性、代码与公式渲染、评论标识及首页资源大小。外部播放器、评论服务和第三方图片还需浏览器验证。抽查 LaTeX Tips、2014 年的 CUDA 矩阵乘法文章以及《有人将至》随想。
 
-`make publish` 只生成生产版本。推送 master 后，GitHub Actions 在干净环境中构建并检查，成功后发布至 gh-pages。不要直接修改生成的页面。如需回退，在 master 上使用 git revert 撤销相关提交，验证后推送。保留旧站资源的发布策略可能会留下已经删除的旧页面，撤稿时还需检查 gh-pages。
+`make publish` 只生成生产版本。推送 master 后，GitHub Actions 在干净环境中构建并检查，成功后用本次构建结果更新 gh-pages。发布工具自动添加 `.nojekyll`，本次未生成的旧文件会从发布分支移除。需要保留的旧链接和资源必须能从 master 生成。不要直接修改 gh-pages。如需回退，在 master 上使用 git revert 撤销相关提交，验证后推送。
 
 ## 豆瓣书评和影评
 
