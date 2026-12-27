@@ -5,6 +5,7 @@ KATEX = node_modules/katex/dist
 html: $(KATEX)/katex.min.js
 	pelican content -s $(CONFIG) -o $(OUTPUT)
 	python legacy_redirects.py $(OUTPUT)
+	python legacy_images.py $(OUTPUT)
 	mkdir -p $(OUTPUT)/theme/katex
 	cp -R $(KATEX)/fonts $(KATEX)/katex.min.css node_modules/katex/LICENSE $(OUTPUT)/theme/katex/
 	pygmentize -S github-dark -f html -a .highlight > $(OUTPUT)/theme/highlight.css
