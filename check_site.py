@@ -11,6 +11,13 @@ import legacy_images
 from legacy_redirects import destinations
 
 root = Path(sys.argv[1] if len(sys.argv)>1 else "output").resolve()
+# Pages replaces the entire tree. Assets may have external links even if no post links to them.
+for source in (Path("static/images"), Path("content/samples")):
+    for file in source.rglob("*"):
+        if file.is_file() and not any(part.startswith(".") for part in file.parts):
+            target = root / file.relative_to(source.parent)
+            if not target.is_file():
+                raise SystemExit(f"Missing published asset: {target}")
 legacy_images.check(root)
 redirects = dict(destinations(root))
 assert len(redirects) == 490 and set((root / "en").rglob("*.html")) == redirects.keys(), "Unexpected /en/ URLs"
