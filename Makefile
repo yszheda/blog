@@ -1,4 +1,4 @@
-.PHONY: html serve clean publish deploy preview check
+.PHONY: html serve clean publish preview check
 OUTPUT ?= output
 KATEX = node_modules/katex/dist
 
@@ -23,6 +23,3 @@ check: html
 
 clean:
 	rm -rf output
-
-deploy: publish
-	ghp-import -n -p -f output

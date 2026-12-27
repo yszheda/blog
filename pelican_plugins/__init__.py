@@ -1,2 +1,0 @@
-# MathJax Plugin for Pelican
-
