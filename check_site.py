@@ -6,9 +6,12 @@ from urllib.parse import unquote, urlsplit
 
 from bs4 import BeautifulSoup
 from PIL import Image
+
+import legacy_images
 from legacy_redirects import destinations
 
 root = Path(sys.argv[1] if len(sys.argv)>1 else "output").resolve()
+legacy_images.check(root)
 redirects = dict(destinations(root))
 assert len(redirects) == 490 and set((root / "en").rglob("*.html")) == redirects.keys(), "Unexpected /en/ URLs"
 posts = list(root.glob("20*/*/*/*.html"))

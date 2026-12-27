@@ -56,3 +56,9 @@ python check_site.py build/production
 `legacy-en.txt` 记录 `gh-pages` 提交 `827fd322` 中全部 490 个旧地址，路径省略了 `en/`。构建时 `legacy_redirects.py` 为每个地址写入静态跳转页。浏览器用 `location.replace` 保留查询参数和章节锚点，禁用脚本时通过 HTML 刷新跳转，页面也提供可点击链接。
 
 默认目标是去掉 `en/` 后的同名页面。旧首页和作者列表的第 2 至 9 页另记一篇当时排在中间的文章，每次构建按它现在所在的页码定位。若修改文章 slug、分类或标签，请同步检查旧地址的目标。不要直接删掉清单里的旧地址。
+
+### 历史图片地址
+
+`legacy-images.txt` 记录 `gh-pages` 提交 `1af61b77` 中 `static/images/` 下的 133 个相对路径。只维护仓库里的 `static/images/` 原图。Pelican 将图片发布到 `images/`，随后 `legacy_images.py` 仅为清单中的图片生成 `static/images/` 兼容副本，旧文章和外部网页的 `<img>` 可以直接加载。新图无需加入清单。
+
+`make check` 和发布前的 CI 会核对清单、两套输出路径和源文件，遇到缺失、额外副本或内容不一致时终止。如果要更新旧图，请保留原有路径和文件名。
