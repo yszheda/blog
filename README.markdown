@@ -50,3 +50,9 @@ python check_site.py build/production
 | 14015935 | 2016 年 4 月 3 日的 NT Live 文章 | 《特里斯坦与伊索尔德》制作分析大部分已见于正文和注释 5 |
 
 封面元数据 `Cover` 取豆瓣评论编号。文章页使用 `static/images/covers/<编号>.webp`，列表使用同目录下的 `<编号>-thumb.webp`，按原比例显示。首页十张缩略图的总预算是 20 KB，独立于页面基础资源。图片取自对应的豆瓣作品条目，原有《有人将至》合篇使用第一篇的书封。《中空之地》在豆瓣没有海报，改用[陈界仁作品页](https://chenchiehjen.com/portfolio/a-field-of-non-field/)第一张剧照，出处记在 Cover_Source。
+
+## 旧站链接
+
+`legacy-en.txt` 记录 `gh-pages` 提交 `827fd322` 中全部 490 个旧地址，路径省略了 `en/`。构建时 `legacy_redirects.py` 为每个地址写入静态跳转页。浏览器用 `location.replace` 保留查询参数和章节锚点，禁用脚本时通过 HTML 刷新跳转，页面也提供可点击链接。
+
+默认目标是去掉 `en/` 后的同名页面。旧首页和作者列表的第 2 至 9 页另记一篇当时排在中间的文章，每次构建按它现在所在的页码定位。若修改文章 slug、分类或标签，请同步检查旧地址的目标。不要直接删掉清单里的旧地址。

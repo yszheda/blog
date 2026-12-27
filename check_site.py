@@ -6,8 +6,11 @@ from urllib.parse import unquote, urlsplit
 
 from bs4 import BeautifulSoup
 from PIL import Image
+from legacy_redirects import destinations
 
 root = Path(sys.argv[1] if len(sys.argv)>1 else "output").resolve()
+redirects = dict(destinations(root))
+assert len(redirects) == 490 and set((root / "en").rglob("*.html")) == redirects.keys(), "Unexpected /en/ URLs"
 posts = list(root.glob("20*/*/*/*.html"))
 errors = []
 seen = set()
@@ -16,6 +19,12 @@ review_ids = set()
 counts = dict(images=0, frames=0, formulas=0, blocks=0)
 for page in root.rglob("*.html"):
     doc = BeautifulSoup(page.read_text(), "html.parser")
+    if page in redirects:
+        url = doc.select_one('link[rel="canonical"]')["href"]
+        assert (page.parent / url).resolve() == redirects[page], page
+        assert doc.select_one("a")["href"] == url, page
+        assert doc.select_one("noscript meta[http-equiv=refresh]")["content"] == f"0;url={url}", page
+        assert "location.replace" in doc.script.get_text() and not doc.select("link[rel=stylesheet]"), page
     for node in doc.select("a[href], link[href], img[src], script[src], iframe[src]"):
         url = node.get("href", node.get("src"))
         if not url or url.startswith("#") or url in seen:
