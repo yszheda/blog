@@ -1,32 +1,26 @@
-# Pelican specific
-output/
+# Local Pelican builds and environments
+/output/
+/build/
+/.cache/
+/cache/
+/env/
+/.venv/
+node_modules/
 __pycache__/
 *.pyc
 *.pyo
 *.pyd
-.Python
-env/
-build/
-develop-eggs/
-dist/
-downloads/
-eggs/
-.eggs/
-lib/
-lib64/
-parts/
-sdist/
-var/
-*.egg-info/
-.installed.cfg
-*.egg
 
 # IDE and editor files
 .DS_Store
 Thumbs.db
 .vscode/
 .idea/
+.ropeproject/
+.omc/
 *~
+*.bak
+*.bak[0-9]*
 *.swp
 *.swo
 *.sublime-project
@@ -35,18 +29,6 @@ Thumbs.db
 # System files
 nul
 
-# Archive files  
+# Archive files
 *.tar.gz
 *.zip
-
-# Node.js
-node_modules/
-*.tar.gz
-*.zip
-
-# Pelican cache
-.cache/
-
-# Python
-.ropeproject/
-.omc/
